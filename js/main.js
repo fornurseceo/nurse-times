@@ -1,0 +1,158 @@
+// 간호사타임즈 시안 — 메뉴 열기(휴대폰), 메뉴가 위에 붙으면 작은 제호 보이기, 맨 위로 버튼
+(function () {
+  var gnb = document.querySelector('.gnb');
+  var toggle = document.querySelector('.gnb-toggle');
+  var toTop = document.querySelector('.to-top');
+
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var open = gnb.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  function onScroll() {
+    var y = window.scrollY;
+    gnb.classList.toggle('is-stuck', gnb.getBoundingClientRect().top <= 0 && y > 0);
+    toTop.classList.toggle('is-on', y > 600);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+// 기사 본문: 읽은 만큼 주황 줄, 글자 크기, 주소 복사
+(function () {
+  var body = document.getElementById('artBody');
+  if (!body) return;
+  var bar = document.querySelector('.read-bar span');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function progress() {
+    var r = body.getBoundingClientRect();
+    var p = Math.min(Math.max((window.innerHeight - r.top) / (r.height + window.innerHeight * .4), 0), 1);
+    bar.style.transform = 'scaleX(' + p + ')';
+  }
+  if (!reduce) { window.addEventListener('scroll', progress, { passive: true }); progress(); }
+
+  var size = 18;
+  document.querySelectorAll('[data-font]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      size = Math.min(22, Math.max(15, size + (b.dataset.font === 'up' ? 1 : -1)));
+      body.style.setProperty('--fs', size + 'px');
+    });
+  });
+
+  var copy = document.querySelector('[data-copy]');
+  if (copy) copy.addEventListener('click', function () {
+    var done = function () { copy.classList.add('is-done'); setTimeout(function () { copy.classList.remove('is-done'); }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, done); else done();
+  });
+})();
+
+// 첫 화면 (메인만)
+//  1) 둘레 카드가 차례로 켜지며 오른쪽에 그 테마의 최신 제목을 보여줌 (마우스를 올리면 그 카드)
+//  1-1) 주사기 바늘이 켜진 카드(마우스 올린 카드)를 가리킴
+//  2) 스크롤하면: 주사기가 시계방향으로 딱 한 바퀴 → 가운데에 세로 사진(장갑 낀 손)이 나타남 → 가로로 90도 돌며 화면 가득 → NURSES TIMES + 간호사타임즈 로고
+(function () {
+  var intro = document.getElementById('intro');
+  if (!intro) return;
+  var stage = intro.querySelector('.intro-stage');
+  var cards = [].slice.call(intro.querySelectorAll('.ring-card'));
+  var themes = [].slice.call(intro.querySelectorAll('.intro-themes li'));
+  var head = intro.querySelector('.intro-headline');
+  var frame = intro.querySelector('.intro-frame');
+  var brand = intro.querySelector('.intro-brand');
+  var fades = [].slice.call(intro.querySelectorAll('.intro-mark, .intro-syringe, .ring-card, .intro-now, .intro-scroll, .intro-all, .intro-head'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var on = 0, timer = null, progress = 0;
+  // 주사기 바늘(그림에서 왼쪽 위 = 225°)이 카드 쪽을 가리키도록 돌릴 각도. 가까운 방향으로 돎
+  var ring = intro.querySelector('.intro-ring'), syringe = intro.querySelector('.intro-syringe'), aim = null;
+  function point(card) {
+    var s = syringe.getBoundingClientRect(), r = card.getBoundingClientRect();
+    var deg = Math.atan2((r.top + r.height / 2) - (s.top + s.height / 2), (r.left + r.width / 2) - (s.left + s.width / 2)) * 180 / Math.PI - 225;
+    if (aim === null) aim = deg; else aim += ((deg - aim) % 360 + 540) % 360 - 180;
+    ring.style.setProperty('--aim', aim + 'deg');
+  }
+  function show(i) {
+    on = i;
+    point(cards[i]);
+    cards.forEach(function (c, k) { c.classList.toggle('is-on', k === i); });
+    themes.forEach(function (t, k) { t.classList.toggle('is-on', k === i); });
+    var c = cards[i];
+    head.href = c.dataset.article || c.href;   // 오른쪽 제목은 기사로, 카드는 게시판으로
+    head.innerHTML = '<small>' + c.dataset.theme + ' · ' + c.dataset.date + '</small><b>' + c.dataset.title + '</b>';
+  }
+  function cycle() { if (progress < 0.01) show((on + 1) % cards.length); }
+  function start() { stop(); if (!reduce) timer = setInterval(cycle, 2800); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+  cards.forEach(function (c, k) {
+    c.addEventListener('mouseenter', function () { stop(); show(k); });
+    c.addEventListener('focus', function () { stop(); show(k); });
+    c.addEventListener('mouseleave', start);
+  });
+  window.addEventListener('resize', function () { point(cards[on]); });
+  show(0); start();
+  if (reduce) return;
+
+  var clamp = function (v) { return Math.min(Math.max(v, 0), 1); };
+  var seg = function (p, a, b) { return clamp((p - a) / (b - a)); };
+  var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+
+  function render() {
+    var r = intro.getBoundingClientRect();
+    var W = stage.clientWidth, H = stage.clientHeight;
+    progress = clamp(-r.top / (r.height - H));
+    var p = progress;
+
+    // 구간: .02~.32 주사기 한 바퀴 / .34~.50 세로 사진 나타남 / .54~.78 가로로 돌며 화면 가득 / .78~.92 글자
+    var spin = ease(seg(p, .02, .32));
+    ring.style.setProperty('--spin', (360 * spin) + 'deg');
+    var a = ease(seg(p, .34, .50)), b = ease(seg(p, .54, .78)), c = ease(seg(p, .78, .92));
+
+    // 세로 사진 크기 (2:3) → 넓은 화면: 돌린 뒤 꽉 채움 / 세로로 긴 휴대폰: 사진 전체가 보이게 가로 폭에 맞추고 바탕을 사진 색으로
+    var ph = Math.min(H * .74, W * .9 * 1.5), pw = ph / 1.5;
+    var tall = H > W;
+    var tw = tall ? W / 1.5 : H, th = W;
+    var w = lerp(lerp(pw * .82, pw, a), tw, b), h = lerp(lerp(ph * .82, ph, a), th, b);
+    var rot = lerp(lerp(-6, 0, a), 90, b);
+    var rad = lerp(26, tall ? 18 : 0, b);
+    stage.style.backgroundColor = 'rgb(' + [Math.round(lerp(255, 205, b)), Math.round(lerp(255, 189, b)), Math.round(lerp(255, 170, b))].join(',') + ')';
+
+    frame.style.opacity = seg(p, .34, .44);
+    frame.style.width = w + 'px'; frame.style.height = h + 'px';
+    frame.style.borderRadius = rad + 'px';
+    frame.style.transform = 'translate(' + (W / 2 - w / 2) + 'px,' + (H / 2 - h / 2) + 'px) rotate(' + rot + 'deg)';
+
+    var fade = 1 - seg(p, .33, .44);
+    fades.forEach(function (el) { el.style.opacity = fade; el.style.pointerEvents = fade < .5 ? 'none' : ''; });
+
+    brand.style.opacity = c;
+    brand.style.transform = 'translate(-50%, ' + lerp(30, 0, c) + 'px)';
+  }
+  var ticking = false;
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; render(); }); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  render();
+})();
+
+// 게시판: 작은 게시판 탭(전체·국내 간호사 …)으로 목록 거르기. 주소에 ?sub=국내 간호사 가 있으면 그 탭부터
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.board-tabs button'));
+  var list = document.getElementById('boardList');
+  if (!tabs.length || !list) return;
+  var items = [].slice.call(list.children), empty = document.querySelector('.board-empty');
+  function pick(sub) {
+    var shown = 0;
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.sub === sub ? 'true' : 'false'); });
+    items.forEach(function (li) { var ok = !sub || li.dataset.sub === sub; li.hidden = !ok; if (ok) shown++; });
+    empty.hidden = shown > 0;
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () {
+    pick(t.dataset.sub);
+    history.replaceState(null, '', t.dataset.sub ? '?sub=' + encodeURIComponent(t.dataset.sub) : location.pathname);
+  }); });
+  var q = new URLSearchParams(location.search).get('sub');
+  if (q && tabs.some(function (t) { return t.dataset.sub === q; })) pick(q);
+})();

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>간호사타임즈 | 간호사의 오늘을 기록합니다</title>
+  <meta name="description" content="간호사타임즈 — 병원뉴스, 대학뉴스, 간호사 인터뷰, 채용, 간호논문, 널싱튜브까지 간호사를 위한 뉴스.">
+  <!-- 글꼴: SUIT (지혜간호학원 홈페이지와 같은 글꼴) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
+  <!-- 첫 화면 큰 제목(명조) · NURSES TIMES 글자 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Noto+Serif+KR:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- ※ 디자인 시안: 기사 제목·사진은 2026-12-01 fornurse.co.kr 메인에서 가져왔고, 누르면 실제 기사로 이동해요. -->
+
+<!-- INTRO START (메인에만 있는 첫 화면. _gen/nt_pages.py 가 목록·기사 페이지에는 넣지 않음) -->
+  <!-- 흰 바탕 + 가운데 주사기 + 둘레에 테마별 최신 뉴스 카드.
+       스크롤하면: 세로 사진(장갑 낀 손)이 나타나 → 가로로 돌면서 화면 가득 → NURSES TIMES + 오른쪽 아래 간호사타임즈 로고 -->
+  <section class="intro" id="intro" aria-label="간호사타임즈 첫 화면">
+    <div class="intro-stage">
+      <header class="intro-head">
+        <nav class="intro-nav" aria-label="바로가기">
+          <a href="hospital.html">병원뉴스</a>
+          <a href="university.html">대학뉴스</a>
+          <a href="visit.html">널스탐방</a>
+          <a href="jobs.html">널스채용</a>
+        </nav>
+        <a class="intro-logo" href="#intro" aria-label="간호사타임즈"><img src="https://cdn.fornurse.co.kr/image/logo/toplogo_20251028015052.png" alt="간호사타임즈" width="300" height="70"></a>
+        <div class="intro-util">
+          <a href="https://www.fornurse.co.kr/com/jb.html">뉴스제보</a>
+          <a href="https://www.fornurse.co.kr/member/login.html">로그인</a>
+        </div>
+      </header>
+
+      <!-- 첫 화면 왼쪽 위 큰 글자 -->
+      <div class="intro-mark">
+        <p class="brand-en" role="img" aria-label="NURSES TIMES">N<svg class="steth" viewBox="0 0 100 100" aria-hidden="true"><path class="steth-u" d="M14 4 V52 a36 36 0 0 0 72 0 V4"/><circle cx="14" cy="4" r="6"/><circle cx="86" cy="4" r="6"/><path class="steth-tube" d="M50 88 C50 112 40 124 24 126"/><circle class="steth-bell" cx="14" cy="126" r="11"/><circle cx="14" cy="126" r="4"/></svg>RSES<br> TIMES</p>
+        <h1 class="intro-mark-title">간호의 오늘을,<br> 가장 먼저 전합니다.</h1>
+      </div>
+
+      <div class="intro-ring" id="introRing">
+        <img class="intro-syringe" src="assets/img/intro-syringe.svg" alt="" width="516" height="496">
+        <!-- 테마별 가장 최근 기사 (2026-12-01 기준). --a 는 원 위 위치(60° 간격 대칭, 주사기 대각선 45°·225° 가 두 카드 사이 한가운데), --r 는 카드 기울기 -->
+        <a class="ring-card" style="--a:255deg;--r:-8deg" href="hospital.html" data-article="article.html" data-theme="병원뉴스" data-date="12.01" data-title="조선대병원, 로봇수술 1,000례 기념식 가져 … 첨단 수술 역량 입증"><img src="https://cdn.fornurse.co.kr/news/photo/202612/21694_43395_2720.jpg" alt="병원뉴스 최신 기사: 조선대병원, 로봇수술 1,000례 기념식"></a>
+        <a class="ring-card" style="--a:315deg;--r:10deg" href="visit.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21684" data-theme="널스탐방" data-date="11.27" data-title="외상의학 주임연구원 심민서, “임상 경험은 연구에서도 가치 있는 자산입니다”"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21684_43375_3753.jpg" alt="널스탐방 최신 기사: 외상의학 주임연구원 심민서 인터뷰"></a>
+        <a class="ring-card" style="--a:15deg;--r:-6deg" href="university.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21679" data-theme="대학뉴스" data-date="11.26" data-title="문경대학교 간호학과, ‘다문화가족 건강교육 프로그램 개발 발표회 및 시상식’ 개최"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21679_43365_259.jpg" alt="대학뉴스 최신 기사: 문경대학교 간호학과 발표회"></a>
+        <a class="ring-card" style="--a:75deg;--r:8deg" href="jobs.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21690" data-theme="널스채용" data-date="11.30" data-title="2026년 12월 1주 신규·경력간호사 채용"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21690_43386_4846.jpg" alt="널스채용 최신 기사: 12월 1주 간호사 채용공고"></a>
+        <a class="ring-card" style="--a:135deg;--r:-10deg" href="tube.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21620" data-theme="널싱튜브" data-date="11.23" data-title="[간호공부365] 초음파 검사의 종류와 장단점"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21620_43229_3248.jpg" alt="널싱튜브 최신 영상: 초음파 검사의 종류와 장단점"></a>
+        <a class="ring-card" style="--a:195deg;--r:6deg" href="library.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21592" data-theme="널싱서재" data-date="11.10" data-title="국제간호사 미국편 CRNA 마취전문간호사 입문편"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21592_43168_233.jpg" alt="널싱서재 최신 책: 국제간호사 미국편 CRNA 입문편"></a>
+      </div>
+
+      <!-- 오른쪽: 지금 가리키는 카드의 테마와 제목 -->
+      <div class="intro-now" aria-live="polite">
+        <ul class="intro-themes" aria-hidden="true">
+          <li>병원뉴스</li><li>널스탐방</li><li>대학뉴스</li><li>널스채용</li><li>널싱튜브</li><li>널싱서재</li>
+        </ul>
+        <a class="intro-headline" href="article.html"><small>12.01</small><b>조선대병원, 로봇수술 1,000례 기념식 가져 … 첨단 수술 역량 입증</b></a>
+      </div>
+
+      <p class="intro-scroll" aria-hidden="true"><span></span>SCROLL</p>
+      <a class="intro-all" href="#top">전체 뉴스 보기</a>
+
+      <!-- 스크롤하면 가운데에 나타나 가로로 돌아가는 사진 칸 -->
+      <div class="intro-frame" aria-hidden="true">
+        <img class="f-hand" src="assets/img/intro-hand.jpg" alt="" width="1200" height="1800">
+      </div>
+      <div class="intro-brand">
+        <p class="brand-en" role="img" aria-label="NURSES TIMES">N<svg class="steth" viewBox="0 0 100 100" aria-hidden="true"><path class="steth-u" d="M14 4 V52 a36 36 0 0 0 72 0 V4"/><circle cx="14" cy="4" r="6"/><circle cx="86" cy="4" r="6"/><path class="steth-tube" d="M50 88 C50 112 40 124 24 126"/><circle class="steth-bell" cx="14" cy="126" r="11"/><circle cx="14" cy="126" r="4"/></svg>RSES<span class="brand-gap"></span>TIMES</p>
+        <img class="brand-logo" src="https://cdn.fornurse.co.kr/image/logo/toplogo_20251028015052.png" alt="간호사타임즈" width="320" height="82">
+      </div>
+    </div>
+  </section>
+<!-- INTRO END -->
+
+  <!-- ============ 맨 위 작은 줄 ============ -->
+  <div class="topbar">
+    <div class="wrap topbar-in">
+      <p class="topbar-date">최종편집 2026.12.01 (화) 16:28</p>
+      <ul class="topbar-links">
+        <li><a href="https://www.fornurse.co.kr/com/jb.html">뉴스제보</a></li>
+        <li><a href="https://www.fornurse.co.kr/member/login.html">로그인</a></li>
+        <li><a href="https://www.fornurse.co.kr/member/index.html">회원가입</a></li>
+        <li><a class="topbar-book" href="https://fornursebook.com/" target="_blank" rel="noopener">포널스 북스토어</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ 제호 ============ -->
+  <header class="masthead">
+    <div class="wrap masthead-in">
+      <a class="mast-logo" href="#top" aria-label="간호사타임즈 처음으로">
+        <img src="https://cdn.fornurse.co.kr/image/logo/toplogo_20251028015052.png" alt="간호사타임즈" width="300" height="70">
+      </a>
+      <p class="mast-tag">간호사의 오늘을 기록합니다</p>
+    </div>
+  </header>
+
+  <!-- ============ 메뉴 (스크롤해도 위에 붙어 있음) ============ -->
+  <nav class="gnb" aria-label="주요 메뉴">
+    <div class="wrap gnb-in">
+      <button class="gnb-toggle" type="button" aria-expanded="false" aria-controls="gnbList" aria-label="전체 메뉴">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="gnb-mini" href="#top" aria-hidden="true" tabindex="-1">간호사타임즈</a>
+      <ul class="gnb-list" id="gnbList">
+        <li><a href="hospital.html">병원뉴스</a></li>
+        <li><a href="university.html">대학뉴스</a></li>
+        <li class="has-sub"><a href="visit.html">널스탐방</a>
+          <ul class="sub"><li><a href="visit.html?sub=국내%20간호사">국내 간호사</a></li><li><a href="visit.html?sub=국제%20간호사">국제 간호사</a></li><li><a href="visit.html?sub=예비%20간호사">예비 간호사</a></li></ul></li>
+        <li class="has-sub"><a href="jobs.html">널스채용</a>
+          <ul class="sub"><li><a href="jobs.html?sub=채용공고">채용공고</a></li><li><a href="jobs.html?sub=채용트렌드">채용트렌드</a></li></ul></li>
+        <li class="has-sub"><a href="library.html">널싱서재</a>
+          <ul class="sub"><li><a href="library.html?sub=임상책">임상책</a></li><li><a href="library.html?sub=국제간호">국제간호</a></li><li><a href="library.html?sub=에세이">에세이</a></li></ul></li>
+        <li class="has-sub"><a href="enursing.html">이널싱</a>
+          <ul class="sub"><li><a href="enursing.html?sub=간호교육">간호교육</a></li><li><a href="enursing.html?sub=국제간호">국제간호</a></li></ul></li>
+        <li><a href="paper.html">간호논문</a></li>
+        <li><a href="tube.html">널싱튜브</a></li>
+      </ul>
+      <form class="gnb-search" role="search" action="https://www.fornurse.co.kr/news/articleList.html" method="get">
+        <input type="hidden" name="view_type" value="sm">
+        <label class="sr-only" for="q">기사 검색</label>
+        <input id="q" name="sc_word" type="search" placeholder="기사 검색">
+        <button type="submit" aria-label="검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      </form>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <!-- ============ 1. 간호사, 오늘 (인터뷰 머리기사, 검정 바탕) ============ -->
+    <section class="today" aria-labelledby="todayTitle">
+      <div class="wrap">
+        <h2 class="sec-title sec-title--light" id="todayTitle"><a href="visit.html">간호사, 오늘</a></h2>
+        <div class="today-grid">
+          <article class="today-lead">
+            <a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21684">
+              <figure class="today-photo">
+                <img src="https://cdn.fornurse.co.kr/news/photo/semi/202611/202611271545470482743722_semi.jpg" alt="" width="600" height="750">
+              </figure>
+              <div class="today-copy">
+                <p class="today-who">외상의학 주임연구원 <b>심민서</b></p>
+                <h3 class="today-quote">임상 경험은 연구에서도 가치 있는 자산입니다</h3>
+                <p class="today-sum">임상 현장에서 시작해 공공보건과 보건의료 연구 분야로 활동 영역을 넓혀 온 이야기를 들었습니다.</p>
+                <span class="more">인터뷰 읽기</span>
+              </div>
+            </a>
+          </article>
+          <ul class="today-side">
+            <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21674">
+              <img src="https://cdn.fornurse.co.kr/news/thumbnail/semi/202611/2026112715460701375535427_semi_v150.jpg" alt="" width="150" height="150" loading="lazy">
+              <div><p class="today-who">미국간호사 <b>이나영</b></p><h3>CRNA라는 새로운 목표, 이제는 그 책임의 무게까지 배우고 있습니다</h3></div></a></li>
+            <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21655">
+              <img src="https://cdn.fornurse.co.kr/news/thumbnail/semi/202611/2026112509565201767260538_semi_v150.jpg" alt="" width="150" height="150" loading="lazy">
+              <div><p class="today-who">건강검진센터장 <b>박경국</b></p><h3>간호사로서의 경험을 더 넓은 세상에 전하고 싶어요</h3></div></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. 병원뉴스 + 많이 본 기사 ============ -->
+    <div class="wrap two-col">
+      <section class="news" aria-labelledby="hospTitle">
+        <h2 class="sec-title" id="hospTitle"><a href="hospital.html">병원뉴스</a></h2>
+        <div class="news-top">
+          <article class="card card--big"><a href="article.html">
+            <figure><img src="https://cdn.fornurse.co.kr/news/thumbnail/custom/20261201/21694_43395_2720_1796110041_500.jpg" alt="" width="500" height="333"></figure>
+            <h3>조선대병원, 로봇수술 1,000례 기념식 가져 … 첨단 수술 역량 입증</h3></a></article>
+          <article class="card"><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21693">
+            <figure><img src="https://cdn.fornurse.co.kr/news/thumbnail/custom/20261201/21693_43393_4317_1796107398_500.jpg" alt="" width="500" height="333" loading="lazy"></figure>
+            <h3>대한간호협회, ‘간호인력지원센터’ 대국민 광고 송출</h3></a></article>
+          <article class="card"><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21692">
+            <figure><img src="https://cdn.fornurse.co.kr/news/thumbnail/custom/20261201/21692_43391_514_1796082664_455.jpg" alt="" width="455" height="303" loading="lazy"></figure>
+            <h3>국립중앙의료원, 2026년 제1회 공공의료 임상시뮬레이션 심포지엄 개최</h3></a></article>
+        </div>
+        <ul class="headlines">
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21689">한국방문간호사회–한국재택의료협회, 재택의료·방문간호 연계 업무협약 체결</a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21685">대한간호학회 첫 학술대회, “간호 연구를 현장·정책으로”</a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21683">이대목동병원, 국내 첫 PTSD 전문 ‘이화트라우마센터’ 개소</a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21682">한양대학교병원 병원학교, ‘누리봄교실 개교 21주년 기념식’ 개최</a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21681">간협, ‘글로벌 간호 리더십’ 심포지엄…미래 정책 조명</a></li>
+        </ul>
+      </section>
+
+      <aside class="best" aria-labelledby="bestTitle">
+        <h2 class="sec-title" id="bestTitle">많이 본 기사</h2>
+        <ol class="best-list">
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21684">외상의학 주임연구원 심민서, “임상 경험은 연구에서도 가치 있는 자산입니다”</a></li>
+          <li><a href="article.html">조선대병원, 로봇수술 1,000례 기념식 가져 … 첨단 수술 역량 입증</a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21693">대한간호협회, ‘간호인력지원센터’ 대국민 광고 송출</a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21692">국립중앙의료원, 2026년 제1회 공공의료 임상시뮬레이션 심포지엄 개최</a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21689">한국방문간호사회–한국재택의료협회, 재택의료·방문간호 연계 업무협약 체결</a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21685">대한간호학회 첫 학술대회, “간호 연구를 현장·정책으로”</a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21683">이대목동병원, 국내 첫 PTSD 전문 ‘이화트라우마센터’ 개소</a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21682">한양대학교병원 병원학교, ‘누리봄교실 개교 21주년 기념식’ 개최</a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21681">간협, ‘글로벌 간호 리더십’ 심포지엄…미래 정책 조명</a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21620">[간호공부365] 초음파 검사의 종류와 장단점</a></li>
+        </ol>
+        <a class="job-banner" href="https://www.fornurse.co.kr/news/articleView.html?idxno=21690">
+          <span class="job-label">널스채용</span>
+          <strong>2026년 12월 1주<br>신규·경력간호사 채용</strong>
+          <span class="more">채용공고 보기</span>
+        </a>
+      </aside>
+    </div>
+
+    <!-- ============ 3. 대학뉴스 + 간호논문 ============ -->
+    <section class="band-mist">
+      <div class="wrap two-col two-col--even">
+        <section aria-labelledby="uniTitle">
+          <h2 class="sec-title" id="uniTitle"><a href="university.html">대학뉴스</a></h2>
+          <ul class="thumb-list">
+            <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21679"><img src="https://cdn.fornurse.co.kr/news/thumbnail/custom/20261201/21679_43365_259_1795667109_250.jpg" alt="" width="250" height="167" loading="lazy"><h3><small>문경대학교 간호학과</small>‘다문화가족 건강교육 프로그램 개발 발표회 및 시상식’ 개최</h3></a></li>
+            <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21651"><img src="https://cdn.fornurse.co.kr/news/thumbnail/custom/20261201/21651_43303_3641_1795063002_250.jpg" alt="" width="250" height="167" loading="lazy"><h3><small>전주대학교 간호학과</small>김보람 석사과정생, 을지 국제간호학술대회서 ‘Best Presentation Award’ 수상</h3></a></li>
+            <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21650"><img src="https://cdn.fornurse.co.kr/news/thumbnail/custom/20261201/21650_43301_3119_1795062680_250.jpg" alt="" width="250" height="167" loading="lazy"><h3><small>영산대학교 간호학과</small>‘제17회 나이팅게일 선서식’ 진행</h3></a></li>
+            <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21633"><img src="https://cdn.fornurse.co.kr/news/thumbnail/custom/20261201/21633_43256_5750_1794560271_250.jpg" alt="" width="250" height="167" loading="lazy"><h3><small>경복대학교 간호학과</small>‘SafeCare KBU-NET’팀, 남양주 AI 페스타 건강 체험존 운영</h3></a></li>
+            <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21631"><img src="https://cdn.fornurse.co.kr/news/thumbnail/custom/20261201/21631_43252_2633_1794554796_250.jpg" alt="" width="250" height="167" loading="lazy"><h3><small>극동대학교 간호학과</small>제19회 학술제 성료</h3></a></li>
+          </ul>
+        </section>
+        <section aria-labelledby="jobTitle">
+          <!-- 매주 올라오는 채용공고 (최근 1달) -->
+          <h2 class="sec-title" id="jobTitle"><a href="jobs.html">널스채용</a></h2>
+          <ul class="paper-list">
+            <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21690">2026년 12월 1주 신규·경력간호사 채용<small>11.30</small></a></li>
+            <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21664">2026년 11월 4주 신규·경력간호사 채용<small>11.24</small></a></li>
+            <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21635">2026년 11월 3주 신규·경력간호사 채용<small>11.17</small></a></li>
+            <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21585">2026년 11월 2주 신규·경력간호사 채용<small>11.09</small></a></li>
+          </ul>
+
+          <h2 class="sec-title sec-title--gap" id="libTitle"><a href="library.html">널싱서재</a></h2>
+          <a class="lib-one" href="https://www.fornurse.co.kr/news/articleView.html?idxno=21592">
+            <img src="https://cdn.fornurse.co.kr/news/thumbnail/custom/20261201/21592_43168_233_1794268953_600.jpg" alt="" width="600" height="400" loading="lazy">
+            <span><small>국제간호 · 새 책</small><b>국제간호사 미국편<br>CRNA 마취전문간호사 입문편</b><em class="more">만나보기</em></span>
+          </a>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ 4. 널싱튜브 (영상, 검정 바탕) ============ -->
+    <section class="tube" aria-labelledby="tubeTitle">
+      <div class="wrap">
+        <h2 class="sec-title sec-title--light" id="tubeTitle"><a href="tube.html">널싱튜브</a></h2>
+        <ul class="tube-list">
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21620"><figure><img src="https://cdn.fornurse.co.kr/news/thumbnail/custom/20261201/21620_43229_3248_1794443569_350.jpg" alt="" width="350" height="197" loading="lazy"><span class="play" aria-hidden="true"></span></figure><p class="tube-ch">간호공부365</p><h3>초음파 검사의 종류와 장단점</h3></a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21619"><figure><img src="https://cdn.fornurse.co.kr/news/thumbnail/custom/20261201/21619_43228_2717_1794443237_350.jpg" alt="" width="350" height="197" loading="lazy"><span class="play" aria-hidden="true"></span></figure><p class="tube-ch">담다 damda</p><h3>꿈꾸던 어른이 되었나요? 5년 차 중환자실 간호사의 새로운 선택</h3></a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21618"><figure><img src="https://cdn.fornurse.co.kr/news/thumbnail/custom/20261201/21618_43226_2350_1794443030_350.jpg" alt="" width="350" height="197" loading="lazy"><span class="play" aria-hidden="true"></span></figure><p class="tube-ch">요리조리셜리</p><h3>호주 신규 간호사 합격, 공립병원 vs 사립병원 비교</h3></a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21617"><figure><img src="https://cdn.fornurse.co.kr/news/photo/202611/21617_43224_218.jpg" alt="" width="640" height="360" loading="lazy"><span class="play" aria-hidden="true"></span></figure><p class="tube-ch">쩡크쩡크</p><h3>독립 후 한 달 차 일상, 졸업생의 연고전 나들이</h3></a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21615"><figure><img src="https://cdn.fornurse.co.kr/news/photo/202611/21615_43222_1822.jpg" alt="" width="640" height="360" loading="lazy"><span class="play" aria-hidden="true"></span></figure><p class="tube-ch">하루살이 하은이</p><h3>수술실 실습은 처음이라… 수술실·회복실 실습에서 살아남기</h3></a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21614"><figure><img src="https://cdn.fornurse.co.kr/news/photo/202611/21614_43220_1320.jpg" alt="" width="640" height="360" loading="lazy"><span class="play" aria-hidden="true"></span></figure><p class="tube-ch">옆집간호사 구슬언니</p><h3>채혈을 수액 놓듯 하면 자꾸 실패해요, 신규 간호사 꿀팁</h3></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 5. 이널싱 · 이슈플러스 ============ -->
+    <div class="wrap two-col two-col--even">
+      <section aria-labelledby="visitTitle">
+        <h2 class="sec-title" id="visitTitle"><a href="visit.html">널스탐방</a></h2>
+        <ul class="thumb-list thumb-list--compact">
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21646"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21646_43290_432.png" alt="" width="300" height="200" loading="lazy"><h3><small>국제 간호사</small>실리콘밸리 간호사, “미국 병원에서 겪는 평범한 일상을 만화로 기록하고 싶었어요”</h3></a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21636"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21636_43265_3529.jpeg" alt="" width="300" height="200" loading="lazy"><h3><small>국내 간호사</small>5년차 간호사 ‘빵쌤’ 이나경, “신규 선생님들 곁에서 웃음과 힘이 되어 주고 싶어요”</h3></a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21628"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21628_43245_448.jpg" alt="" width="300" height="200" loading="lazy"><h3><small>국내 간호사</small>배우가 된 간호사 박현진, “환자를 이해했던 경험이 이제는 인물을 이해하는 힘이 됐습니다”</h3></a></li>
+        </ul>
+      </section>
+      <section aria-labelledby="issueTitle">
+        <h2 class="sec-title" id="issueTitle"><a href="https://www.fornurse.co.kr/news/articleList.html?box_idxno=15&view_type=sm">이슈플러스</a></h2>
+        <ul class="thumb-list thumb-list--compact">
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21684"><img src="https://cdn.fornurse.co.kr/news/thumbnail/custom/20261201/21684_43375_3753_1795761473_250.jpg" alt="" width="250" height="167" loading="lazy"><h3><small>간호사, 오늘</small>외상의학 주임연구원 심민서, “임상 경험은 연구에서도 가치 있는 자산입니다”</h3></a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21690"><img src="https://cdn.fornurse.co.kr/news/thumbnail/custom/20261201/21690_43386_4846_1796021326_250.jpg" alt="" width="250" height="167" loading="lazy"><h3><small>채용공고</small>2026년 12월 1주 신규, 경력간호사 채용</h3></a></li>
+          <li><a href="https://www.fornurse.co.kr/news/articleView.html?idxno=21601"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21601_43192_5550.png" alt="" width="300" height="200" loading="lazy"><h3><small>대학뉴스</small>간호대생 3명 중 1명, 원거리 실습으로 “학업 중단 고민”</h3></a></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- ============ 6. 제보 띠 ============ -->
+    <section class="tip" aria-label="뉴스 제보">
+      <div class="wrap tip-in">
+        <p><strong>간호 현장의 소식을 알려 주세요</strong>병원·학교·동료 간호사의 이야기를 기다립니다.</p>
+        <a class="btn" href="https://www.fornurse.co.kr/com/jb.html">뉴스 제보하기</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 하단 (매체 정보) ============ -->
+  <footer class="footer">
+    <div class="wrap">
+      <ul class="footer-links">
+        <li><a href="#">매체소개</a></li><li><a href="https://www.fornurse.co.kr/com/jb.html">기사제보</a></li><li><a href="#">광고문의</a></li><li><a href="#">이용약관</a></li><li><a href="#"><b>개인정보처리방침</b></a></li><li><a href="#">청소년보호정책</a></li><li><a href="#">저작권보호정책</a></li><li><a href="#">이메일무단수집거부</a></li>
+      </ul>
+      <div class="footer-body">
+        <p class="footer-name">간호사타임즈</p>
+        <dl class="footer-info">
+          <div><dt>주소</dt><dd>서울특별시 강북구 노해로8길 22, 2~3층(경남아너스빌)</dd></div>
+          <div><dt>대표전화</dt><dd><a href="tel:02-905-9671">02-905-9671</a></dd></div>
+          <div><dt>팩스</dt><dd>02-905-9670</dd></div>
+          <div><dt>문의</dt><dd><a href="mailto:fornurse3@gmail.com">fornurse3@gmail.com</a></dd></div>
+          <div><dt>법인명</dt><dd>포널스</dd></div>
+          <div><dt>제호</dt><dd>간호사타임즈</dd></div>
+          <div><dt>등록번호</dt><dd>서울 아 52723</dd></div>
+          <div><dt>등록일</dt><dd>2019-11-25</dd></div>
+          <div><dt>발행일</dt><dd>2020-01-15</dd></div>
+          <div><dt>발행인·청소년보호책임자</dt><dd>모형중</dd></div>
+          <div><dt>편집인</dt><dd>박지혜</dd></div>
+        </dl>
+        <p class="footer-copy">간호사타임즈 모든 콘텐츠(영상, 기사, 사진)는 저작권법의 보호를 받으며, 무단 전재·복사·배포를 금합니다.<br>Copyright © 간호사타임즈. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></a>
+  <script src="js/main.js"></script>
+</body>
+</html>
