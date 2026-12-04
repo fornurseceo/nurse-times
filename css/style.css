@@ -388,15 +388,17 @@ a h3 { transition: color .2s; }
 
 /* 주사기 각도: --aim(가리킬 카드 쪽, 부드럽게 돎) + --spin(스크롤 한 바퀴) */
 @property --aim { syntax: '<angle>'; inherits: true; initial-value: 30deg; }
-/* 가운데 --cx: 오른쪽 제목 칸을 뺀 나머지의 가운데 (왼쪽이 비어 보이지 않게)
-   둘레 반지름 --R: 세 값 중 가장 작은 것
-   ① 위아래: 12시 카드 위 이름이 로고(84px) 아래, 6시 카드 아래 이름이 아래 문구(약 90px)와 안 겹치게
-   ② 옆: 왼쪽 끝 3vw, 오른쪽 카드가 오른쪽 제목 칸 앞 40px 에서 멈추게  ③ 너무 커지지 않게 380px */
-.intro-stage { --card: clamp(70px, 6.4vw, 104px); --cx: calc((100% - var(--now-r) - var(--now-w) - 40px + 3vw) / 2); --cy: calc(50% - 4px);
-  --R: min(calc(50vh - 120px - var(--card) / 2), calc((50vh - 92px) / 1.215), calc((100vw - var(--now-r) - var(--now-w) - 40px - 3vw) / 2 - var(--card) / 2), 380px); }
+/* PC 배치: 왼쪽 세로 문구 칸(--left) | 시계·카드 | 오른쪽 제목 칸(--now-w)
+   --cx = 왼쪽 칸과 오른쪽 칸 사이의 가운데, --cy = 위 로고(84px) 아래 ~ 화면 아래 사이
+   둘레 반지름 --R: ① 위: 12시 카드가 로고 아래  아래: 6시 카드 밑 이름이 화면 끝 24px 위
+   ② 옆: 왼쪽 칸과 오른쪽 제목 칸 앞 40px 사이  ③ 너무 커지지 않게 400px
+   시계는 카드 안쪽 끝보다 42px 작게(카드 밑 이름이 들어갈 틈) → 카드와 시계가 안 겹침 */
+.intro-stage { --card: clamp(70px, 6.4vw, 104px); --left: calc(3.4vw + 64px);
+  --cx: calc((var(--left) + 100% - var(--now-r) - var(--now-w) - 40px) / 2); --cy: calc(50% + 14px);
+  --R: min(calc(50vh - 70px - var(--card) / 2), calc((100vw - var(--left) - var(--now-r) - var(--now-w) - 40px) / 2 - var(--card) / 2), 400px); }
 .intro-ring { position: absolute; inset: 0; z-index: 2; --spin: 0deg; transition: --aim .7s cubic-bezier(.3,.9,.3,1.15); }
-/* 가운데 큰 시계: 지름 = 둘레 반지름의 2.43배 → 카드 6장이 시계판 위 시각 표시처럼 놓임(테는 카드 바깥). 바늘은 시계 가운데를 중심으로 돎 */
-.intro-clock { position: absolute; left: var(--cx); top: var(--cy); width: calc(var(--R) * 2.43); aspect-ratio: 1; transform: translate(-50%, -50%); container-type: inline-size; will-change: transform; }
+/* 가운데 큰 시계: 카드 안쪽 끝까지 꽉 차게 (카드 밑 이름 들어갈 42px 만 남김). 바늘은 시계 가운데를 중심으로 돎 */
+.intro-clock { position: absolute; left: var(--cx); top: var(--cy); width: calc((var(--R) - var(--card) / 2 - 42px) * 2); aspect-ratio: 1; transform: translate(-50%, -50%); container-type: inline-size; will-change: transform; }
 .clock-face { position: relative; width: 100%; height: 100%; }
 /* 시계 안을 채우는 색: 스크롤하면 시계가 커지면서 이 색이 다음 화면 바탕이 됨 */
 .clock-fill { position: absolute; inset: 2.4%; border-radius: 50%; background: var(--nt-end); opacity: 0; }
@@ -416,8 +418,6 @@ a h3 { transition: color .2s; }
   transform: translate(-50%, -50%) rotate(var(--r)); box-shadow: 0 0 0 4px #fff, 0 12px 30px rgba(28,43,58,.16); transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; }
 .ring-card img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .ring-card::before { content: attr(data-theme); position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); font-size: 13px; font-weight: 800; letter-spacing: .02em; line-height: 1; color: var(--ink); white-space: nowrap; pointer-events: none; transition: color .3s; }
-/* 이름은 모두 시계 안쪽으로: 12·2·10시 카드는 아래, 4·6·8시 카드는 위 (바깥에 두면 시계 테와 겹침) */
-.ring-card:nth-of-type(3)::before, .ring-card:nth-of-type(4)::before, .ring-card:nth-of-type(5)::before { top: auto; bottom: calc(100% + 10px); }
 .ring-card.is-on::before { color: var(--nt-blue); }
 .ring-card.is-on, .ring-card:hover, .ring-card:focus-visible { transform: translate(-50%, -50%) rotate(0deg) scale(1.14); box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--nt-blue), 0 18px 38px rgba(28,43,58,.24); z-index: 2; }
 
@@ -436,8 +436,10 @@ a h3 { transition: color .2s; }
 .intro-all:hover { background: var(--ink); transform: translateY(-2px); }
 
 /* 아래 가운데 문구 + 파란 붓선 */
-.intro-tagline { position: absolute; z-index: 3; left: var(--cx); bottom: 3.6vh; transform: translateX(-50%); font-family: "Noto Serif KR", serif; font-weight: 500; font-size: clamp(17px, 1.6vw, 24px); letter-spacing: -.03em; color: var(--ink); white-space: nowrap; }
-.intro-tagline svg { display: block; width: 72%; height: 12px; margin: 2px auto 0; overflow: visible; }
+.intro-tagline { position: absolute; z-index: 3; left: calc(3.4vw + 10px); top: 118px; writing-mode: vertical-rl; font-family: "Noto Serif KR", serif; font-weight: 500; font-size: clamp(17px, min(1.7vw, 2.7vh), 26px); letter-spacing: .14em; color: var(--ink); white-space: nowrap; padding-left: 16px; }
+.intro-tagline::before { content: ""; position: absolute; left: 0; top: .2em; width: 3px; height: 46%; border-radius: 3px; background: var(--nt-blue); }
+.intro-tagline .tg-p { display: none; }   /* 세로 글에선 쉼표·마침표가 어색해서 PC 에선 뺌 */
+.intro-tagline svg { display: none; width: 72%; height: 12px; margin: 2px auto 0; overflow: visible; }
 .intro-tagline path { fill: none; stroke: var(--nt-blue); stroke-width: 3; stroke-linecap: round; }
 
 .intro-scroll { position: absolute; z-index: 3; left: 3.4vw; bottom: 4vh; display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: .16em; color: var(--ink-soft); }
@@ -492,9 +494,11 @@ a h3 { transition: color .2s; }
   .intro-util { gap: 14px; }
   .intro-tagline { top: 66px; bottom: auto; font-size: 17px; }
   .intro-stage { --card: 54px; --cx: 50%; --cy: calc(50% + 6px); --R: min(40vw, calc(50vh - 176px)); }
-  .intro-tagline { left: 50%; }
-  .intro-clock { width: calc(var(--R) * 1.46); }   /* 휴대폰은 예전 크기 그대로(카드가 시계 바깥), 이름도 카드 아래 */
-  .ring-card:nth-of-type(n)::before { top: calc(100% + 6px); bottom: auto; }
+  .intro-tagline { left: 50%; transform: translateX(-50%); writing-mode: horizontal-tb; letter-spacing: -.03em; padding-left: 0; }
+  .intro-tagline::before { display: none; }
+  .intro-tagline svg { display: block; }
+  .intro-tagline .tg-p { display: inline; }
+  .intro-clock { width: calc(var(--R) * 1.46); }   /* 휴대폰은 예전 그대로(사용자 확인): 12시 카드 이름만 카드 위 */
   .ring-card:first-of-type::before { top: auto; bottom: calc(100% + 6px); }
   .ring-card::before { font-size: 11px; top: calc(100% + 6px); letter-spacing: 0; }
   .intro-now { top: auto; bottom: 8vh; left: 16px; right: 16px; width: auto; transform: none; text-align: left; }
