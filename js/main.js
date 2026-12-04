@@ -139,24 +139,56 @@
   render();
 })();
 
-// 게시판: 작은 게시판 탭(전체·국내 간호사 …)으로 목록 거르기. 주소에 ?sub=국내 간호사 가 있으면 그 탭부터
+// 게시판: 작은 게시판 탭(전체·국내 간호사 …)으로 거르고, 20건씩 쪽 번호로 나눔
+//  주소 ?sub=국내 간호사&page=2 를 읽고 씀 (새로고침·뒤로 가기에도 그 쪽 그대로)
 (function () {
-  var tabs = [].slice.call(document.querySelectorAll('.board-tabs button'));
   var list = document.getElementById('boardList');
-  if (!tabs.length || !list) return;
+  if (!list) return;
+  var tabs = [].slice.call(document.querySelectorAll('.board-tabs button'));
+  var pager = document.querySelector('[data-pager]');
+  var per = pager ? +pager.dataset.pager : 1e9;
   var items = [].slice.call(list.children), empty = document.querySelector('.board-empty');
-  function pick(sub) {
-    var shown = 0;
-    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.sub === sub ? 'true' : 'false'); });
-    items.forEach(function (li) { var ok = !sub || li.dataset.sub === sub; li.hidden = !ok; if (ok) shown++; });
-    empty.hidden = shown > 0;
+  var sub = '', page = 1;
+  function url() {
+    var q = new URLSearchParams();
+    if (sub) q.set('sub', sub);
+    if (page > 1) q.set('page', page);
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
   }
-  tabs.forEach(function (t) { t.addEventListener('click', function () {
-    pick(t.dataset.sub);
-    history.replaceState(null, '', t.dataset.sub ? '?sub=' + encodeURIComponent(t.dataset.sub) : location.pathname);
-  }); });
-  var q = new URLSearchParams(location.search).get('sub');
-  if (q && tabs.some(function (t) { return t.dataset.sub === q; })) pick(q);
+  function link(n, label, cur, dis, aria) {
+    var a = document.createElement('a');
+    a.textContent = label; a.href = '#';
+    if (aria) a.setAttribute('aria-label', aria);
+    if (label === '‹' || label === '›') a.className = 'pager-arrow';
+    if (cur) a.setAttribute('aria-current', 'page');
+    if (dis) a.setAttribute('aria-disabled', 'true');
+    else a.addEventListener('click', function (e) { e.preventDefault(); go(n, true); });
+    return a;
+  }
+  function go(n, scroll) {
+    var shown = items.filter(function (li) { return !sub || li.dataset.sub === sub; });
+    var pages = Math.max(1, Math.ceil(shown.length / per));
+    page = Math.min(Math.max(1, n), pages);
+    items.forEach(function (li) { li.hidden = true; });
+    shown.slice((page - 1) * per, page * per).forEach(function (li) { li.hidden = false; });
+    if (empty) empty.hidden = shown.length > 0;
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.sub === sub ? 'true' : 'false'); });
+    if (pager) {
+      pager.innerHTML = '';
+      pager.hidden = pages < 2;
+      // 쪽 번호는 지금 쪽 둘레 10개까지
+      var from = Math.max(1, Math.min(page - 4, pages - 9)), to = Math.min(pages, from + 9);
+      pager.appendChild(link(page - 1, '‹', false, page === 1, '이전 페이지'));
+      for (var k = from; k <= to; k++) pager.appendChild(link(k, String(k), k === page, false));
+      pager.appendChild(link(page + 1, '›', false, page === pages, '다음 페이지'));
+    }
+    url();
+    if (scroll) list.scrollIntoView({ block: 'start' });
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { sub = t.dataset.sub; go(1); }); });
+  var q = new URLSearchParams(location.search);
+  if (q.get('sub') && tabs.some(function (t) { return t.dataset.sub === q.get('sub'); })) sub = q.get('sub');
+  go(+q.get('page') || 1);
 })();
 
 // 널스채용 캘린더: 날짜를 누르면 오른쪽(휴대폰은 아래)에 그날 마감 공고. 처음엔 오늘(없으면 가장 가까운 다음 날)
