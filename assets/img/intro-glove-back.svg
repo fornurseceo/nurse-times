@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -150 900 900">
+  <!-- 장갑 낀 손 (시계 뒤): 손등 + 손목. _gen/nt_glove.py 가 만든 그림 -->
+  <defs>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="582.8" y1="582.8" x2="681.8" y2="681.8">
+      <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="m"><rect x="-150" y="-150" width="900" height="900" fill="url(#fade)"/></mask>
+  </defs>
+  <g mask="url(#m)" stroke="#111" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M300.0 300.0 L603.8 212.9 L606.6 223.6 L609.1 234.3 L611.2 245.1 L612.9 256.0 L614.3 267.0 L615.2 278.0 L615.8 289.0 L616.0 300.0 L615.8 311.0 L615.2 322.0 L614.3 333.0 L612.9 344.0 L611.2 354.9 L609.1 365.7 L606.6 376.4 L603.8 387.1 L600.5 397.6 L596.9 408.1 L593.0 418.4 L588.7 428.5 L584.0 438.5 L579.0 448.4 L573.7 458.0 L594.2 472.5 L657.8 536.2 L700.2 578.6 L746.2 624.6 L624.6 746.2 L578.6 700.2 L536.2 657.8 L472.5 594.2 L449.3 580.8 L439.4 585.8 L429.3 590.5 L419.1 594.8 L408.8 598.8 L398.3 602.4 L387.7 605.7 L376.9 608.6 L366.1 611.1 L355.2 613.2 L344.3 614.9 L333.2 616.3 L322.2 617.2 L311.1 617.8 L300.0 618.0 L288.9 617.8 L277.8 617.2Z" fill="#FFFFFF"/>
+    <path d="M682.5 560.9 L560.9 682.5" fill="none"/>
+  </g>
+</svg>
