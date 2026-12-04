@@ -67,10 +67,10 @@
 
   var on = 0, timer = null, progress = 0;
   // 분침(주사기 그림은 바늘이 위 = -90°)이 카드 쪽을 가리키도록 돌릴 각도. 가까운 방향으로 돎
-  var ring = intro.querySelector('.intro-ring'), syringe = intro.querySelector('.intro-clock'), aim = null;
+  var ring = intro.querySelector('.intro-ring'), aim = null;
   function point(card) {
-    var s = syringe.getBoundingClientRect(), r = card.getBoundingClientRect();
-    var deg = Math.atan2((r.top + r.height / 2) - (s.top + s.height / 2), (r.left + r.width / 2) - (s.left + s.width / 2)) * 180 / Math.PI + 90;
+    // 화면 위치를 재면 스크롤로 돈 만큼(--spin)이 두 번 더해져 어긋남 → 카드의 둘레 각도(--a)로 바로 계산
+    var deg = parseFloat(card.style.getPropertyValue('--a')) + 90;
     if (aim === null) aim = deg; else aim += ((deg - aim) % 360 + 540) % 360 - 180;
     ring.style.setProperty('--aim', aim + 'deg');
   }
@@ -91,7 +91,6 @@
     c.addEventListener('focus', function () { stop(); show(k); });
     c.addEventListener('mouseleave', start);
   });
-  window.addEventListener('resize', function () { point(cards[on]); });
   show(0); start();
   // 카드 = 게시판별 최신 기사: 깃허브가 1시간마다 data/intro-cards.json 을 새로 만듦(.github/workflows/intro-cards.yml)
   //  파일이 있으면 사진·제목·날짜·기사 링크를 그걸로 바꿈. 못 읽으면 html 에 적힌 카드 그대로
