@@ -1,0 +1,41 @@
+# 첫 화면 시계 둘레 카드 6장을 게시판별 최신 기사로 자동 갱신 (1시간마다, 바뀐 게 있을 때만 커밋)
+name: 첫 화면 카드 최신 기사로
+
+on:
+  schedule:
+    - cron: "17 * * * *"      # 매시 17분 (UTC 기준, 한국 시간도 매시 17분)
+  workflow_dispatch:          # Actions 탭에서 손으로 바로 실행
+
+permissions:
+  contents: write
+
+concurrency:
+  group: intro-cards
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 브라우저 준비
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: 게시판별 최신 기사 읽기
+        run: python .github/scripts/intro_cards.py
+      - name: 바뀌었으면 저장
+        run: |
+          if git diff --quiet -- data/intro-cards.json && git ls-files --error-unmatch data/intro-cards.json >/dev/null 2>&1; then
+            echo "바뀐 것 없음"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/intro-cards.json
+          git commit -m "첫 화면 카드: 최신 기사로 자동 갱신"
+          git pull --rebase
+          git push

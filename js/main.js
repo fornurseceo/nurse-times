@@ -93,6 +93,21 @@
   });
   window.addEventListener('resize', function () { point(cards[on]); });
   show(0); start();
+  // 카드 = 게시판별 최신 기사: 깃허브가 1시간마다 data/intro-cards.json 을 새로 만듦(.github/workflows/intro-cards.yml)
+  //  파일이 있으면 사진·제목·날짜·기사 링크를 그걸로 바꿈. 못 읽으면 html 에 적힌 카드 그대로
+  if (window.fetch) fetch('data/intro-cards.json?t=' + Math.floor(Date.now() / 6e5), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.cards) return;
+      d.cards.forEach(function (n) {
+        var c = cards.filter(function (x) { return x.dataset.theme === n.theme; })[0];
+        if (!c) return;
+        var img = c.querySelector('img');
+        if (n.img && img.getAttribute('src') !== n.img) { img.src = n.img; img.alt = n.theme + ' 최신 기사: ' + n.title; }
+        c.dataset.article = n.article; c.dataset.date = n.date; c.dataset.title = n.title;
+      });
+      show(on);
+    }).catch(function () {});
   if (reduce) return;
 
   var clamp = function (v) { return Math.min(Math.max(v, 0), 1); };
