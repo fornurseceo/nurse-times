@@ -60,7 +60,7 @@
   var themes = [].slice.call(intro.querySelectorAll('.intro-themes li'));
   var head = intro.querySelector('.intro-headline');
   var brand = intro.querySelector('.intro-brand');
-  var fades = [].slice.call(intro.querySelectorAll('.ring-card, .ring-line, .intro-now, .intro-scroll, .intro-tagline, .intro-head'));
+  var fades = [].slice.call(intro.querySelectorAll('.ring-card, .intro-now, .intro-scroll, .intro-tagline, .intro-head'));
   var clock = intro.querySelector('.intro-clock'), fill = intro.querySelector('.clock-fill');
   var inner = [].slice.call(intro.querySelectorAll('.clock-hand, .clock-pin, .clock-rn, .clock-name'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

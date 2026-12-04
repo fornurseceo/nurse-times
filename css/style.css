@@ -393,11 +393,8 @@ a h3 { transition: color .2s; }
 .intro-ring { position: absolute; inset: 0; z-index: 2; --card: clamp(84px, 8vw, 128px); --cx: 50%; --cy: calc(50% - 8px);
   --R: min(calc(50vh - 100px - var(--card) / 2), calc(50vw - var(--now-r) - var(--now-w) - 40px - var(--card) / 2), 360px);
   --spin: 0deg; transition: --aim .7s cubic-bezier(.3,.9,.3,1.15); }
-/* 카드를 잇는 얇은 파란 원 + 카드 사이 점 */
-.ring-line { position: absolute; left: var(--cx); top: var(--cy); width: calc(var(--R) * 2); aspect-ratio: 1; border: 1.5px solid color-mix(in srgb, var(--nt-blue) 30%, transparent); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
-.ring-line i { position: absolute; left: calc(50% + var(--R) * cos(var(--a))); top: calc(50% + var(--R) * sin(var(--a))); width: 7px; height: 7px; border-radius: 50%; background: var(--nt-blue); transform: translate(-50%, -50%); }
-/* 가운데 큰 시계: 지름 = 둘레 반지름의 1.36배 (카드 안쪽 끝과 안 겹침). 바늘은 시계 가운데를 중심으로 돎 */
-.intro-clock { position: absolute; left: var(--cx); top: var(--cy); width: calc(var(--R) * 1.36); aspect-ratio: 1; transform: translate(-50%, -50%); container-type: inline-size; will-change: transform; }
+/* 가운데 큰 시계: 지름 = 둘레 반지름의 1.5배 (카드 안쪽 끝과 안 겹침). 바늘은 시계 가운데를 중심으로 돎 */
+.intro-clock { position: absolute; left: var(--cx); top: var(--cy); width: calc(var(--R) * 1.5); aspect-ratio: 1; transform: translate(-50%, -50%); container-type: inline-size; will-change: transform; }
 .clock-face { position: relative; width: 100%; height: 100%; }
 /* 시계 안을 채우는 색: 스크롤하면 시계가 커지면서 이 색이 다음 화면 바탕이 됨 */
 .clock-fill { position: absolute; inset: 2.4%; border-radius: 50%; background: var(--nt-end); opacity: 0; }
@@ -456,9 +453,8 @@ a h3 { transition: color .2s; }
 
 /* 처음 열릴 때 한 번: 시계 → 카드 차례로 또렷해짐 */
 @media (prefers-reduced-motion: no-preference) {
-  .intro-clock, .ring-card, .intro-now, .intro-head, .intro-tagline, .ring-line { animation: sharpen 1s cubic-bezier(.2,.8,.2,1) backwards; }
+  .intro-clock, .ring-card, .intro-now, .intro-head , .intro-tagline { animation: sharpen 1s cubic-bezier(.2,.8,.2,1) backwards; }
   .intro-clock { animation-name: drop; animation-delay: .2s; animation-duration: 1.2s; }
-  .ring-line { animation-name: card-in; animation-delay: .5s; }
   .ring-card { animation-name: card-in; }
   .ring-card:nth-of-type(1) { animation-delay: .7s; } .ring-card:nth-of-type(2) { animation-delay: .8s; } .ring-card:nth-of-type(3) { animation-delay: .9s; }
   .ring-card:nth-of-type(4) { animation-delay: 1s; } .ring-card:nth-of-type(5) { animation-delay: 1.1s; } .ring-card:nth-of-type(6) { animation-delay: 1.2s; }
