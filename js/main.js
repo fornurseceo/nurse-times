@@ -103,7 +103,8 @@
     var r = intro.getBoundingClientRect();
     var W = stage.clientWidth, H = stage.clientHeight;
     progress = clamp(-r.top / (r.height - H));
-    var p = progress;
+    // 휴대폰(세로 화면): 주사기 한 바퀴를 짧게 — 스크롤 .2 만에 한 바퀴, 나머지(손 사진~글자)는 원래 비율 그대로
+    var p = H > W ? (progress < .2 ? progress * (.32 / .2) : .32 + (progress - .2) * (.68 / .8)) : progress;
 
     // 구간: .02~.32 주사기 한 바퀴 / .34~.50 세로 사진 나타남 / .54~.78 가로로 돌며 화면 가득 / .78~.92 글자
     var spin = ease(seg(p, .02, .32));
@@ -155,4 +156,72 @@
   }); });
   var q = new URLSearchParams(location.search).get('sub');
   if (q && tabs.some(function (t) { return t.dataset.sub === q; })) pick(q);
+})();
+
+// 널스채용 캘린더: 날짜를 누르면 오른쪽(휴대폰은 아래)에 그날 마감 공고. 처음엔 오늘(없으면 가장 가까운 다음 날)
+(function () {
+  var cal = document.querySelector('[data-cal]');
+  if (!cal) return;
+  var btns = [].slice.call(cal.querySelectorAll('button.cal-day'));
+  var lists = [].slice.call(document.querySelectorAll('.cal-list'));
+  function pick(day) {
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.day === day ? 'true' : 'false'); });
+    lists.forEach(function (l) { l.hidden = l.dataset.day !== day; });
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.day); }); });
+  var t = new Date(), today = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
+  var next = btns.filter(function (b) { return b.dataset.day >= today; })[0] || btns[btns.length - 1];
+  if (next) pick(next.dataset.day);
+})();
+
+// 한 줄 롤링(널싱튜브): 4.5초마다 한 칸씩, 끝이면 처음으로. 마우스를 올리거나 손으로 만지면 멈춤
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-roll]').forEach(function (list) {
+    var box = list.closest('section') || document;
+    var prev = box.querySelector('[data-roll-prev]'), next = box.querySelector('[data-roll-next]');
+    function step() { var li = list.children[0]; return li ? li.getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap || 0) : list.clientWidth; }
+    function atEnd() { return list.scrollLeft + list.clientWidth >= list.scrollWidth - 4; }
+    function go(dir) {
+      if (dir > 0 && atEnd()) list.scrollTo({ left: 0 });
+      else if (dir < 0 && list.scrollLeft <= 4) list.scrollTo({ left: list.scrollWidth });
+      else list.scrollBy({ left: dir * step() });
+    }
+    if (prev) prev.addEventListener('click', function () { go(-1); });
+    if (next) next.addEventListener('click', function () { go(1); });
+    if (reduce) return;
+    var timer = null, hold = false, seen = false;
+    function tick() { if (!hold && seen && !document.hidden) go(1); }
+    timer = setInterval(tick, 4500);
+    ['mouseenter', 'focusin', 'pointerdown', 'touchstart'].forEach(function (e) { list.addEventListener(e, function () { hold = true; }, { passive: true }); });
+    ['mouseleave', 'focusout'].forEach(function (e) { list.addEventListener(e, function () { hold = false; }); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(list); else seen = true;
+  });
+})();
+
+// 광고 롤링배너: 4초마다 다음 광고. 아래 점을 누르면 그 광고로
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-ad]').forEach(function (ad) {
+    var track = ad.querySelector('.ad-track'), slides = track.children, dots = ad.querySelector('.ad-dots'), i = 0, hold = false;
+    if (slides.length < 2) return;
+    [].forEach.call(slides, function (s, k) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('aria-label', (k + 1) + '번째 광고');
+      b.addEventListener('click', function () { go(k); });
+      dots.appendChild(b);
+    });
+    function go(k) {
+      i = (k + slides.length) % slides.length;
+      track.style.transform = 'translateX(' + (-100 * i) + '%)';
+      [].forEach.call(slides, function (s, n) { s.setAttribute('aria-hidden', n === i ? 'false' : 'true'); var a = s.querySelector('a'); if (a) a.tabIndex = n === i ? 0 : -1; });
+      [].forEach.call(dots.children, function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+    }
+    go(0);
+    ad.addEventListener('mouseenter', function () { hold = true; });
+    ad.addEventListener('mouseleave', function () { hold = false; });
+    ad.addEventListener('focusin', function () { hold = true; });
+    ad.addEventListener('focusout', function () { hold = false; });
+    if (!reduce) setInterval(function () { if (!hold && !document.hidden) go(i + 1); }, 4000);
+  });
 })();
