@@ -61,15 +61,15 @@
   var head = intro.querySelector('.intro-headline');
   var frame = intro.querySelector('.intro-frame');
   var brand = intro.querySelector('.intro-brand');
-  var fades = [].slice.call(intro.querySelectorAll('.intro-mark, .intro-syringe, .ring-card, .intro-now, .intro-scroll, .intro-all, .intro-head'));
+  var fades = [].slice.call(intro.querySelectorAll('.intro-mark, .intro-clock, .ring-card, .intro-now, .intro-scroll, .intro-all, .intro-head'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var on = 0, timer = null, progress = 0;
-  // 주사기 바늘(그림에서 왼쪽 위 = 225°)이 카드 쪽을 가리키도록 돌릴 각도. 가까운 방향으로 돎
-  var ring = intro.querySelector('.intro-ring'), syringe = intro.querySelector('.intro-syringe'), aim = null;
+  // 시침(주사기 그림은 바늘이 위 = -90°)이 카드 쪽을 가리키도록 돌릴 각도. 가까운 방향으로 돎
+  var ring = intro.querySelector('.intro-ring'), syringe = intro.querySelector('.intro-clock'), aim = null;
   function point(card) {
     var s = syringe.getBoundingClientRect(), r = card.getBoundingClientRect();
-    var deg = Math.atan2((r.top + r.height / 2) - (s.top + s.height / 2), (r.left + r.width / 2) - (s.left + s.width / 2)) * 180 / Math.PI - 225;
+    var deg = Math.atan2((r.top + r.height / 2) - (s.top + s.height / 2), (r.left + r.width / 2) - (s.left + s.width / 2)) * 180 / Math.PI + 90;
     if (aim === null) aim = deg; else aim += ((deg - aim) % 360 + 540) % 360 - 180;
     ring.style.setProperty('--aim', aim + 'deg');
   }
@@ -91,6 +91,9 @@
     c.addEventListener('mouseleave', start);
   });
   window.addEventListener('resize', function () { point(cards[on]); });
+  // 분침: 지금 시각의 분을 가리킴 (1초마다)
+  function tickMin() { var d = new Date(); ring.style.setProperty('--min', (d.getMinutes() * 6 + d.getSeconds() * .1) + 'deg'); }
+  tickMin(); setInterval(tickMin, 1000);
   show(0); start();
   if (reduce) return;
 

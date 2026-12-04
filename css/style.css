@@ -390,7 +390,14 @@ a h3 { transition: color .2s; }
 @property --aim { syntax: '<angle>'; inherits: true; initial-value: 30deg; }
 /* --R 마지막 값: 오른쪽 카드(+세로 글자 26px)가 오른쪽 제목 칸(--now-w) 앞 32px 에서 멈추게 → 제목이 길어도 안 겹침 */
 .intro-ring { position: absolute; inset: 0; z-index: 2; --cx: 54.5%; --cy: 53%; --R: min(37vh, 23vw, 340px, calc(45.5vw - var(--now-r) - var(--now-w) - 58px - var(--card) / 2)); --spin: 0deg; --card: clamp(80px, 7.6vw, 112px); transition: --aim .7s cubic-bezier(.3,.9,.3,1.15); }
-.intro-syringe { position: absolute; left: var(--cx); top: var(--cy); height: calc(var(--R) * 1.17); width: auto; transform: translate(-50%, -50%) rotate(calc(var(--aim) + var(--spin))); }
+/* 가운데 시계: 지름 = 둘레 반지름의 1.3배 (카드 안쪽 끝과 안 겹침). 바늘은 시계 가운데를 중심으로 돎
+   주사기 그림의 돌리는 중심 = 높이의 78.3% (밀대 쪽 꼬리가 가운데 뒤로 조금 나옴) */
+.intro-clock { position: absolute; left: var(--cx); top: var(--cy); width: calc(var(--R) * 1.3); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.clock-face { width: 100%; height: 100%; }
+.clock-hand { position: absolute; left: 50%; top: 50%; width: auto; transform-origin: 50% 78.3%; filter: drop-shadow(0 3px 3px rgba(0,0,0,.18)); }
+.clock-hand--hour { height: 57%; transform: translate(-50%, -78.3%) rotate(calc(var(--aim) + var(--spin))); }   /* 시침: 더 김, 카드를 가리킴 */
+.clock-hand--min { height: 40%; transform: translate(-50%, -78.3%) rotate(calc(var(--min, 0deg) + var(--spin))); }  /* 분침: 더 짧음 */
+.clock-pin { position: absolute; left: 50%; top: 50%; width: 4.4%; aspect-ratio: 1; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 3px #111; transform: translate(-50%, -50%); }
 .ring-card { position: absolute; width: var(--card); aspect-ratio: 1; border-radius: 26%; background: var(--mist);
   left: calc(var(--cx) + var(--R) * cos(var(--a))); top: calc(var(--cy) + var(--R) * sin(var(--a)));
   transform: translate(-50%, -50%) rotate(var(--r)); box-shadow: 0 10px 28px rgba(28,43,58,.14); transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; }
@@ -437,8 +444,8 @@ a h3 { transition: color .2s; }
 
 /* 처음 열릴 때 한 번: 제목 → 주사기 → 카드 차례로 또렷해짐 */
 @media (prefers-reduced-motion: no-preference) {
-  .intro-mark, .intro-syringe, .ring-card, .intro-now, .intro-head { animation: sharpen 1s cubic-bezier(.2,.8,.2,1) backwards; }
-  .intro-syringe { animation-name: drop; animation-delay: .3s; animation-duration: 1.3s; }
+  .intro-mark, .intro-clock, .ring-card, .intro-now, .intro-head { animation: sharpen 1s cubic-bezier(.2,.8,.2,1) backwards; }
+  .intro-clock { animation-name: drop; animation-delay: .3s; animation-duration: 1.3s; }
   .ring-card { animation-name: card-in; }
   .ring-card:nth-of-type(1) { animation-delay: .7s; } .ring-card:nth-of-type(2) { animation-delay: .8s; } .ring-card:nth-of-type(3) { animation-delay: .9s; }
   .ring-card:nth-of-type(4) { animation-delay: 1s; } .ring-card:nth-of-type(5) { animation-delay: 1.1s; } .ring-card:nth-of-type(6) { animation-delay: 1.2s; }
@@ -458,7 +465,6 @@ a h3 { transition: color .2s; }
   .intro-logo img { height: 30px; }
   .intro-util { gap: 14px; }
   .intro-ring { --cx: 50%; --cy: 52%; --R: 38vw; --card: 64px; }
-  .intro-syringe { height: 30vh; }
   .intro-now { top: auto; bottom: 9vh; left: 16px; right: 16px; width: auto; transform: none; text-align: left; }
   .intro-themes { display: none; }
   .intro-headline { border-top: 0; margin: 0; padding: 0; }
@@ -481,7 +487,6 @@ a h3 { transition: color .2s; }
   .intro-mark-title br { display: none; }
   .intro-ring { --cx: 47%; --cy: 57%; --R: min(40vw, 22vh); --card: 58px; }   /* 아래 제목과 안 겹치게 조금 위로 */
   .intro-headline b { -webkit-line-clamp: 3; }
-  .intro-syringe { height: auto; width: 45vw; }
   .ring-card::before { font-size: 10px; left: calc(100% + 5px); letter-spacing: .08em; }
   .brand-logo { height: 22px; }
 }

@@ -17,7 +17,7 @@
 <!-- ※ 디자인 시안: 기사 제목·사진은 2026-12-01 fornurse.co.kr 메인에서 가져왔고, 누르면 실제 기사로 이동해요. -->
 
 <!-- INTRO START (메인에만 있는 첫 화면. _gen/nt_pages.py 가 목록·기사 페이지에는 넣지 않음) -->
-  <!-- 흰 바탕 + 가운데 주사기 + 둘레에 테마별 최신 뉴스 카드.
+  <!-- 흰 바탕 + 가운데 시계(주사기 바늘) + 둘레에 테마별 최신 뉴스 카드.
        스크롤하면: 세로 사진(장갑 낀 손)이 나타나 → 가로로 돌면서 화면 가득 → NURSES TIMES + 오른쪽 아래 간호사타임즈 로고 -->
   <section class="intro" id="intro" aria-label="간호사타임즈 첫 화면">
     <div class="intro-stage">
@@ -36,7 +36,13 @@
       </div>
 
       <div class="intro-ring" id="introRing">
-        <img class="intro-syringe" src="assets/img/intro-syringe.svg" alt="" width="516" height="496">
+        <!-- 가운데 시계: 시계틀 + 주사기 바늘 2개. 긴 바늘(시침)은 켜진 카드를 가리킴, 짧은 바늘(분침)은 지금 시각의 분 -->
+        <div class="intro-clock" aria-hidden="true">
+          <img class="clock-face" src="assets/img/intro-clock.svg" alt="" width="600" height="600">
+          <img class="clock-hand clock-hand--min" src="assets/img/intro-hand-syringe.svg" alt="" width="100" height="600">
+          <img class="clock-hand clock-hand--hour" src="assets/img/intro-hand-syringe.svg" alt="" width="100" height="600">
+          <span class="clock-pin"></span>
+        </div>
         <!-- 테마별 가장 최근 기사 (2026-12-01 기준). --a 는 원 위 위치(60° 간격 대칭, 주사기 대각선 45°·225° 가 두 카드 사이 한가운데), --r 는 카드 기울기 -->
         <a class="ring-card" style="--a:255deg;--r:-8deg" href="hospital.html" data-article="article.html" data-theme="병원뉴스" data-date="12.01" data-title="조선대병원, 로봇수술 1,000례 기념식 가져 … 첨단 수술 역량 입증"><img src="https://cdn.fornurse.co.kr/news/photo/202612/21694_43395_2720.jpg" alt="병원뉴스 최신 기사: 조선대병원, 로봇수술 1,000례 기념식"></a>
         <a class="ring-card" style="--a:315deg;--r:10deg" href="visit.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21684" data-theme="널스탐방" data-date="11.27" data-title="외상의학 주임연구원 심민서, “임상 경험은 연구에서도 가치 있는 자산입니다”"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21684_43375_3753.jpg" alt="널스탐방 최신 기사: 외상의학 주임연구원 심민서 인터뷰"></a>
