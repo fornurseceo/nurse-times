@@ -17,59 +17,52 @@
 <!-- ※ 디자인 시안: 기사 제목·사진은 2026-12-01 fornurse.co.kr 메인에서 가져왔고, 누르면 실제 기사로 이동해요. -->
 
 <!-- INTRO START (메인에만 있는 첫 화면. _gen/nt_pages.py 가 목록·기사 페이지에는 넣지 않음) -->
-  <!-- 흰 바탕 + 가운데 시계(주사기 바늘) + 둘레에 테마별 최신 뉴스 카드.
-       스크롤하면: 세로 사진(장갑 낀 손)이 나타나 → 가로로 돌면서 화면 가득 → NURSES TIMES + 오른쪽 아래 간호사타임즈 로고 -->
+  <!-- 고객 참고 그림 구성: 왼쪽 위 로고 + 가운데 큰 시계(주사기 바늘) + 둘레에 게시판별 최신 기사 카드 6장(파란 원으로 이어짐) + 아래 문구.
+       스크롤하면: 주사기 한 바퀴 → 시계틀이 커지며 화면 전환 → NURSES TIMES + 간호사타임즈 로고 -->
   <section class="intro" id="intro" aria-label="간호사타임즈 첫 화면">
     <div class="intro-stage">
       <header class="intro-head">
-        <a class="intro-logo" href="#intro" aria-label="간호사타임즈"><img src="https://cdn.fornurse.co.kr/image/logo/toplogo_20251028015052.png" alt="간호사타임즈" width="300" height="70"></a>
+        <a class="intro-logo" href="#intro" aria-label="간호사타임즈"><img src="https://cdn.fornurse.co.kr/image/logo/toplogo_20251028015052.png" alt="간호사타임즈" width="320" height="82"></a>
         <div class="intro-util">
           <a href="https://www.fornurse.co.kr/com/jb.html">뉴스제보</a>
           <a href="https://www.fornurse.co.kr/member/login.html">로그인</a>
         </div>
       </header>
 
-      <!-- 첫 화면 왼쪽 위 큰 글자 -->
-      <div class="intro-mark">
-        <p class="brand-en" role="img" aria-label="NURSES TIMES">N<svg class="steth" viewBox="0 0 100 100" aria-hidden="true"><path class="steth-u" d="M14 4 V52 a36 36 0 0 0 72 0 V4"/><circle cx="14" cy="4" r="6"/><circle cx="86" cy="4" r="6"/><path class="steth-tube" d="M50 88 C50 112 40 124 24 126"/><circle class="steth-bell" cx="14" cy="126" r="11"/><circle cx="14" cy="126" r="4"/></svg>RSES<br> TIMES</p>
-        <h1 class="intro-mark-title">간호의 오늘을,<br> 가장 먼저 전합니다.</h1>
-      </div>
-
       <div class="intro-ring" id="introRing">
-        <!-- 가운데 시계 (참고: 장갑 낀 손의 회중시계): 주사기 바늘 하나가 켜진 카드 = 게시판을 가리킴 -->
+        <!-- 카드를 잇는 파란 원 + 카드 사이 점 -->
+        <span class="ring-line" aria-hidden="true"><i style="--a:300deg"></i><i style="--a:0deg"></i><i style="--a:60deg"></i><i style="--a:120deg"></i><i style="--a:180deg"></i><i style="--a:240deg"></i></span>
+        <!-- 가운데 시계: 주사기 바늘이 켜진 카드 = 게시판을 가리킴 -->
         <div class="intro-clock" aria-hidden="true">
-          <img class="clock-glove" src="assets/img/intro-glove-back.svg" alt="" width="900" height="900">
           <img class="clock-face" src="assets/img/intro-clock.svg" alt="" width="600" height="600">
+          <span class="clock-fill"></span>
           <span class="clock-rn">RN</span>
           <span class="clock-name">간호사 타임즈</span>
-          <img class="clock-glove" src="assets/img/intro-glove-front.svg" alt="" width="900" height="900">
           <img class="clock-hand clock-hand--min" src="assets/img/intro-hand-syringe.svg" alt="" width="100" height="600">
           <span class="clock-pin"></span>
         </div>
-        <!-- 테마별 가장 최근 기사 (2026-12-01 기준). --a 는 원 위 위치(시계 12·2·4·6·8·10시 자리, 60° 간격 좌우 대칭), --r 는 카드 기울기(0 = 반듯) -->
-        <a class="ring-card" style="--a:270deg;--r:0deg" href="hospital.html" data-article="article.html" data-theme="병원뉴스" data-date="12.01" data-title="조선대병원, 로봇수술 1,000례 기념식 가져 … 첨단 수술 역량 입증"><img src="https://cdn.fornurse.co.kr/news/photo/202612/21694_43395_2720.jpg" alt="병원뉴스 최신 기사: 조선대병원, 로봇수술 1,000례 기념식"></a>
-        <a class="ring-card" style="--a:330deg;--r:0deg" href="visit.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21684" data-theme="널스탐방" data-date="11.27" data-title="외상의학 주임연구원 심민서, “임상 경험은 연구에서도 가치 있는 자산입니다”"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21684_43375_3753.jpg" alt="널스탐방 최신 기사: 외상의학 주임연구원 심민서 인터뷰"></a>
-        <a class="ring-card" style="--a:30deg;--r:0deg" href="university.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21679" data-theme="대학뉴스" data-date="11.26" data-title="문경대학교 간호학과, ‘다문화가족 건강교육 프로그램 개발 발표회 및 시상식’ 개최"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21679_43365_259.jpg" alt="대학뉴스 최신 기사: 문경대학교 간호학과 발표회"></a>
-        <a class="ring-card" style="--a:90deg;--r:0deg" href="jobs.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21690" data-theme="널스채용" data-date="11.30" data-title="2026년 12월 1주 신규·경력간호사 채용"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21690_43386_4846.jpg" alt="널스채용 최신 기사: 12월 1주 간호사 채용공고"></a>
-        <a class="ring-card" style="--a:150deg;--r:0deg" href="tube.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21620" data-theme="널싱튜브" data-date="11.23" data-title="[간호공부365] 초음파 검사의 종류와 장단점"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21620_43229_3248.jpg" alt="널싱튜브 최신 영상: 초음파 검사의 종류와 장단점"></a>
-        <a class="ring-card" style="--a:210deg;--r:0deg" href="library.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21592" data-theme="널싱서재" data-date="11.10" data-title="국제간호사 미국편 CRNA 마취전문간호사 입문편"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21592_43168_233.jpg" alt="널싱서재 최신 책: 국제간호사 미국편 CRNA 입문편"></a>
+        <!-- 게시판별 가장 최근 기사: _gen/nt_intro_cards.py 가 채움 (직접 고치지 말고 스크립트를 다시 돌리세요). --a 는 원 위 위치 -->
+        <!-- RING START -->
+        <a class="ring-card" style="--a:270deg;--r:0deg" href="hospital.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21705" data-theme="병원뉴스" data-date="12.03" data-title="한양대학교병원, 제16회 뇌신경계질환 연구회 심포지엄 개최"><img src="https://cdn.fornurse.co.kr/news/photo/202612/21705_43416_450.jpg" alt="병원뉴스 최신 기사: 한양대학교병원, 제16회 뇌신경계질환 연구회 심포지엄 개최"></a>
+        <a class="ring-card" style="--a:330deg;--r:0deg" href="university.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21703" data-theme="대학뉴스" data-date="12.03" data-title="문경대학교 간호학과, 전문직 간 교육(IPE) 프로그램 개최"><img src="https://cdn.fornurse.co.kr/news/photo/202612/21703_43412_5751.jpg" alt="대학뉴스 최신 기사: 문경대학교 간호학과, 전문직 간 교육(IPE) 프로그램 개최"></a>
+        <a class="ring-card" style="--a:30deg;--r:0deg" href="visit.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21684" data-theme="널스탐방" data-date="11.27" data-title="외상의학 주임연구원 심민서, “임상 경험은 연구에서도 가치 있는 자산입니다”"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21684_43375_3753.jpg" alt="널스탐방 최신 기사: 외상의학 주임연구원 심민서, “임상 경험은 연구에서도 가치 있는 자산입니다”"></a>
+        <a class="ring-card" style="--a:90deg;--r:0deg" href="jobs.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21690" data-theme="널스채용" data-date="11.30" data-title="2026년 12월 1주 신규, 경력간호사 채용"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21690_43386_4846.jpg" alt="널스채용 최신 기사: 2026년 12월 1주 신규, 경력간호사 채용"></a>
+        <a class="ring-card" style="--a:150deg;--r:0deg" href="tube.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21620" data-theme="널싱튜브" data-date="11.23" data-title="[간호공부365] 초음파 검사의 종류와 장단점"><img src="https://cdn.fornurse.co.kr/news/photo/202611/21620_43229_3248.jpg" alt="널싱튜브 최신 기사: [간호공부365] 초음파 검사의 종류와 장단점"></a>
+        <a class="ring-card" style="--a:210deg;--r:0deg" href="enursing.html" data-article="https://www.fornurse.co.kr/news/articleView.html?idxno=21701" data-theme="이널싱" data-date="12.03" data-title="[국제간호] 호주 병원 면접 : 합격자가 가장 먼저 준비한 것"><img src="https://cdn.fornurse.co.kr/news/thumbnail/202612/21701_43407_4019_v150.jpg" alt="이널싱 최신 기사: [국제간호] 호주 병원 면접 : 합격자가 가장 먼저 준비한 것"></a>        <!-- RING END -->
       </div>
 
       <!-- 오른쪽: 지금 가리키는 카드의 테마와 제목 -->
       <div class="intro-now" aria-live="polite">
         <ul class="intro-themes" aria-hidden="true">
-          <li>병원뉴스</li><li>널스탐방</li><li>대학뉴스</li><li>널스채용</li><li>널싱튜브</li><li>널싱서재</li>
-        </ul>
-        <a class="intro-headline" href="article.html"><small>12.01</small><b>조선대병원, 로봇수술 1,000례 기념식 가져 … 첨단 수술 역량 입증</b></a>
+        <li>병원뉴스</li><li>대학뉴스</li><li>널스탐방</li><li>널스채용</li><li>널싱튜브</li><li>이널싱</li></ul>
+        <a class="intro-headline" href="https://www.fornurse.co.kr/news/articleView.html?idxno=21705"><small>12.03</small><b>한양대학교병원, 제16회 뇌신경계질환 연구회 심포지엄 개최</b></a>
         <a class="intro-all" href="#top">전체 뉴스 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       </div>
 
+      <h1 class="intro-tagline">간호의 오늘을, 가장 먼저 전합니다.<svg viewBox="0 0 300 20" aria-hidden="true" preserveAspectRatio="none"><path d="M4 14 C80 4 200 2 296 10"/></svg></h1>
+
       <p class="intro-scroll" aria-hidden="true"><span></span>SCROLL</p>
 
-      <!-- 스크롤하면 가운데에 나타나 가로로 돌아가는 사진 칸 -->
-      <div class="intro-frame" aria-hidden="true">
-        <img class="f-hand" src="assets/img/intro-hand.jpg" alt="" width="1200" height="1800">
-      </div>
       <div class="intro-brand">
         <p class="brand-en" role="img" aria-label="NURSES TIMES">N<svg class="steth" viewBox="0 0 100 100" aria-hidden="true"><path class="steth-u" d="M14 4 V52 a36 36 0 0 0 72 0 V4"/><circle cx="14" cy="4" r="6"/><circle cx="86" cy="4" r="6"/><path class="steth-tube" d="M50 88 C50 112 40 124 24 126"/><circle class="steth-bell" cx="14" cy="126" r="11"/><circle cx="14" cy="126" r="4"/></svg>RSES<span class="brand-gap"></span>TIMES</p>
         <img class="brand-logo" src="https://cdn.fornurse.co.kr/image/logo/toplogo_20251028015052.png" alt="간호사타임즈" width="320" height="82">

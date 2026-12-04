@@ -51,7 +51,7 @@
 // 첫 화면 (메인만)
 //  1) 둘레 카드가 차례로 켜지며 오른쪽에 그 테마의 최신 제목을 보여줌 (마우스를 올리면 그 카드)
 //  1-1) 주사기 바늘이 켜진 카드(마우스 올린 카드)를 가리킴
-//  2) 스크롤하면: 주사기가 시계방향으로 딱 한 바퀴 → 가운데에 세로 사진(장갑 낀 손)이 나타남 → 가로로 90도 돌며 화면 가득 → NURSES TIMES + 간호사타임즈 로고
+//  2) 스크롤하면: 주사기가 시계방향으로 딱 한 바퀴 → 카드·글자가 사라지고 시계틀이 커지며 화면을 덮음(시계 안 색이 다음 화면) → NURSES TIMES + 간호사타임즈 로고
 (function () {
   var intro = document.getElementById('intro');
   if (!intro) return;
@@ -59,9 +59,10 @@
   var cards = [].slice.call(intro.querySelectorAll('.ring-card'));
   var themes = [].slice.call(intro.querySelectorAll('.intro-themes li'));
   var head = intro.querySelector('.intro-headline');
-  var frame = intro.querySelector('.intro-frame');
   var brand = intro.querySelector('.intro-brand');
-  var fades = [].slice.call(intro.querySelectorAll('.intro-mark, .intro-clock, .ring-card, .intro-now, .intro-scroll, .intro-all, .intro-head'));
+  var fades = [].slice.call(intro.querySelectorAll('.ring-card, .ring-line, .intro-now, .intro-scroll, .intro-tagline, .intro-head'));
+  var clock = intro.querySelector('.intro-clock'), fill = intro.querySelector('.clock-fill');
+  var inner = [].slice.call(intro.querySelectorAll('.clock-hand, .clock-pin, .clock-rn, .clock-name'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var on = 0, timer = null, progress = 0;
@@ -103,33 +104,33 @@
     var r = intro.getBoundingClientRect();
     var W = stage.clientWidth, H = stage.clientHeight;
     progress = clamp(-r.top / (r.height - H));
-    // 휴대폰(세로 화면): 주사기 한 바퀴를 짧게 — 스크롤 .2 만에 한 바퀴, 나머지(손 사진~글자)는 원래 비율 그대로
-    var p = H > W ? (progress < .2 ? progress * (.32 / .2) : .32 + (progress - .2) * (.68 / .8)) : progress;
+    // 휴대폰(세로 화면): 주사기 한 바퀴를 짧게 — 스크롤 .2 만에 한 바퀴, 나머지(시계 확대~글자)는 원래 비율 그대로
+    var p = H > W ? (progress < .2 ? progress * (.30 / .2) : .30 + (progress - .2) * (.70 / .8)) : progress;
 
-    // 구간: .02~.32 주사기 한 바퀴 / .34~.50 세로 사진 나타남 / .54~.78 가로로 돌며 화면 가득 / .78~.92 글자
-    var spin = ease(seg(p, .02, .32));
+    // 구간: .02~.30 주사기 한 바퀴 / .30~.40 카드·글자 사라짐 / .36~.48 바늘·시계 글자 사라짐
+    //       .38~.74 시계틀이 화면 가운데로 오며 커짐(안쪽이 다음 화면 색으로 차오름) / .76~.90 NURSES TIMES
+    var spin = ease(seg(p, .02, .30));
     ring.style.setProperty('--spin', (360 * spin) + 'deg');
-    var a = ease(seg(p, .34, .50)), b = ease(seg(p, .54, .78)), c = ease(seg(p, .78, .92));
-
-    // 세로 사진 크기 (2:3) → 넓은 화면: 돌린 뒤 꽉 채움 / 세로로 긴 휴대폰: 사진 전체가 보이게 가로 폭에 맞추고 바탕을 사진 색으로
-    var ph = Math.min(H * .74, W * .9 * 1.5), pw = ph / 1.5;
-    var tall = H > W;
-    var tw = tall ? W / 1.5 : H, th = W;
-    var w = lerp(lerp(pw * .82, pw, a), tw, b), h = lerp(lerp(ph * .82, ph, a), th, b);
-    var rot = lerp(lerp(-6, 0, a), 90, b);
-    var rad = lerp(26, tall ? 18 : 0, b);
-    stage.style.backgroundColor = 'rgb(' + [Math.round(lerp(255, 205, b)), Math.round(lerp(255, 189, b)), Math.round(lerp(255, 170, b))].join(',') + ')';
-
-    frame.style.opacity = seg(p, .34, .44);
-    frame.style.width = w + 'px'; frame.style.height = h + 'px';
-    frame.style.borderRadius = rad + 'px';
-    frame.style.transform = 'translate(' + (W / 2 - w / 2) + 'px,' + (H / 2 - h / 2) + 'px) rotate(' + rot + 'deg)';
-
-    var fade = 1 - seg(p, .33, .44);
+    var fade = 1 - seg(p, .30, .40);
     fades.forEach(function (el) { el.style.opacity = fade; el.style.pointerEvents = fade < .5 ? 'none' : ''; });
+    var gone = 1 - seg(p, .36, .48);
+    inner.forEach(function (el) { el.style.opacity = gone; });
+
+    // 시계틀 확대: 시계 안쪽 원(지름의 95%)이 화면 대각선을 덮을 만큼 키움
+    var z = ease(seg(p, .38, .74));
+    var D = clock.offsetWidth || 1;
+    var big = Math.hypot(W, H) / (D * .95) * 1.08;
+    var sc = lerp(1, big, z * z);              // 처음엔 천천히, 나중에 빠르게 커짐
+    var dx = (W / 2 - clock.offsetLeft) * z, dy = (H / 2 - clock.offsetTop) * z;   // offsetLeft/Top = 시계 가운데 → 화면 가운데로
+    clock.style.transform = 'translate(-50%, -50%) translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')';
+    fill.style.opacity = seg(p, .40, .62);
+    var done = z >= 1;
+    stage.style.background = done ? 'var(--nt-end)' : '';
+    clock.style.visibility = done ? 'hidden' : '';
+    var c = ease(seg(p, .76, .90));
 
     brand.style.opacity = c;
-    brand.style.transform = 'translate(-50%, ' + lerp(30, 0, c) + 'px)';
+    brand.style.transform = 'translate(-50%, calc(-50% + ' + lerp(30, 0, c) + 'px))';
   }
   var ticking = false;
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; render(); }); } }
