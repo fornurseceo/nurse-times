@@ -211,6 +211,23 @@
 (function () {
   var cal = document.querySelector('[data-cal]');
   if (!cal) return;
+  // 이번 주(월요일)가 첫 줄, 5주만 보임 (고객 요청: 12월 3주면 21일 월요일이 첫 줄)
+  function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var now = new Date(), mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7);
+  var from = ymd(mon), to = ymd(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 35)), td = ymd(now);
+  var all = [].slice.call(cal.querySelectorAll('.cal-day[data-date]'));
+  var keep = all.filter(function (c) { return c.dataset.date >= from && c.dataset.date < to; });
+  if (keep.length < 7) keep = all.slice(-35);        // 달력 자료가 오래됐으면 마지막 5주
+  all.forEach(function (c) {
+    if (keep.indexOf(c) < 0) { c.remove(); return; }
+    c.classList.toggle('is-past', c.dataset.date < td);
+    c.classList.toggle('is-today', c.dataset.date === td);
+  });
+  if (keep.length) {
+    var a = keep[0].dataset.date.split('-'), z = keep[keep.length - 1].dataset.date.split('-');
+    var head = cal.querySelector('.cal-month');
+    head.innerHTML = '<b>' + (+a[1]) + '월 ' + (+a[2]) + '일 ~ ' + (+z[1]) + '월 ' + (+z[2]) + '일</b> 채용 마감 일정';
+  }
   var btns = [].slice.call(cal.querySelectorAll('button.cal-day'));
   var lists = [].slice.call(document.querySelectorAll('.cal-list'));
   function pick(day) {
@@ -248,29 +265,36 @@
   });
 })();
 
-// 광고 롤링배너: 4초마다 다음 광고. 아래 점을 누르면 그 광고로
+// 광고 롤링배너: 한 번에 여러 개(PC 4개 · 태블릿 3개 · 휴대폰 2개) 보이고 4초마다 한 칸씩. 끝이면 처음으로. 점을 누르면 그 자리로
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-ad]').forEach(function (ad) {
-    var track = ad.querySelector('.ad-track'), slides = track.children, dots = ad.querySelector('.ad-dots'), i = 0, hold = false;
-    if (slides.length < 2) return;
-    [].forEach.call(slides, function (s, k) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('aria-label', (k + 1) + '번째 광고');
-      b.addEventListener('click', function () { go(k); });
-      dots.appendChild(b);
-    });
-    function go(k) {
-      i = (k + slides.length) % slides.length;
-      track.style.transform = 'translateX(' + (-100 * i) + '%)';
-      [].forEach.call(slides, function (s, n) { s.setAttribute('aria-hidden', n === i ? 'false' : 'true'); var a = s.querySelector('a'); if (a) a.tabIndex = n === i ? 0 : -1; });
-      [].forEach.call(dots.children, function (d, n) { d.setAttribute('aria-current', n === i ? 'true' : 'false'); });
+    var track = ad.querySelector('.ad-track'), slides = [].slice.call(track.children), dots = ad.querySelector('.ad-dots'), i = 0, hold = false;
+    function per() { return Math.max(1, Math.round(track.clientWidth / (slides[0].getBoundingClientRect().width || 1))); }
+    function steps() { return Math.max(1, slides.length - per() + 1); }
+    function draw() {
+      dots.innerHTML = '';
+      if (steps() < 2) return;
+      for (var k = 0; k < steps(); k++) (function (k) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('aria-label', (k + 1) + '번째 광고부터 보기');
+        b.addEventListener('click', function () { go(k); });
+        dots.appendChild(b);
+      })(k);
     }
-    go(0);
-    ad.addEventListener('mouseenter', function () { hold = true; });
-    ad.addEventListener('mouseleave', function () { hold = false; });
-    ad.addEventListener('focusin', function () { hold = true; });
-    ad.addEventListener('focusout', function () { hold = false; });
-    if (!reduce) setInterval(function () { if (!hold && !document.hidden) go(i + 1); }, 4000);
+    function go(k) {
+      var n = steps(), v = per();
+      i = (k + n) % n;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      track.style.transform = 'translateX(' + (-i * (slides[0].getBoundingClientRect().width + gap)) + 'px)';
+      slides.forEach(function (s, m) { var on = m >= i && m < i + v; s.setAttribute('aria-hidden', on ? 'false' : 'true'); var a = s.querySelector('a'); if (a) a.tabIndex = on ? 0 : -1; });
+      [].forEach.call(dots.children, function (d, m) { d.setAttribute('aria-current', m === i ? 'true' : 'false'); });
+    }
+    draw(); go(0);
+    var rt = null;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { draw(); go(Math.min(i, steps() - 1)); }, 150); });
+    ['mouseenter', 'focusin'].forEach(function (e) { ad.addEventListener(e, function () { hold = true; }); });
+    ['mouseleave', 'focusout'].forEach(function (e) { ad.addEventListener(e, function () { hold = false; }); });
+    if (!reduce) setInterval(function () { if (!hold && !document.hidden && steps() > 1) go(i + 1); }, 4000);
   });
 })();
