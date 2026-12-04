@@ -59,7 +59,7 @@
   var cards = [].slice.call(intro.querySelectorAll('.ring-card'));
   var themes = [].slice.call(intro.querySelectorAll('.intro-themes li'));
   var head = intro.querySelector('.intro-headline');
-  var brand = intro.querySelector('.intro-brand');
+  var brand = intro.querySelector('.intro-brand'), mark = intro.querySelector('.brand-mark'), boards = intro.querySelector('.brand-boards');
   var fades = [].slice.call(intro.querySelectorAll('.ring-card, .intro-now, .intro-scroll, .intro-tagline, .intro-head'));
   var clock = intro.querySelector('.intro-clock'), fill = intro.querySelector('.clock-fill');
   var inner = [].slice.call(intro.querySelectorAll('.clock-hand, .clock-pin, .clock-rn, .clock-name'));
@@ -130,7 +130,9 @@
     var c = ease(seg(p, .76, .90));
 
     brand.style.opacity = c;
-    brand.style.transform = 'translate(-50%, calc(-50% + ' + lerp(30, 0, c) + 'px))';
+    brand.style.pointerEvents = c > .9 ? 'auto' : 'none';
+    mark.style.transform = 'translateY(' + lerp(24, 0, c) + 'px)';
+    boards.style.setProperty('--show', p > .86 ? 1 : 0);   // 아이콘은 글자가 다 나온 뒤 하나씩 떠오름
   }
   var ticking = false;
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; render(); }); } }
