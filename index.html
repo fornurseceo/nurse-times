@@ -36,11 +36,13 @@
       </div>
 
       <div class="intro-ring" id="introRing">
-        <!-- 가운데 시계: 시계틀 + 주사기 바늘 2개. 긴 바늘(시침)은 켜진 카드를 가리킴, 짧은 바늘(분침)은 지금 시각의 분 -->
+        <!-- 가운데 시계 (참고: 장갑 낀 손의 회중시계): 분침(긴 주사기)이 켜진 카드 = 게시판을 가리키고, 시침(짧고 굵은 주사기)은 분침과 간격을 유지하며 따라감 -->
         <div class="intro-clock" aria-hidden="true">
           <img class="clock-face" src="assets/img/intro-clock.svg" alt="" width="600" height="600">
+          <span class="clock-rn">RN</span>
+          <span class="clock-name">간호사 타임즈</span>
+          <img class="clock-hand clock-hand--hour" src="assets/img/intro-hour-syringe.svg" alt="" width="100" height="300">
           <img class="clock-hand clock-hand--min" src="assets/img/intro-hand-syringe.svg" alt="" width="100" height="600">
-          <img class="clock-hand clock-hand--hour" src="assets/img/intro-hand-syringe.svg" alt="" width="100" height="600">
           <span class="clock-pin"></span>
         </div>
         <!-- 테마별 가장 최근 기사 (2026-12-01 기준). --a 는 원 위 위치(60° 간격 대칭, 주사기 대각선 45°·225° 가 두 카드 사이 한가운데), --r 는 카드 기울기 -->

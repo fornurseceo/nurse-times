@@ -65,7 +65,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var on = 0, timer = null, progress = 0;
-  // 시침(주사기 그림은 바늘이 위 = -90°)이 카드 쪽을 가리키도록 돌릴 각도. 가까운 방향으로 돎
+  // 분침(주사기 그림은 바늘이 위 = -90°)이 카드 쪽을 가리키도록 돌릴 각도. 가까운 방향으로 돎
   var ring = intro.querySelector('.intro-ring'), syringe = intro.querySelector('.intro-clock'), aim = null;
   function point(card) {
     var s = syringe.getBoundingClientRect(), r = card.getBoundingClientRect();
@@ -91,9 +91,6 @@
     c.addEventListener('mouseleave', start);
   });
   window.addEventListener('resize', function () { point(cards[on]); });
-  // 분침: 지금 시각의 분을 가리킴 (1초마다)
-  function tickMin() { var d = new Date(); ring.style.setProperty('--min', (d.getMinutes() * 6 + d.getSeconds() * .1) + 'deg'); }
-  tickMin(); setInterval(tickMin, 1000);
   show(0); start();
   if (reduce) return;
 
