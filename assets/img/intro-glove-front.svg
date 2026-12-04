@@ -20,7 +20,7 @@
     <path d="M550.6 280.3 Q539.0 300.0 550.6 319.7" fill="none" stroke="#E4E9EE" stroke-width="6" stroke-linecap="round"/>
     <path d="M582.8 282.6 q-7 17.4 0 34.8" fill="none" stroke="#8A96A3" stroke-width="3.5" stroke-linecap="round"/>
   </g>
-  <g transform="rotate(88 300 300)">
+  <g transform="rotate(106 300 300)">
     <rect x="520" y="269.0" width="102" height="62" rx="31.0" fill="#FFFFFF" stroke="#111" stroke-width="7"/>
     <path d="M539.8 278.9 Q527.4 300.0 539.8 321.1" fill="none" stroke="#E4E9EE" stroke-width="6" stroke-linecap="round"/>
   </g>
