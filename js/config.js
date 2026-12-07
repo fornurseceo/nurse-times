@@ -3,7 +3,7 @@
  *  turnstileSiteKey : Cloudflare Turnstile 사이트 키 (자동 등록 방지, 선택)
  *  web3formsKey     : 기사제보 메일 받을 Web3Forms 키. 비워 두면 보내기 대신 안내만 */
 window.NT_CONFIG = {
-  commentsApi: '',
+  commentsApi: 'https://nursetimes-comments.fornurse2008.workers.dev',
   turnstileSiteKey: '',
   web3formsKey: ''
 };
