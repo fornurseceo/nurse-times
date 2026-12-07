@@ -5,5 +5,5 @@
 window.NT_CONFIG = {
   commentsApi: 'https://nursetimes-comments.fornurse2008.workers.dev',
   turnstileSiteKey: '',
-  web3formsKey: ''
+  web3formsKey: 'b446bdf9-d4fe-467c-b6b2-3988a824026a'
 };
