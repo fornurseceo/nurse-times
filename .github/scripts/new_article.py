@@ -138,3 +138,28 @@ if thumb:
     open("data/intro-cards.json", "a").write("\n")
 
 print(json.dumps({"id": aid, "page": page, "photo": photo if thumb else None, "thumb": thumb, "prev": prev and prev[0]}, ensure_ascii=False))
+
+# 첫 화면 병원뉴스 칸(큰 기사 1 + 작은 기사 2 + 목록 5): 새 기사를 큰 기사로, 나머지는 한 칸씩 밀기
+if board == "hospital" and thumb:
+    ix = open("index.html", encoding="utf-8").read()
+    a = ix.index('<div class="news-top">'); b = ix.index("</ul>", ix.index('<ul class="headlines headlines--thumb">', a)) + 5
+    blk = ix[a:b]
+    cards = re.findall(r'<article class="card[^"]*"><a href="([^"]+)">\s*<figure><img src="([^"]+)".*?<h3>(.*?)</h3>', blk, re.S)
+    heads = re.findall(r'<li><a href="([^"]+)"><img src="([^"]+)"[^>]*><span>(.*?)</span></a></li>', blk)
+    def thumb_of(href, src):
+        m = re.search(r"news/(\d+)\.html", href)
+        if m:
+            t = re.search(r'<li [^>]*><a href="news/%s\.html">\s*<img src="([^"]+)"' % m.group(1), lst)
+            if t: return t.group(1)
+        return src
+    old_big, c1, c2 = cards[0], cards[1], cards[2]
+    sm = lambda c, lazy=' loading="lazy"': (f'\n          <article class="card"><a href="{c[0]}">\n            <figure><img src="{c[1]}" alt="" width="500" height="333"{lazy}></figure>\n            <h3>{c[2]}</h3></a></article>')
+    big_sum = " ".join(p.strip() for p in spec["body"] if p.strip() and not p.startswith("## "))[:230]
+    new = ('<div class="news-top">'
+           f'\n          <article class="card card--big"><a href="news/{aid}.html">\n            <figure><img src="{photo}" alt="" width="500" height="333"></figure>'
+           f'\n            <h3>{esc(spec["title"])}</h3>\n            <p class="card-sum">{esc(big_sum)}</p></a></article>'
+           + sm(old_big) + sm(c1) + '\n        </div>\n        <ul class="headlines headlines--thumb">'
+           + "".join(f'\n          <li><a href="{h}"><img src="{s}" alt="" width="150" height="100" loading="lazy"><span>{t}</span></a></li>'
+                     for h, s, t in ([(c2[0], thumb_of(c2[0], c2[1]), c2[2])] + heads)[:5])
+           + "\n        </ul>")
+    open("index.html", "w", encoding="utf-8").write(ix[:a] + new + ix[b:])
