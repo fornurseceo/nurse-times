@@ -844,3 +844,32 @@ main[data-hidden] .art-title::after { content: "비공개 처리된 기사입니
   .art-body--cms figure.fig-left, .art-body--cms figure.fig-right { float: none; width: auto; margin: 28px auto; }
   .art-body--cms figure.fig-left + *, .art-body--cms figure.fig-right + * { margin-top: 1.2em; }
 }
+
+/* ---------- 첫 화면: 휴대폰 순서 ----------
+   널스채용 달력 → 널스탐방 → 병원뉴스 → 이널싱 → 대학뉴스 → 널싱서재 → 널스채용 → 널싱튜브 → 많이 본 기사 → 광고배너 → 제보 */
+@media (max-width: 760px) {
+  main.home { display: flex; flex-direction: column; }
+  main.home > .two-col, main.home .best, main.home > .band-mist, main.home > .band-mist > .wrap, main.home .lib-sec { display: contents; }
+  main.home > .jobcal { order: 1; }
+  main.home > .today { order: 2; }
+  main.home .news { order: 3; }
+  main.home .enu { order: 4; }
+  main.home .uni-sec { order: 5; }
+  main.home .lib-box { order: 6; }
+  main.home .job-banner { order: 7; }
+  main.home > .tube { order: 8; }
+  main.home .best-box { order: 9; }
+  main.home > .ad-wrap { order: 10; }
+  main.home > .tip { order: 11; }
+  /* 감싸던 칸(.wrap)이 풀린 것들: 좌우 여백 */
+  main.home .news, main.home .best-box, main.home .job-banner, main.home .enu,
+  main.home .uni-sec, main.home .lib-box { width: calc(100% - 32px); margin-inline: auto; }
+  main.home .news { padding-top: 40px; }
+  /* 이널싱·대학뉴스·널싱서재: 옅은 회색 띠 */
+  main.home .enu, main.home .uni-sec, main.home .lib-box {
+    margin-top: 0; padding: 20px 0; background: var(--mist); box-shadow: 0 0 0 100vmax var(--mist); clip-path: inset(0 -100vmax); }
+  main.home .enu { margin-top: 40px; padding-top: 32px; }
+  main.home .lib-box { padding-bottom: 36px; }
+  main.home .job-banner { margin-block: 40px; }
+  main.home .best-box { padding: 40px 0 8px; }
+}
