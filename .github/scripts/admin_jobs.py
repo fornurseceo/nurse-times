@@ -285,7 +285,7 @@ def job_create(j, n):
             "sub": (j.get("sub") or "").strip()}
     p = f"/tmp/admin-job-{n}.json"
     json.dump(spec, open(p, "w", encoding="utf-8"), ensure_ascii=False)
-    subprocess.run([sys.executable, ".github/scripts/new_article.py", p], check=True)
+    subprocess.run([sys.executable, ".github/scripts/new_article.py", p], check=True, env={**os.environ, "NT_SKIP_BEST": "1"})
     return f"기사 등록 {aid} {spec['title']}"
 
 
@@ -432,6 +432,10 @@ if __name__ == "__main__":
             import traceback; traceback.print_exc()
             failed.append(f"{os.path.basename(f)}: {e}")
         os.remove(f)
+    if done:      # 많이 본 기사 다시 채우기
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import best_list
+        print("많이 본 기사 바뀐 페이지:", best_list.update())
     print("\n".join(done))
     if failed: print("처리 못 함:\n" + "\n".join(failed))
     msg = re.sub(r"\s+", " ", ("관리자: " + " / ".join(done))[:200] if done else "관리자: 접수 처리")

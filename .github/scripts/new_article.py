@@ -174,3 +174,9 @@ if board == "hospital" and thumb:
                      for h, s, t in ([(c2[0], thumb_of(c2[0], c2[1]), c2[2])] + heads)[:5])
            + "\n        </ul>")
     open("index.html", "w", encoding="utf-8").write(ix[:a] + new + ix[b:])
+
+# 많이 본 기사 다시 채우기 (관리자 화면에서 부를 때는 마지막에 한 번만)
+if not os.environ.get("NT_SKIP_BEST"):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import best_list
+    best_list.update()
