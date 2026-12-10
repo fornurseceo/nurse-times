@@ -5,6 +5,7 @@
 기사.json 예시
 {
   "board": "hospital",             # hospital university visit jobs library enursing paper tube
+  "sub": "",                       # 소분류 (visit·jobs·library·enursing 만, 예: "국내 간호사")
   "reporter": "이도해 기자",
   "title": "제목",
   "subs": ["부제1", "부제2"],
@@ -84,8 +85,10 @@ prev = items[0] if items else None
 tpl = open(TEMPLATE, encoding="utf-8").read()
 a, b = tpl.index('<main id="top">'), tpl.index("</main>")
 main = tpl[a:b]
-main = re.sub(r'(<ol class="crumbs"[^>]*>).*?</ol>',
-              rf'\1<li><a href="../index.html">홈</a></li><li><a href="../{board}.html">{bname}</a></li></ol>', main, count=1, flags=re.S)
+sub = (spec.get("sub") or "").strip()
+crumbs = f'<li><a href="../index.html">홈</a></li><li><a href="../{board}.html">{bname}</a></li>'
+if sub: crumbs += f'<li><a href="../{board}.html?sub={attr(sub)}">{esc(sub)}</a></li>'
+main = re.sub(r'(<ol class="crumbs"[^>]*>).*?</ol>', lambda m: m.group(1) + crumbs + "</ol>", main, count=1, flags=re.S)
 main = re.sub(r'<h1 class="art-title">.*?</h1>', f'<h1 class="art-title">{esc(spec["title"])}</h1>', main, count=1, flags=re.S)
 subs = "".join(f"\n            <li>{esc(s)}</li>" for s in spec.get("subs", []))
 main = re.sub(r'<ul class="art-sub">.*?</ul>', f'<ul class="art-sub">{subs}\n          </ul>', main, count=1, flags=re.S)
@@ -120,7 +123,7 @@ if prev:
 
 # 게시판 목록
 img_li = f'\n            <img src="{thumb}" alt="" width="300" height="200">' if thumb else ""
-li = (f'\n          <li data-sub=""{"" if thumb else " class=\"no-thumb\""}><a href="news/{aid}.html">{img_li}'
+li = (f'\n          <li data-sub="{attr(sub)}"{"" if thumb else " class=\"no-thumb\""}><a href="news/{aid}.html">{img_li}'
       f'\n            <div><h2>{esc(spec["title"])}</h2>'
       f'\n            <p>{esc(summary)}</p>'
       f'\n            <p class="byline">{esc(spec["reporter"])}<span>{when[5:]}</span></p></div></a></li>')

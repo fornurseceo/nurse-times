@@ -281,7 +281,8 @@ def job_create(j, n):
     aid = max(nums + [21706]) + 1
     body = save_images(clean(j["html"]), j.get("images") or {}, aid)
     spec = {"board": board, "reporter": j["reporter"].strip(), "title": j["title"].strip(),
-            "subs": [s.strip() for s in j.get("subs", []) if s.strip()], "id": aid, "body_html": body}
+            "subs": [s.strip() for s in j.get("subs", []) if s.strip()], "id": aid, "body_html": body,
+            "sub": (j.get("sub") or "").strip()}
     p = f"/tmp/admin-job-{n}.json"
     json.dump(spec, open(p, "w", encoding="utf-8"), ensure_ascii=False)
     subprocess.run([sys.executable, ".github/scripts/new_article.py", p], check=True)
@@ -306,6 +307,11 @@ def job_edit(j, n):
     s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{title} | 간호사타임즈</title>", s, count=1, flags=re.S)
     for k in ("og:title", "twitter:title"):
         s = re.sub(rf'(<meta (?:property|name)="{k}" content=")[^"]*', lambda m: m.group(1) + attr(j["title"].strip()), s)
+    board = board_of(s)
+    if "sub" in j:      # 소분류 바꾸기 (위치 표시 셋째 칸 + 목록의 data-sub)
+        sub = (j.get("sub") or "").strip()
+        third = f'<li><a href="../{board}.html?sub={attr(sub)}">{esc(sub)}</a></li>' if sub else ""
+        s = re.sub(r'(<ol class="crumbs"[^>]*><li>.*?</li><li>.*?</li>)(?:<li>.*?</li>)?(</ol>)', lambda m: m.group(1) + third + m.group(2), s, count=1)
     wr(page, s)
 
     summary = text_of(body)[:190]
@@ -317,6 +323,7 @@ def job_edit(j, n):
         t = li.group(0)
         old_th = re.search(r'<img src="([^"]+)"', t)
         t = re.sub(r"<h2>.*?</h2>", lambda m: f"<h2>{title}</h2>", t, count=1, flags=re.S)
+        if "sub" in j: t = re.sub(r'data-sub="[^"]*"', f'data-sub="{attr((j.get("sub") or "").strip())}"', t, count=1)
         t = re.sub(r"(</h2>\s*<p>).*?(</p>)", lambda m: m.group(1) + esc(summary) + m.group(2), t, count=1, flags=re.S)
         t = re.sub(r'(<p class="byline">)[^<]*', lambda m: m.group(1) + esc(j["reporter"].strip()), t, count=1)
         if photo and photo != old_photo:

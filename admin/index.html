@@ -7,7 +7,7 @@
   <title>간호사타임즈 관리자</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
-  <link rel="stylesheet" href="admin.css?v=202612101700">
+  <link rel="stylesheet" href="admin.css?v=202612102100">
 </head>
 <body>
 
@@ -62,6 +62,7 @@
         <form id="writeForm" class="form">
           <div class="row2">
             <label>게시판<select id="wBoard" required></select></label>
+            <label id="wSubWrap" hidden>소분류<select id="wSub"></select></label>
             <label>기자명<input id="wReporter" placeholder="예: 이도해 기자" required maxlength="30"></label>
           </div>
           <label>제목<input id="wTitle" required maxlength="150"></label>
@@ -123,6 +124,6 @@
 
   <script src="/js/config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js" defer></script>
-  <script src="admin.js?v=202612101800"></script>
+  <script src="admin.js?v=202612102100"></script>
 </body>
 </html>

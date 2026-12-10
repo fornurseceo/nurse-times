@@ -6,6 +6,15 @@
   var API = ((window.NT_CONFIG || {}).commentsApi || '').replace(/\/+$/, '');
   var BOARDS = [['hospital', '병원뉴스'], ['university', '대학뉴스'], ['visit', '널스탐방'], ['jobs', '널스채용'],
     ['library', '널싱서재'], ['enursing', '이널싱'], ['paper', '간호논문'], ['tube', '널싱튜브']];
+  // 소분류 (게시판 탭과 같은 이름)
+  var SUBS = { visit: ['국내 간호사', '국제 간호사', '예비 간호사'], jobs: ['채용공고', '채용트렌드'],
+    library: ['임상책', '국제간호', '에세이'], enursing: ['간호교육', '국가시험', '국제간호'] };
+  function fillSub(board, cur) {
+    var list = SUBS[board] || [];
+    $('#wSubWrap').hidden = !list.length;
+    $('#wSub').innerHTML = '<option value="">소분류 고르기</option>' + list.map(function (s) { return '<option>' + s + '</option>'; }).join('');
+    $('#wSub').value = cur && list.indexOf(cur) >= 0 ? cur : '';
+  }
   var BNAME = {}; BOARDS.forEach(function (b) { BNAME[b[0]] = b[1]; });
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
@@ -178,7 +187,7 @@
     write.id = ''; write.dirty = false;
     $('#writeTitle').textContent = '기사 쓰기';
     $('#writeSubmit').textContent = '바로 올리기';
-    $('#wBoard').disabled = false; $('#wBoard').value = '';
+    $('#wBoard').disabled = false; $('#wBoard').value = ''; fillSub('');
     $('#wReporter').value = localStorage.getItem('nt-admin-reporter') || '';
     $('#wTitle').value = ''; $('#wSubs').value = ''; ed.innerHTML = '';
     $('#writeMsg').textContent = '';
@@ -195,6 +204,8 @@
       $('#writeTitle').textContent = '기사 수정 · ' + id;
       $('#writeSubmit').textContent = '수정 올리기';
       $('#wBoard').value = crumb || ''; $('#wBoard').disabled = true;
+      var c3 = $$('.crumbs li', doc)[2];
+      fillSub(crumb, c3 ? c3.textContent.trim() : '');
       $('#wReporter').value = (($('.byline b', doc) || {}).textContent || '').trim();
       $('#wTitle').value = (($('.art-title', doc) || {}).textContent || '').trim();
       $('#wSubs').value = $$('.art-sub li', doc).map(function (li) { return li.textContent.trim(); }).join('\n');
@@ -203,6 +214,8 @@
       $('#writeMsg').textContent = '';
     }).catch(function (err) { alert(err.message); resetWrite(); });
   }
+  $('#wBoard').addEventListener('change', function () { fillSub(this.value); write.dirty = true; });
+  $('#wSub').addEventListener('change', function () { write.dirty = true; });
   $('#writeCancel').addEventListener('click', function () {
     if (write.dirty && !confirm('쓰던 내용을 버릴까요?')) return;
     resetWrite(); tab('list');
@@ -383,10 +396,12 @@
     var msg = $('#writeMsg'); msg.className = 'msg'; msg.textContent = '';
     var board = $('#wBoard').value, title = $('#wTitle').value.trim(), who = $('#wReporter').value.trim();
     if (!board) { msg.textContent = '게시판을 골라 주세요.'; return; }
+    var sub = (SUBS[board] && $('#wSub').value) || '';
+    if (SUBS[board] && !sub) { msg.textContent = '소분류를 골라 주세요.'; return; }
     if (!ed.textContent.trim() && !$('img, iframe', ed)) { msg.textContent = '본문이 비어 있습니다.'; return; }
     var body = collect();
     var job = {
-      action: write.id ? 'edit' : 'create', board: board, reporter: who, title: title,
+      action: write.id ? 'edit' : 'create', board: board, sub: sub, reporter: who, title: title,
       subs: $('#wSubs').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
       html: body.html, images: body.images
     };
@@ -394,7 +409,7 @@
     if (!confirm(write.id ? '수정한 내용을 올릴까요?' : '이 기사를 바로 공개할까요?')) return;
     var btn = $('#writeSubmit'); btn.disabled = true; msg.textContent = '보내는 중…'; msg.className = 'msg ok';
     localStorage.setItem('nt-admin-reporter', who);
-    submitJob(job, '기사 ' + (write.id ? '수정 · ' + write.id + ' ' : '등록 · ' + BNAME[board] + ' ') + title.slice(0, 60))
+    submitJob(job, '기사 ' + (write.id ? '수정 · ' + write.id + ' ' : '등록 · ' + BNAME[board] + (sub ? '>' + sub : '') + ' ') + title.slice(0, 60))
       .then(function () {
         btn.disabled = false; write.dirty = false;
         toast(write.id ? '수정을 접수했습니다. 약 5분 뒤 사이트에 반영됩니다.' : '기사를 접수했습니다. 약 5분 뒤 사이트에 올라갑니다.', 5000);

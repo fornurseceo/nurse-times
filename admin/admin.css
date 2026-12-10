@@ -60,7 +60,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .form label small,.ed-label small{font-weight:400;color:#888}
 .form input,.form select,.form textarea{padding:10px 12px;border:1px solid #ccc;border-radius:6px;font-weight:400;background:#fff}
 .form textarea{resize:vertical}
-.row2{display:grid;grid-template-columns:200px 1fr;gap:14px}
+.row2{display:grid;grid-template-columns:200px auto 1fr;gap:14px}
+.row2 > [hidden] + label{grid-column:2 / -1}
 .ed-label{font-weight:600;font-size:14px;margin-bottom:-8px}
 .toolbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;position:sticky;top:58px;z-index:5;background:#f7f8fa;border:1px solid #ccc;border-bottom:0;border-radius:6px 6px 0 0;padding:6px;margin-bottom:-14px}
 .toolbar button{border:1px solid #d5d8dc;background:#fff;border-radius:4px;padding:5px 10px;cursor:pointer;font-size:13px}
