@@ -162,7 +162,10 @@
   if (!list) return;
   var tabs = [].slice.call(document.querySelectorAll('.board-tabs button'));
   var pager = document.querySelector('[data-pager]');
-  var per = pager ? +pager.dataset.pager : 1e9;
+  // 한 페이지 기사 수: PC 는 data-pager(20), 휴대폰(760px 이하)은 data-pager-mobile(없으면 10)
+  var mq = window.matchMedia('(max-width: 760px)');
+  function perNow() { return !pager ? 1e9 : mq.matches ? +(pager.dataset.pagerMobile || 10) : +pager.dataset.pager; }
+  var per = perNow();
   var items = [].slice.call(list.children).filter(function (li) { return !li.hasAttribute('data-off'); }), empty = document.querySelector('.board-empty');
   var sub = '', page = 1;
   function url() {
@@ -205,6 +208,9 @@
   var q = new URLSearchParams(location.search);
   if (q.get('sub') && tabs.some(function (t) { return t.dataset.sub === q.get('sub'); })) sub = q.get('sub');
   go(+q.get('page') || 1);
+  // 화면 폭이 바뀌면(휴대폰↔PC) 지금 보던 첫 기사가 들어 있는 쪽으로 다시 나눔
+  var onMq = function () { var first = (page - 1) * per; per = perNow(); go(Math.floor(first / per) + 1); };
+  if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
 })();
 
 // 널스채용 캘린더: 날짜를 누르면 오른쪽(휴대폰은 아래)에 그날 마감 공고. 처음엔 오늘(없으면 가장 가까운 다음 날)
