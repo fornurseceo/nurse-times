@@ -3,6 +3,8 @@
 (function () {
   var V = '202612101230';
   var LECTURES = [
+    { img: 'au-interview.png', title: '호주 병원 면접 : 합격자가 가장 먼저 준비한 것',
+      url: 'https://www.fornurse.kr/course/course_view.jsp?id=211232&cid=117197#course-view-211232' },
     { img: 'clinical-thinking.webp', title: '사례로 이해하는 임상적 사고 레벨업',
       url: 'https://www.fornurse.kr/course/course_view.jsp?id=207846&cid=117198#course-view-207846' },
     { img: 'ns-icu.webp', title: '신경외과 ICU프셉의 실무 비법노트',
