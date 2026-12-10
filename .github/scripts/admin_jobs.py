@@ -65,8 +65,8 @@ class Clean(HTMLParser):
                 if tag != "iframe" and not re.match(r"(https?:|/|\.\./|#|mailto:|__IMG_\d+__$)", v, re.I): continue
             if k in ("width", "height", "colspan", "rowspan") and not re.fullmatch(r"\d{1,4}", v): continue
             if k == "target": v = "_blank"
-            if k == "class":      # 사진 자리: 왼쪽·오른쪽(글자와 나란히)만 허용
-                v = " ".join(c for c in v.split() if c in ("fig-left", "fig-right"))
+            if k == "class":      # 사진 자리(왼쪽·오른쪽)와 크기(작게·보통)만 허용
+                v = " ".join(c for c in v.split() if c in ("fig-left", "fig-right", "fig-s", "fig-m"))
                 if not v: continue
             keep.append(f' {k}="{attr(v)}"')
         if tag == "a" and any(k.startswith(" target") for k in keep): keep.append(' rel="noopener"')

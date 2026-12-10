@@ -239,32 +239,58 @@
       }
     });
   }
-  // 사진·영상을 누르면 자리(왼쪽·가운데·오른쪽)와 빼기 단추가 나옴
+  // 사진·영상을 누르면 자리(왼쪽·가운데·오른쪽), 크기, 링크, 빼기 단추가 나옴
   function unselect(except) {
     $$('figure.sel', ed).forEach(function (f) {
       if (f === except) return;
       f.classList.remove('sel'); var t = f.querySelector('.fig-tools'); if (t) t.remove();
     });
   }
+  function figTools(fig) {
+    var old = fig.querySelector('.fig-tools'); if (old) old.remove();
+    var isImg = !!fig.querySelector('img');
+    var pos = fig.classList.contains('fig-left') ? 'left' : fig.classList.contains('fig-right') ? 'right' : 'center';
+    var size = fig.classList.contains('fig-s') ? 's' : fig.classList.contains('fig-m') ? 'm' : 'l';
+    var link = fig.querySelector('a[href]');
+    var btn = function (k, v, label, on) { return '<button type="button" data-' + k + '="' + v + '"' + (on ? ' class="on"' : '') + '>' + label + '</button>'; };
+    var h = '<div class="fig-row">' + btn('pos', 'left', '◧ 왼쪽(글자 옆)', pos === 'left') + btn('pos', 'center', '가운데', pos === 'center') + btn('pos', 'right', '오른쪽(글자 옆) ◨', pos === 'right') + '</div>';
+    if (pos === 'center') h += '<div class="fig-row"><span>크기</span>' + btn('size', 's', '작게', size === 's') + btn('size', 'm', '보통', size === 'm') + btn('size', 'l', '크게', size === 'l') + '</div>';
+    h += '<div class="fig-row">' + (isImg ? btn('act', 'link', link ? '링크 바꾸기' : '🔗 링크 넣기') + (link ? btn('act', 'unlink', '링크 빼기') : '') : '') +
+      '<button type="button" data-act="del" class="del">' + (isImg ? '사진 빼기' : '영상 빼기') + '</button></div>';
+    if (link) h += '<div class="fig-row fig-url">' + esc(link.getAttribute('href')) + '</div>';
+    var t = document.createElement('div'); t.className = 'fig-tools'; t.innerHTML = h;
+    fig.appendChild(t);
+  }
   ed.addEventListener('click', function (e) {
+    if (e.target.closest('a')) e.preventDefault();          // 편집 중에는 링크를 눌러도 이동하지 않게
     var fig = e.target.closest('figure');
     unselect(fig);
     var tb = e.target.closest('.fig-tools button');
     if (tb) {
-      var d = tb.dataset.pos;
-      if (d === 'del') { fig.remove(); write.dirty = true; return; }
-      fig.classList.remove('fig-left', 'fig-right');
-      if (d !== 'center') fig.classList.add('fig-' + d);
-      $$('button', tb.parentNode).forEach(function (x) { x.classList.toggle('on', x === tb); });
-      write.dirty = true; return;
+      var d = tb.dataset;
+      if (d.act === 'del') { fig.remove(); write.dirty = true; return; }
+      if (d.pos) {
+        fig.classList.remove('fig-left', 'fig-right');
+        if (d.pos !== 'center') fig.classList.add('fig-' + d.pos);
+      }
+      if (d.size) { fig.classList.remove('fig-s', 'fig-m'); if (d.size !== 'l') fig.classList.add('fig-' + d.size); }
+      if (d.act === 'link') {
+        var img = fig.querySelector('img'), a = img.closest('a');
+        var u = prompt('사진을 누르면 이동할 주소 (https://...)', a ? a.getAttribute('href') : 'https://');
+        if (u === null) return;
+        u = u.trim();
+        if (!/^https?:\/\/\S+$/.test(u)) { alert('https:// 로 시작하는 주소를 넣어 주세요.'); return; }
+        if (!a) { a = document.createElement('a'); img.parentNode.insertBefore(a, img); a.appendChild(img); }
+        a.setAttribute('href', u); a.setAttribute('target', '_blank');
+      }
+      if (d.act === 'unlink') {
+        var a2 = fig.querySelector('a[href]');
+        if (a2) { while (a2.firstChild) a2.parentNode.insertBefore(a2.firstChild, a2); a2.remove(); }
+      }
+      figTools(fig); write.dirty = true; return;
     }
     if (fig && !e.target.closest('figcaption') && !fig.classList.contains('sel')) {
-      fig.classList.add('sel');
-      var cur = fig.classList.contains('fig-left') ? 'left' : fig.classList.contains('fig-right') ? 'right' : 'center';
-      var t = document.createElement('div'); t.className = 'fig-tools';
-      t.innerHTML = [['left', '◧ 왼쪽(글자 옆)'], ['center', '가운데'], ['right', '오른쪽(글자 옆) ◨'], ['del', fig.querySelector('iframe') ? '영상 빼기' : '사진 빼기']]
-        .map(function (x) { return '<button type="button" data-pos="' + x[0] + '"' + (x[0] === cur ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('');
-      fig.appendChild(t);
+      fig.classList.add('sel'); figTools(fig);
     }
   });
 

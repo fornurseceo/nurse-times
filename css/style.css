@@ -840,7 +840,12 @@ main[data-hidden] .art-title::after { content: "비공개 처리된 기사입니
 .art-body--cms figure.fig-right { float: right; width: 45%; margin: 6px 0 12px 24px; }
 .art-body--cms figure.fig-left + *, .art-body--cms figure.fig-right + * { margin-top: 0; }
 .art-body--cms h2, .art-body--cms h3, .art-body--cms h4 { clear: both; }
+/* 사진 크기 (가운데 사진: 작게·보통, 기본은 크게) */
+.art-body--cms figure.fig-s img { width: 40%; }
+.art-body--cms figure.fig-m img { width: 65%; }
 @media (max-width: 600px) {
+  .art-body--cms figure.fig-s img { width: 60%; }
+  .art-body--cms figure.fig-m img { width: 85%; }
   .art-body--cms figure.fig-left, .art-body--cms figure.fig-right { float: none; width: auto; margin: 28px auto; }
   .art-body--cms figure.fig-left + *, .art-body--cms figure.fig-right + * { margin-top: 1.2em; }
 }

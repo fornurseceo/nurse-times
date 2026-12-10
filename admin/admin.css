@@ -81,14 +81,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 .art figcaption{font-size:13px;color:#777;margin-top:6px;min-height:1.4em;outline:none}
 .art figcaption:empty::before{content:"사진 설명 (누르고 쓰기)";color:#bbb}
 .art figure.sel img{outline:3px solid #1a56b8}
-.art .fig-tools{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:#222;border-radius:6px;padding:3px;white-space:nowrap;z-index:2}
+.art .fig-tools{position:absolute;top:8px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:2px;background:#222;border-radius:6px;padding:4px;white-space:nowrap;z-index:2;text-align:left}
+.art .fig-row{display:flex;gap:2px;align-items:center}
+.art .fig-row span{color:#aaa;font-size:12px;padding:0 6px}
 .art .fig-tools button{border:0;background:none;color:#fff;font-size:12px;padding:4px 8px;border-radius:4px;cursor:pointer}
 .art .fig-tools button.on{background:#1a56b8}
-.art .fig-tools button[data-pos=del]{color:#ff8a80}
+.art .fig-tools button.del{color:#ff8a80}
+.art .fig-url{color:#9ec1ff;font-size:11px;padding:2px 8px;max-width:320px;overflow:hidden;text-overflow:ellipsis}
+.art figure.fig-s img{width:40%}
+.art figure.fig-m img{width:65%}
 .art{display:flow-root}
 .art figure.fig-left{float:left;width:45%;margin:4px 22px 10px 0}
 .art figure.fig-right{float:right;width:45%;margin:4px 0 10px 22px}
-.art figure.fig-left .fig-tools,.art figure.fig-right .fig-tools{flex-direction:column;left:8px;transform:none}
+.art figure.fig-left .fig-tools,.art figure.fig-right .fig-tools{left:8px;transform:none}
 .art h2,.art h3,.art h4{clear:both}
 .art iframe{max-width:100%}
 .art table{border-collapse:collapse;margin:1em 0}
