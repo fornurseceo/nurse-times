@@ -163,7 +163,7 @@
   var tabs = [].slice.call(document.querySelectorAll('.board-tabs button'));
   var pager = document.querySelector('[data-pager]');
   var per = pager ? +pager.dataset.pager : 1e9;
-  var items = [].slice.call(list.children), empty = document.querySelector('.board-empty');
+  var items = [].slice.call(list.children).filter(function (li) { return !li.hasAttribute('data-off'); }), empty = document.querySelector('.board-empty');
   var sub = '', page = 1;
   function url() {
     var q = new URLSearchParams();
