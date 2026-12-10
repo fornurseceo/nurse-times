@@ -266,6 +266,20 @@
 })();
 
 // 광고 롤링배너: 한 번에 여러 개(PC 4개 · 태블릿 3개 · 휴대폰 2개) 보이고 4초마다 한 칸씩. 끝이면 처음으로. 점을 누르면 그 자리로
+// 손가락으로 밀어서 넘기기(가로로 40px 이상 밀면 dir = 1 다음 / -1 이전). 민 뒤에는 링크가 눌리지 않게 막음
+function swipe(el, cb) {
+  var x0 = null, y0 = 0, moved = false;
+  el.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; moved = false; }, { passive: true });
+  el.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { moved = true; cb(dx < 0 ? 1 : -1); }
+  }, { passive: true });
+  el.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+}
+window.ntSwipe = swipe;
+
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-ad]').forEach(function (ad) {
@@ -291,6 +305,14 @@
       [].forEach.call(dots.children, function (d, m) { d.setAttribute('aria-current', m === i ? 'true' : 'false'); });
     }
     draw(); go(0);
+    // PC: 좌우 화살표 / 휴대폰: 밀어서 넘기기
+    [['prev', '‹', '이전 광고', -1], ['next', '›', '다음 광고', 1]].forEach(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'roll-arrow roll-arrow--' + d[0]; b.textContent = d[1]; b.setAttribute('aria-label', d[2]);
+      b.addEventListener('click', function () { go(i + d[3]); });
+      ad.appendChild(b);
+    });
+    swipe(track, function (dir) { go(i + dir); });
     var rt = null;
     window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { draw(); go(Math.min(i, steps() - 1)); }, 150); });
     ['mouseenter', 'focusin'].forEach(function (e) { ad.addEventListener(e, function () { hold = true; }); });

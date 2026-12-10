@@ -45,6 +45,16 @@
     [].forEach.call(dots.children, function (d, k) { d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
   }
   go(0);
+  // PC: 좌우 화살표 / 휴대폰: 밀어서 넘기기 (밀기 함수는 main.js 의 ntSwipe)
+  var frame = box.querySelector('.lec-frame');
+  [['prev', '‹', '이전 강의', -1], ['next', '›', '다음 강의', 1]].forEach(function (d) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'roll-arrow roll-arrow--' + d[0]; b.textContent = d[1]; b.setAttribute('aria-label', d[2]);
+    b.addEventListener('click', function () { go(i + d[3]); });
+    frame.appendChild(b);
+  });
+  var sw = function () { if (window.ntSwipe) window.ntSwipe(frame, function (dir) { go(i + dir); }); else setTimeout(sw, 200); };
+  sw();
   box.addEventListener('mouseenter', function () { hold = true; });
   box.addEventListener('mouseleave', function () { hold = false; });
   box.addEventListener('focusin', function () { hold = true; });
