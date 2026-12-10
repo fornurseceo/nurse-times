@@ -37,7 +37,7 @@ def now():
 ALLOW = {
     "p": (), "br": (), "strong": (), "b": (), "em": (), "i": (), "u": (), "s": (), "sup": (), "sub": (),
     "h2": (), "h3": (), "h4": (), "blockquote": (), "hr": (), "ul": (), "ol": (), "li": (),
-    "figure": (), "figcaption": (), "img": ("src", "alt", "width", "height"),
+    "figure": ("class",), "figcaption": (), "img": ("src", "alt", "width", "height"),
     "a": ("href", "target"), "table": (), "thead": (), "tbody": (), "tr": (),
     "td": ("colspan", "rowspan"), "th": ("colspan", "rowspan"), "div": (), "span": (),
     "iframe": ("src", "width", "height", "title"),
@@ -65,6 +65,9 @@ class Clean(HTMLParser):
                 if tag != "iframe" and not re.match(r"(https?:|/|\.\./|#|mailto:|__IMG_\d+__$)", v, re.I): continue
             if k in ("width", "height", "colspan", "rowspan") and not re.fullmatch(r"\d{1,4}", v): continue
             if k == "target": v = "_blank"
+            if k == "class":      # 사진 자리: 왼쪽·오른쪽(글자와 나란히)만 허용
+                v = " ".join(c for c in v.split() if c in ("fig-left", "fig-right"))
+                if not v: continue
             keep.append(f' {k}="{attr(v)}"')
         if tag == "a" and any(k.startswith(" target") for k in keep): keep.append(' rel="noopener"')
         if tag == "img":

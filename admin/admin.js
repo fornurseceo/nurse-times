@@ -226,15 +226,32 @@
       }
     });
   }
+  // 사진·영상을 누르면 자리(왼쪽·가운데·오른쪽)와 빼기 단추가 나옴
+  function unselect(except) {
+    $$('figure.sel', ed).forEach(function (f) {
+      if (f === except) return;
+      f.classList.remove('sel'); var t = f.querySelector('.fig-tools'); if (t) t.remove();
+    });
+  }
   ed.addEventListener('click', function (e) {
-    $$('figure.sel', ed).forEach(function (f) { if (!f.contains(e.target)) { f.classList.remove('sel'); var b = f.querySelector('.fig-del'); if (b) b.remove(); } });
-    var del = e.target.closest('.fig-del');
-    if (del) { del.closest('figure').remove(); write.dirty = true; return; }
     var fig = e.target.closest('figure');
+    unselect(fig);
+    var tb = e.target.closest('.fig-tools button');
+    if (tb) {
+      var d = tb.dataset.pos;
+      if (d === 'del') { fig.remove(); write.dirty = true; return; }
+      fig.classList.remove('fig-left', 'fig-right');
+      if (d !== 'center') fig.classList.add('fig-' + d);
+      $$('button', tb.parentNode).forEach(function (x) { x.classList.toggle('on', x === tb); });
+      write.dirty = true; return;
+    }
     if (fig && !e.target.closest('figcaption') && !fig.classList.contains('sel')) {
       fig.classList.add('sel');
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'fig-del'; b.textContent = fig.querySelector('iframe') ? '영상 빼기' : '사진 빼기';
-      fig.appendChild(b);
+      var cur = fig.classList.contains('fig-left') ? 'left' : fig.classList.contains('fig-right') ? 'right' : 'center';
+      var t = document.createElement('div'); t.className = 'fig-tools';
+      t.innerHTML = [['left', '◧ 왼쪽(글자 옆)'], ['center', '가운데'], ['right', '오른쪽(글자 옆) ◨'], ['del', fig.querySelector('iframe') ? '영상 빼기' : '사진 빼기']]
+        .map(function (x) { return '<button type="button" data-pos="' + x[0] + '"' + (x[0] === cur ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('');
+      fig.appendChild(t);
     }
   });
 
@@ -346,7 +363,7 @@
   // 보낼 본문 만들기: 새 사진(data:)은 __IMG_n__ 으로 바꾸고 따로 담음
   function collect() {
     var box = ed.cloneNode(true), images = {}, n = 0;
-    $$('.fig-del', box).forEach(function (b) { b.remove(); });
+    $$('.fig-tools', box).forEach(function (b) { b.remove(); });
     $$('[contenteditable]', box).forEach(function (el) { el.removeAttribute('contenteditable'); });
     $$('figure', box).forEach(function (f) {
       f.classList.remove('sel'); if (!f.className) f.removeAttribute('class');
