@@ -62,7 +62,7 @@
   var brand = intro.querySelector('.intro-brand'), mark = intro.querySelector('.brand-mark'), boards = intro.querySelector('.brand-boards');
   var fades = [].slice.call(intro.querySelectorAll('.ring-card, .intro-now, .intro-scroll, .intro-tagline, .intro-head'));
   var clock = intro.querySelector('.intro-clock'), fill = intro.querySelector('.clock-fill');
-  var inner = [].slice.call(intro.querySelectorAll('.clock-hand, .clock-pin, .clock-rn, .clock-name'));
+  var inner = [].slice.call(intro.querySelectorAll('.clock-hand, .clock-pin, .clock-rn, .clock-name, .clock-year'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var on = 0, timer = null, progress = 0;
