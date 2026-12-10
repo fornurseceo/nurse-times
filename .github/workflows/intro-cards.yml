@@ -2,8 +2,10 @@
 name: 첫 화면 카드 최신 기사로
 
 on:
-  schedule:
-    - cron: "17 * * * *"      # 매시 17분 (UTC 기준, 한국 시간도 매시 17분)
+  # 예전 사이트(fornurse.co.kr 옛 업체)에서 기사를 읽던 방식이라 지금은 멈춤.
+  # 새 기사는 .github/scripts/new_article.py 가 카드를 바로 바꿉니다.
+  # schedule:
+  #   - cron: "17 * * * *"
   workflow_dispatch:          # Actions 탭에서 손으로 바로 실행
 
 permissions:

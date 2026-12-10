@@ -32,6 +32,9 @@ def text_of(doc):
 if not before or set(before) == {"0"}:
     sys.exit(0)
 
+# 부분 복제(blob:none)에서 필요한 옛 파일 내용을 한 번에 받아 두기 (파일마다 따로 받으면 매우 느림)
+git("diff", "--stat", before, after, "--", "news/")
+
 changed = []
 for line in git("diff", "--name-status", before, after, "--", "news/").splitlines():
     st, *paths = line.split("\t")
