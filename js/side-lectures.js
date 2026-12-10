@@ -1,4 +1,4 @@
-// 오른쪽 사이드 '널스채용' 아래 이널싱 강의 롤링배너 — 여기 한 곳만 고치면 모든 카테고리·기사 페이지가 함께 바뀝니다.
+// 오른쪽 사이드 '많이 본 기사'와 '널스채용' 사이 이널싱 강의 롤링배너 — 여기 한 곳만 고치면 모든 카테고리·기사 페이지가 함께 바뀝니다.
 // 이미지는 3:2 비율(1000×667 권장), assets/img/lecture/ 폴더에 넣으세요. 이미지를 바꾸면 V 숫자도 바꿔 주세요.
 (function () {
   var V = '202612101230';
@@ -27,7 +27,7 @@
         '<span class="lec-title">' + esc(l.title) + '</span>' +
         '<span class="lec-go">클릭 시 강의로 바로 이동 ›</span></a>';
     }).join('') + '</div><div class="lec-dots"></div>';
-  anchor.parentNode.insertBefore(box, anchor.nextSibling);
+  anchor.parentNode.insertBefore(box, anchor);      // 많이 본 기사 → 이널싱 강의 → 널스채용
   var slides = [].slice.call(box.querySelectorAll('.lec-slide')), dots = box.querySelector('.lec-dots'), i = 0, hold = false;
   if (slides.length < 2) return;
   slides.forEach(function (_, k) {
