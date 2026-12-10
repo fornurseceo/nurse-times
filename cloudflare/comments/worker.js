@@ -190,7 +190,7 @@ async function admin(req, env, url, ip, cors) {
     const queue = q.ok ? (await q.json()).filter((f) => f.name.endsWith(".json")).map((f) => f.name) : [];
     const r = await gh(env, "GET", "/actions/runs?per_page=20", null, true);
     const runs = r.ok ? (await r.json()).workflow_runs.map((w) => ({
-      name: w.name, title: w.display_title, status: w.status, conclusion: w.conclusion, created: w.created_at, updated: w.updated_at,
+      name: w.name, title: w.display_title, msg: String((w.head_commit && w.head_commit.message) || "").split("\n")[0], status: w.status, conclusion: w.conclusion, created: w.created_at, updated: w.updated_at,
     })) : null;
     return json({ queue, runs }, 200, cors);
   }

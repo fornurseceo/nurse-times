@@ -462,7 +462,15 @@
         if (p.length !== pending().length) { localStorage.setItem(PENDING_KEY, JSON.stringify(p)); if (!p.length) loadList(); else renderList(); }
       }
       if (quiet && $('[data-panel="status"]').hidden) return;
-      var item = function (r) { return '<li><time>' + fmt(r.created) + '</time><span class="t">' + esc(r.name === PAGES_WF ? '사이트에 올리기' : (r.title || '').replace(/^관리자:\s*/, '')) + '</span><span>' + stText(r) + '</span></li>'; };
+      // 무엇을 올리는지: 그 반영을 일으킨 저장 기록의 첫 줄로 알려 줌
+      var what = function (r) {
+        var m = r.name === PAGES_WF ? (r.msg || '') : (r.title || '');
+        if (/^관리자 접수:\s*/.test(m)) return m.replace(/^관리자 접수:\s*/, '') + (r.name === PAGES_WF ? ' (접수)' : '');
+        if (/^관리자:\s*/.test(m)) return m.replace(/^관리자:\s*/, '');
+        if (r.name === PAGES_WF) return m ? '사이트 고침 · ' + m : '사이트에 올리기';
+        return m;
+      };
+      var item = function (r) { return '<li><time>' + fmt(r.created) + '</time><span class="t">' + esc(what(r)) + '</span><span>' + stText(r) + '</span></li>'; };
       var jobs = runs.filter(function (r) { return r.name === JOB_WF; }).slice(0, 8);
       var deploys = runs.filter(function (r) { return r.name === PAGES_WF; }).slice(0, 5);
       $('#statusBox').innerHTML =
