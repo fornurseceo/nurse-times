@@ -1,0 +1,111 @@
+/* 간호사타임즈 관리자 화면 */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:SUIT Variable,SUIT,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;color:#222;background:#f4f5f7}
+a{color:#1a56b8;text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{border:1px solid #1a56b8;background:#1a56b8;color:#fff;border-radius:6px;padding:8px 16px;cursor:pointer;white-space:nowrap}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-line{background:#fff;color:#1a56b8}
+.btn-sm{padding:4px 10px;font-size:13px}
+.btn-red{border-color:#c62828;background:#fff;color:#c62828}
+.btn-gray{border-color:#999;background:#fff;color:#555}
+.msg{font-size:14px;color:#c62828}
+.msg.ok{color:#2e7d32}
+.hint{font-size:13px;color:#777;line-height:1.6;margin:8px 0}
+
+/* 로그인 */
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center}
+.login-box{background:#fff;padding:36px 32px;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.08);width:min(360px,92vw);display:flex;flex-direction:column;gap:12px;text-align:center}
+.login-box img{margin:0 auto}
+.login-box h1{font-size:18px;margin:4px 0 8px}
+.login-box input{padding:11px 12px;border:1px solid #ccc;border-radius:6px}
+
+/* 위 */
+.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #e3e5e8;display:flex;align-items:center;gap:20px;padding:10px 20px}
+.top-logo img{display:block}
+.tabs{display:flex;gap:4px;flex:1;overflow-x:auto}
+.tabs button{border:0;background:none;padding:10px 14px;border-radius:6px;cursor:pointer;white-space:nowrap;color:#555}
+.tabs button.on{background:#e8effa;color:#1a56b8;font-weight:700}
+.tabs b{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:#e53935;color:#fff;font-size:12px;line-height:18px;margin-left:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:20px}
+.panel-title{font-size:20px;margin:0 0 14px}
+
+/* 목록 */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar select,.bar input{padding:8px 10px;border:1px solid #ccc;border-radius:6px;background:#fff}
+.bar input[type=search]{flex:1;min-width:180px}
+.bar-note{font-size:13px;color:#777}
+.tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;font-size:14px}
+.tbl th{background:#fafbfc;color:#666;font-weight:600;text-align:left;padding:10px;border-bottom:1px solid #e3e5e8;white-space:nowrap}
+.tbl td{padding:9px 10px;border-bottom:1px solid #eef0f2;vertical-align:top}
+.tbl tr.off td{background:#fafafa;color:#999}
+.tbl tr.busy td{background:#fffbe6}
+.c-no{width:64px}.c-board{width:80px}.c-who{width:130px}.c-date{width:110px}.c-state{width:70px}.c-act{width:190px}
+.c-act-in{display:flex;gap:4px;flex-wrap:wrap}
+.tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:12px;background:#e8f5e9;color:#2e7d32}
+.tag.off{background:#eee;color:#777}
+.tag.busy{background:#fff3cd;color:#8a6d00}
+.cmt-body{white-space:pre-wrap;word-break:break-all;max-width:420px}
+.cmt-sub{font-size:12px;color:#999}
+.pages{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:16px 0}
+.pages button{border:1px solid #ddd;background:#fff;border-radius:4px;padding:5px 10px;cursor:pointer;min-width:36px}
+.pages button.on{background:#1a56b8;border-color:#1a56b8;color:#fff}
+.more{text-align:center;margin:16px 0}
+
+/* 쓰기 */
+.form{background:#fff;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.form label small,.ed-label small{font-weight:400;color:#888}
+.form input,.form select,.form textarea{padding:10px 12px;border:1px solid #ccc;border-radius:6px;font-weight:400;background:#fff}
+.form textarea{resize:vertical}
+.row2{display:grid;grid-template-columns:200px 1fr;gap:14px}
+.ed-label{font-weight:600;font-size:14px;margin-bottom:-8px}
+.toolbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;position:sticky;top:58px;z-index:5;background:#f7f8fa;border:1px solid #ccc;border-bottom:0;border-radius:6px 6px 0 0;padding:6px;margin-bottom:-14px}
+.toolbar button{border:1px solid #d5d8dc;background:#fff;border-radius:4px;padding:5px 10px;cursor:pointer;font-size:13px}
+.toolbar button:hover{background:#e8effa}
+.toolbar .sep{width:1px;height:20px;background:#ccc;margin:0 4px}
+.editor{min-height:420px;border:1px solid #ccc;border-radius:0 0 6px 6px;padding:20px 24px;outline:none;line-height:1.85;font-size:16px;overflow-wrap:anywhere}
+.editor:focus{border-color:#1a56b8}
+.editor:empty::before{content:"여기에 본문을 쓰거나 붙여 넣으세요.";color:#aaa}
+.form-foot{display:flex;gap:8px;justify-content:flex-end;align-items:center}
+.form-foot .msg{margin-right:auto}
+
+/* 본문 모양 (사이트 기사와 비슷하게) */
+.art p{margin:0 0 1em}
+.art h2,.art h3,.art h4{font-size:18px;margin:1.6em 0 .7em;padding-left:10px;border-left:4px solid #1a56b8;line-height:1.5}
+.art figure{margin:1.2em 0;text-align:center;position:relative}
+.art img{max-width:100%;height:auto}
+.art figcaption{font-size:13px;color:#777;margin-top:6px;min-height:1.4em;outline:none}
+.art figcaption:empty::before{content:"사진 설명 (누르고 쓰기)";color:#bbb}
+.art figure.sel img{outline:3px solid #1a56b8}
+.art .fig-del{position:absolute;top:8px;right:8px;background:#c62828;color:#fff;border:0;border-radius:4px;padding:4px 10px;font-size:13px;cursor:pointer}
+.art iframe{max-width:100%}
+.art table{border-collapse:collapse;margin:1em 0}
+.art td,.art th{border:1px solid #ccc;padding:4px 8px}
+
+/* 처리 상황 */
+.status{display:flex;flex-direction:column;gap:12px}
+.st-card{background:#fff;border-radius:8px;padding:14px 16px}
+.st-card h3{margin:0 0 8px;font-size:15px}
+.st-list{list-style:none;margin:0;padding:0;font-size:14px}
+.st-list li{display:flex;gap:10px;padding:6px 0;border-top:1px solid #f0f0f0}
+.st-list li:first-child{border-top:0}
+.st-list time{color:#888;width:110px;flex:none}
+.st-list .t{flex:1}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#222;color:#fff;padding:12px 20px;border-radius:8px;z-index:50;font-size:14px;max-width:90vw}
+
+@media (max-width:760px){
+  .top{flex-wrap:wrap;gap:8px;padding:8px 12px}
+  .tabs{order:3;width:100%}
+  .wrap{padding:12px}
+  .row2{grid-template-columns:1fr}
+  .tbl thead{display:none}
+  .tbl tr{display:block;border-bottom:1px solid #e3e5e8;padding:8px}
+  .tbl td{display:inline-block;border:0;padding:3px 6px}
+  .tbl td.t-title{display:block;font-weight:600}
+  .toolbar{top:96px}
+  .editor{padding:14px}
+}

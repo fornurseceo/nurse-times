@@ -326,3 +326,17 @@ window.ntSwipe = swipe;
     if (!reduce) setInterval(function () { if (!hold && !document.hidden && steps() > 1) go(i + 1); }, 4000);
   });
 })();
+
+/* ---------- 관리자가 미공개로 돌린 기사: 다른 기사 목록·첫 화면에서도 감춤 (data/hidden.json) ---------- */
+(function () {
+  if (!window.fetch) return;
+  fetch('/data/hidden.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : { ids: [] }; }).then(function (d) {
+    (d.ids || []).forEach(function (id) {
+      document.querySelectorAll('a[href$="news/' + id + '.html"]').forEach(function (a) {
+        if (a.closest('#boardList')) return;
+        var box = a.closest('li, article.card, .ring-card') || a;
+        box.style.display = 'none';
+      });
+    });
+  }).catch(function () {});
+})();

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>간호사타임즈 관리자</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
+  <link rel="stylesheet" href="admin.css?v=202612101500">
+</head>
+<body>
+
+  <!-- 로그인 -->
+  <section id="login" class="login" hidden>
+    <form id="loginForm" class="login-box">
+      <img src="/assets/img/logo.png" alt="간호사타임즈" width="210" height="49">
+      <h1>관리자 로그인</h1>
+      <input type="password" id="loginPw" placeholder="관리자 비밀번호" autocomplete="current-password" required>
+      <button type="submit" class="btn btn-main">로그인</button>
+      <p class="msg" id="loginMsg"></p>
+    </form>
+  </section>
+
+  <!-- 관리자 화면 -->
+  <div id="app" hidden>
+    <header class="top">
+      <a class="top-logo" href="/" target="_blank" rel="noopener"><img src="/assets/img/logo.png" alt="간호사타임즈" width="150" height="35"></a>
+      <nav class="tabs" id="tabs">
+        <button data-tab="list" class="on">기사 목록</button>
+        <button data-tab="write">기사 쓰기</button>
+        <button data-tab="comments">댓글 관리</button>
+        <button data-tab="status">처리 상황 <b id="queueBadge" hidden></b></button>
+      </nav>
+      <button class="btn btn-line btn-sm" id="logout">로그아웃</button>
+    </header>
+
+    <main class="wrap">
+      <!-- 기사 목록 -->
+      <section data-panel="list">
+        <div class="bar">
+          <select id="listBoard"></select>
+          <select id="listState">
+            <option value="">공개·미공개 모두</option>
+            <option value="on">공개만</option>
+            <option value="off">미공개만</option>
+          </select>
+          <input type="search" id="listQ" placeholder="제목·기자·번호 찾기">
+          <button class="btn btn-line" id="listReload">새로고침</button>
+          <span class="bar-note" id="listNote"></span>
+        </div>
+        <table class="tbl">
+          <thead><tr><th class="c-no">번호</th><th class="c-board">게시판</th><th>제목</th><th class="c-who">기자</th><th class="c-date">입력</th><th class="c-state">상태</th><th class="c-act">관리</th></tr></thead>
+          <tbody id="listBody"></tbody>
+        </table>
+        <nav class="pages" id="listPages"></nav>
+      </section>
+
+      <!-- 기사 쓰기 / 수정 -->
+      <section data-panel="write" hidden>
+        <h2 class="panel-title" id="writeTitle">기사 쓰기</h2>
+        <form id="writeForm" class="form">
+          <div class="row2">
+            <label>게시판<select id="wBoard" required></select></label>
+            <label>기자명<input id="wReporter" placeholder="예: 이도해 기자" required maxlength="30"></label>
+          </div>
+          <label>제목<input id="wTitle" required maxlength="150"></label>
+          <label>부제 <small>(한 줄에 하나, 없으면 비워 두기)</small><textarea id="wSubs" rows="2"></textarea></label>
+
+          <div class="ed-label">본문 <small>첫 번째 사진이 목록·첫 화면 대표 사진이 됩니다.</small></div>
+          <div class="toolbar" id="toolbar">
+            <button type="button" data-cmd="h3" title="중간제목">중간제목</button>
+            <button type="button" data-cmd="p" title="보통 문단">본문</button>
+            <button type="button" data-cmd="bold" title="굵게"><b>굵게</b></button>
+            <button type="button" data-cmd="link" title="링크">링크</button>
+            <button type="button" data-cmd="unlink" title="링크 빼기">링크 빼기</button>
+            <span class="sep"></span>
+            <button type="button" data-cmd="photo">사진 넣기</button>
+            <button type="button" data-cmd="video">유튜브 넣기</button>
+            <button type="button" data-cmd="docx">워드 파일 불러오기</button>
+            <span class="sep"></span>
+            <button type="button" data-cmd="undo" title="되돌리기">↶</button>
+            <button type="button" data-cmd="redo" title="다시">↷</button>
+          </div>
+          <div class="editor art" id="editor" contenteditable="true" spellcheck="false"></div>
+          <input type="file" id="photoFile" accept="image/*" multiple hidden>
+          <input type="file" id="docxFile" accept=".docx" hidden>
+          <p class="hint">· 사진을 넣은 뒤 사진 아래 회색 글자(사진 설명)를 눌러 고치면 됩니다. 사진을 지우려면 사진을 누르고 나오는 「사진 빼기」를 누르세요.<br>
+            · 다른 곳에서 글을 복사해 붙이면 글자만 들어갑니다(줄마다 문단).</p>
+
+          <div class="form-foot">
+            <span class="msg" id="writeMsg"></span>
+            <button type="button" class="btn btn-line" id="writeCancel">취소</button>
+            <button type="submit" class="btn btn-main" id="writeSubmit">바로 올리기</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 댓글 관리 -->
+      <section data-panel="comments" hidden>
+        <div class="bar">
+          <input id="cmtArticle" placeholder="기사 번호로 찾기 (비우면 전체)" inputmode="numeric">
+          <button class="btn btn-line" id="cmtReload">불러오기</button>
+          <span class="bar-note">최근 댓글부터 50개씩 보입니다.</span>
+        </div>
+        <table class="tbl">
+          <thead><tr><th class="c-date">작성</th><th>기사</th><th class="c-who">작성자 / IP</th><th>내용</th><th class="c-act">관리</th></tr></thead>
+          <tbody id="cmtBody"></tbody>
+        </table>
+        <div class="more"><button class="btn btn-line" id="cmtMore" hidden>더 보기</button></div>
+      </section>
+
+      <!-- 처리 상황 -->
+      <section data-panel="status" hidden>
+        <h2 class="panel-title">처리 상황</h2>
+        <p class="hint">기사 올리기·수정·미공개·삭제는 접수 → 처리(1~2분) → 사이트 반영(약 5분) 순서로 진행됩니다. 이 화면은 20초마다 새로 고쳐집니다.</p>
+        <div id="statusBox" class="status"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/js/config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js" defer></script>
+  <script src="admin.js?v=202612101500"></script>
+</body>
+</html>

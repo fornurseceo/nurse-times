@@ -40,7 +40,7 @@ when = spec.get("time") or kst.strftime("%Y.%m.%d %H:%M")
 ym = when[:4] + when[5:7]
 
 nums = [int(f[:-5]) for f in os.listdir("news") if re.fullmatch(r"\d+\.html", f)]
-aid = max(nums + [21706]) + 1
+aid = int(spec.get("id") or max(nums + [21706]) + 1)
 page = f"news/{aid}.html"
 
 # 사진
@@ -64,8 +64,16 @@ if spec.get("photo"):
 
 body = img_html + "".join(
     f"<h3>{esc(p[3:].strip())}</h3>\n" if p.startswith("## ") else f"<p>{esc(p.strip())}</p>\n"
-    for p in spec["body"] if p.strip())
-summary = " ".join(p.strip() for p in spec["body"] if p.strip() and not p.startswith("## "))[:190]
+    for p in spec.get("body", []) if p.strip())
+summary = " ".join(p.strip() for p in spec.get("body", []) if p.strip() and not p.startswith("## "))[:190]
+if spec.get("body_html"):      # 관리자 화면에서 온 본문 (사진은 이미 news/photo/ 에 저장됨)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from admin_jobs import first_photo, make_thumb, text_of
+    body = spec["body_html"].strip() + "\n"
+    summary = text_of(body)[:190]
+    photo = first_photo(body)
+    thumb = make_thumb(photo, aid) if photo else None
+    spec["body"] = [text_of(body)[:230]]
 
 # 게시판 목록에서 바로 전 기사들
 lst = open(f"{board}.html", encoding="utf-8").read()

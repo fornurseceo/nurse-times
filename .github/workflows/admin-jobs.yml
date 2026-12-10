@@ -1,0 +1,50 @@
+# 관리자 화면(/admin/)에서 접수한 기사 등록·수정·미공개·삭제를 사이트에 반영
+#  접수 파일(admin-queue/*.json)이 올라오면 돌고, 처리한 접수 파일은 지움
+name: 관리자 화면 작업 반영
+
+on:
+  push:
+    branches: [main]
+    paths: ["admin-queue/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: admin-jobs
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: 준비
+        run: pip install --quiet pillow
+      - name: 접수한 일 처리
+        id: run
+        run: |
+          git pull --quiet --rebase origin main
+          ls admin-queue/*.json >/dev/null 2>&1 || { echo "처리할 일 없음"; exit 0; }
+          python3 .github/scripts/admin_jobs.py
+      - name: 저장
+        env:
+          MSG: ${{ steps.run.outputs.msg }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "${MSG:-관리자: 접수 처리}"
+          for i in 1 2 3 4 5; do
+            git pull --quiet --rebase origin main && git push --quiet && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
+      - name: 처리 못 한 일이 있으면 실패로 표시
+        if: steps.run.outputs.failed != '' && steps.run.outputs.failed != '0'
+        run: exit 1

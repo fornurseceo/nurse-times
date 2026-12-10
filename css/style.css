@@ -829,3 +829,7 @@ button.cal-day[aria-pressed="true"] { background: #FFF4E6; box-shadow: inset 0 0
   .two-col--list .best-list { order: 3; }
   .two-col--list .ad-roll { order: 4; margin-top: 40px; }
 }
+
+/* 관리자가 미공개로 돌린 기사 */
+main[data-hidden] .art-sub, main[data-hidden] .byline, main[data-hidden] .art-body, main[data-hidden] .cmt, main[data-hidden] .art-copy { display: none; }
+main[data-hidden] .art-title::after { content: "비공개 처리된 기사입니다."; display: block; margin-top: 18px; font-size: 18px; font-weight: 500; color: #888; }
