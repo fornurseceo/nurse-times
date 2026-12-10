@@ -791,3 +791,18 @@ button.cal-day[aria-pressed="true"] { background: #FFF4E6; box-shadow: inset 0 0
 .enu-list span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; }
 .enu-list a:hover span { color: var(--orange-text); }
 #boardList > li[data-off] { display: none !important; }
+
+/* ---------- 사이드: 이널싱 추천 강의 롤링배너 (js/side-lectures.js) ---------- */
+.lec-roll { margin-top: 24px; }
+.lec-label { margin-bottom: 8px; font-size: 13px; font-weight: 800; color: var(--orange-text); }
+.lec-frame { position: relative; aspect-ratio: 3 / 2; border-radius: 12px; overflow: hidden; background: var(--mist); }
+.lec-slide { position: absolute; inset: 0; display: block; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
+.lec-slide.is-on { opacity: 1; visibility: visible; }
+.lec-slide img { width: 100%; height: 100%; object-fit: cover; }
+.lec-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.lec-go { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; background: rgba(15, 26, 36, .82); color: #fff; font-size: 13px; font-weight: 800; text-align: center; }
+.lec-slide:hover .lec-go, .lec-slide:focus-visible .lec-go { background: var(--orange-text); }
+.lec-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+.lec-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: var(--line); cursor: pointer; }
+.lec-dots button[aria-current="true"] { width: 20px; border-radius: 4px; background: var(--orange); }
+@media (prefers-reduced-motion: reduce) { .lec-slide { transition: none; } }
