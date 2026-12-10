@@ -232,7 +232,7 @@ a h3 { transition: color .2s; }
 
   .today { padding: 32px 0 36px; }
   .today-lead a { grid-template-columns: 1fr; gap: 18px; }
-  .today-photo { width: min(60%, 220px); }
+  .today-photo { width: min(60%, 220px); margin-inline: auto; }
   .today-quote { padding-top: 34px; }
   .today-quote::before { font-size: 76px; top: -14px; }
   .today-side a { grid-template-columns: 72px 1fr; padding: 16px 0; }
