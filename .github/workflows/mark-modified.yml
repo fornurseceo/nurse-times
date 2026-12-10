@@ -1,0 +1,38 @@
+# 기사 내용(제목·부제·본문)을 고쳐 올리면 그 기사에 '수정 시각'을 자동으로 붙임
+name: 기사 수정 시각 표시
+
+on:
+  push:
+    branches: [main]
+    paths: ["news/*.html"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mark-modified
+  cancel-in-progress: false
+
+jobs:
+  mark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            news/*.html
+            .github
+          sparse-checkout-cone-mode: false
+      - name: 바뀐 기사 찾아 수정 시각 넣기
+        run: python3 .github/scripts/mark_modified.py "${{ github.event.before }}" "${{ github.sha }}"
+      - name: 바뀌었으면 저장
+        run: |
+          if git diff --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "기사 수정 시각 자동 표시"
+          git pull --rebase
+          git push
