@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "0 15 * * *"      # UTC 15:00 = 한국 0:00 (깃허브 사정으로 조금 늦게 돌 수 있음)
   workflow_dispatch:
+    inputs:
+      dry:
+        description: "시험만 (기사 안 만듦)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -28,7 +33,7 @@ jobs:
         id: run
         run: |
           git pull --quiet --rebase origin main
-          python3 .github/nursingtube/nursingtube.py
+          python3 .github/nursingtube/nursingtube.py ${{ inputs.dry && '--dry' || '' }}
       - name: 저장
         env:
           MSG: ${{ steps.run.outputs.msg }}
