@@ -72,7 +72,7 @@ if spec.get("body_html"):      # 관리자 화면에서 온 본문 (사진은 �
     from admin_jobs import first_photo, make_thumb, text_of
     body = spec["body_html"].strip() + "\n"
     summary = text_of(body)[:190]
-    photo = first_photo(body)
+    photo = spec.get("cover_photo") or first_photo(body)     # cover_photo: 본문에는 안 넣고 목록·공유용으로만 쓰는 사진
     thumb = make_thumb(photo, aid) if photo else None
     spec["body"] = [text_of(body)[:230]]
 
@@ -123,8 +123,12 @@ if prev:
 
 # 게시판 목록
 img_li = f'\n            <img src="{thumb}" alt="" width="300" height="200">' if thumb else ""
+head = f'<h2>{esc(spec["title"])}</h2>'
+if board == "tube" and spec.get("label"):      # 널싱튜브: 사진에 재생 표시, 채널명은 작은 글씨, 제목은 [채널명] 뺀 것
+    img_li = f'\n            <span class="thumb-play"><img src="{thumb}" alt="" width="300" height="200"><i aria-hidden="true"></i></span>' if thumb else ""
+    head = f'<small class="item-label">{esc(spec["label"])}</small><h2>{esc(spec.get("list_title") or spec["title"])}</h2>'
 li = (f'\n          <li data-sub="{attr(sub)}"{"" if thumb else " class=\"no-thumb\""}><a href="news/{aid}.html">{img_li}'
-      f'\n            <div><h2>{esc(spec["title"])}</h2>'
+      f'\n            <div>{head}'
       f'\n            <p>{esc(summary)}</p>'
       f'\n            <p class="byline">{esc(spec["reporter"])}<span>{when}</span></p></div></a></li>')
 lst = re.sub(r'(<ul class="article-list[^"]*" id="boardList">)', lambda m: m.group(1) + li, lst, count=1)
@@ -174,6 +178,18 @@ if board == "hospital" and thumb:
                      for h, s, t in ([(c2[0], thumb_of(c2[0], c2[1]), c2[2])] + heads)[:5])
            + "\n        </ul>")
     open("index.html", "w", encoding="utf-8").write(ix[:a] + new + ix[b:])
+
+# 첫 화면 널싱튜브 칸(최근 영상 6개): 새 영상을 맨 앞에, 맨 뒤 하나는 뺌
+if board == "tube" and thumb and spec.get("label"):
+    ix = open("index.html", encoding="utf-8").read()
+    m = re.search(r'(<ul class="tube-list[^"]*"[^>]*>)(.*?)(\n\s*</ul>)', ix, re.S)
+    if m:
+        old = re.findall(r'\n\s*<li>.*?</li>', m.group(2), re.S)
+        new = (f'\n          <li><a href="news/{aid}.html"><figure><img src="{photo}" alt="" width="350" height="197" loading="lazy">'
+               f'<span class="play" aria-hidden="true"></span></figure><p class="tube-ch">{esc(spec["label"])}</p>'
+               f'<h3>{esc(spec.get("list_title") or spec["title"])}</h3></a></li>')
+        ix = ix[:m.start()] + m.group(1) + new + "".join(old[:5]) + m.group(3) + ix[m.end():]
+        open("index.html", "w", encoding="utf-8").write(ix)
 
 # 많이 본 기사 다시 채우기 (관리자 화면에서 부를 때는 마지막에 한 번만)
 if not os.environ.get("NT_SKIP_BEST"):

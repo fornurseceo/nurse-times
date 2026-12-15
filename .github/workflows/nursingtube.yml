@@ -1,0 +1,45 @@
+# 널싱튜브: 매일 0시(한국 시간)에 등록 채널의 새 영상 한 편을 올림 (.github/nursingtube/nursingtube.py)
+#  올릴 영상이 없으면 그날은 그냥 넘어감
+name: 널싱튜브 하루 한 편
+
+on:
+  schedule:
+    - cron: "0 15 * * *"      # UTC 15:00 = 한국 0:00 (깃허브 사정으로 조금 늦게 돌 수 있음)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: admin-jobs
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: 준비
+        run: pip install --quiet pillow
+      - name: 영상 고르고 기사 만들기
+        id: run
+        run: |
+          git pull --quiet --rebase origin main
+          python3 .github/nursingtube/nursingtube.py
+      - name: 저장
+        env:
+          MSG: ${{ steps.run.outputs.msg }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "오늘은 올린 영상 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "${MSG:-널싱튜브 영상 등록}"
+          for i in 1 2 3 4 5; do
+            git pull --quiet --rebase origin main && git push --quiet && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
