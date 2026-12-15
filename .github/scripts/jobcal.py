@@ -111,6 +111,23 @@ def build(aid, title, rows, today):
 <!-- JOBCAL END -->'''
 
 
+def update_banner(aid, title):
+    """많이 본 기사 아래 '널스채용' 바로가기 배너(첫 화면·게시판·기사 페이지)를 이 기사로"""
+    m = re.search(r"(\d{4}년 \d{1,2}월 \d주)", title)
+    if not m: return 0
+    n = 0
+    files = [f for f in os.listdir(".") if f.endswith(".html")] + ["news/" + f for f in os.listdir("news") if f.endswith(".html")]
+    for f in files:
+        s = open(f, encoding="utf-8").read()
+        if 'class="job-banner"' not in s: continue
+        pre = "../" if f.startswith("news/") else ""
+        t = re.sub(r'(<a class="job-banner" href=")[^"]*(">\s*<span class="job-label">널스채용</span>\s*<strong>)[^<]*(<br>)',
+                   lambda x: f"{x.group(1)}{pre}news/{aid}.html{x.group(2)}{m.group(1)}{x.group(3)}", s)
+        if t != s:
+            open(f, "w", encoding="utf-8").write(t); n += 1
+    return n
+
+
 def main():
     aid = sys.argv[1] if len(sys.argv) > 1 else latest_jobs_article()
     today = datetime.datetime.now(KST).date()
@@ -121,6 +138,7 @@ def main():
     ix = ix[:a] + build(aid, title, rows, today) + ix[b:]
     open("index.html", "w", encoding="utf-8").write(ix)
     print(f"달력: {aid} {title} — 공고 {len(rows)}건")
+    print(f"널스채용 바로가기 배너: {update_banner(aid, title)}개 페이지")
 
 
 if __name__ == "__main__":

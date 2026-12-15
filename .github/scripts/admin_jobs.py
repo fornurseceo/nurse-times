@@ -436,6 +436,14 @@ if __name__ == "__main__":
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import best_list
         print("많이 본 기사 바뀐 페이지:", best_list.update())
+        try:      # 주간 채용공고가 새로 올라왔거나 고쳐졌으면 첫 화면 달력·널스채용 바로가기 배너도 그 기사로
+            import jobcal
+            aid = jobcal.latest_jobs_article()
+            ix = open("index.html", encoding="utf-8").read()
+            if any(f'"{aid}"' in d or f"{aid} " in d or str(aid) in d for d in done) or f"news/{aid}.html" not in ix:
+                jobcal.sys.argv = ["jobcal.py", str(aid)]; jobcal.main()
+        except BaseException as e:
+            print("채용 달력 갱신 못 함:", e)
     print("\n".join(done))
     if failed: print("처리 못 함:\n" + "\n".join(failed))
     msg = re.sub(r"\s+", " ", ("관리자: " + " / ".join(done))[:200] if done else "관리자: 접수 처리")
