@@ -86,8 +86,7 @@ def build(aid, title, rows, today):
         else:
             cells.append(f'<div class="{cls}" data-date="{d}" aria-label="{lab}, 마감 공고 없음"><span class="cal-num">{num}</span></div>')
         d += datetime.timedelta(days=1)
-    alw = (f'\n            <details class="cal-always"><summary>채용 시까지 <span>{len(always)}곳</span></summary><ul>{"".join(item(r) for r in always[:MAX])}</ul>{more(len(always))}</details>'
-           if always else "")
+    alw = ""   # 대표 요청으로 '채용 시까지' 목록은 달력 옆에 안 보임 (기사에는 있음)
     return f'''<!-- JOBCAL START (.github/scripts/jobcal.py 가 채움 — 직접 고치지 말고 스크립트를 다시 실행) -->
     <section class="jobcal" aria-labelledby="jobTitle">
       <div class="wrap">
