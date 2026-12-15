@@ -252,8 +252,8 @@ def banner(path, label, kind):
     bdir = os.path.join(HERE, "banners")
     mine = os.path.join(bdir, f"{label}-{kind}.jpg")
     if os.path.exists(mine): return mine
-    olds = sorted((f for f in os.listdir(bdir) if f.endswith(f"-{kind}.jpg") and "임시" not in f),
-                  key=lambda f: os.path.getmtime(os.path.join(bdir, f)))
+    wk = lambda f: tuple(map(int, re.findall(r"\d+", f)[:3]))   # (년, 월, 주) 순서로 가장 최근 배너
+    olds = sorted((f for f in os.listdir(bdir) if re.fullmatch(rf"\d+년 \d+월 \d+주-{kind}\.jpg", f)), key=wk)
     if not olds: sys.exit(f"{kind} 배너가 하나도 없음")
     try: import cv2  # noqa
     except ImportError: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "opencv-python-headless"], check=True)
