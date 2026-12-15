@@ -57,6 +57,8 @@ def item(r):
 
 
 def build(aid, title, rows, today):
+    MAX = 6   # 날짜별 목록은 6건까지만, 나머지는 기사로
+    more = lambda n: (f'<a class="cal-go" href="news/{aid}.html">공고 더 보러가기 <span>(+{n - MAX}곳)</span></a>' if n > MAX else "")
     days = {}
     for r in rows:
         if r["day"]: days.setdefault(r["day"], []).append(r)
@@ -80,11 +82,11 @@ def build(aid, title, rows, today):
             cells.append(f'<button type="button" class="{cls}" data-day="{d}" data-date="{d}" aria-label="{lab}, 마감 {len(rs)}곳" aria-pressed="false">'
                          f'<span class="cal-num">{num}</span><span class="cal-n">{len(rs)}</span><ul class="cal-names">{li}</ul></button>')
             lists.append(f'<div class="cal-list" data-day="{d}" hidden><p class="cal-list-head"><b>{d.month}월 {d.day}일({WD[d.weekday()]})</b> 마감 <span>{len(rs)}곳</span></p>'
-                         f'<ul>{"".join(item(r) for r in rs)}</ul></div>')
+                         f'<ul>{"".join(item(r) for r in rs[:MAX])}</ul>{more(len(rs))}</div>')
         else:
             cells.append(f'<div class="{cls}" data-date="{d}" aria-label="{lab}, 마감 공고 없음"><span class="cal-num">{num}</span></div>')
         d += datetime.timedelta(days=1)
-    alw = (f'\n            <details class="cal-always"><summary>채용 시까지 <span>{len(always)}곳</span></summary><ul>{"".join(item(r) for r in always)}</ul></details>'
+    alw = (f'\n            <details class="cal-always"><summary>채용 시까지 <span>{len(always)}곳</span></summary><ul>{"".join(item(r) for r in always[:MAX])}</ul>{more(len(always))}</details>'
            if always else "")
     return f'''<!-- JOBCAL START (.github/scripts/jobcal.py 가 채움 — 직접 고치지 말고 스크립트를 다시 실행) -->
     <section class="jobcal" aria-labelledby="jobTitle">

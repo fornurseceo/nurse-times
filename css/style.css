@@ -615,6 +615,10 @@ button.cal-day[aria-pressed="true"] { background: #FFF4E6; box-shadow: inset 0 0
 .cal-list li b, .cal-always li b { display: block; font-size: 15px; font-weight: 800; line-height: 1.4; }
 .cal-list small, .cal-always small { font-size: 12px; color: var(--ink-soft); }
 .cal-list a:hover b, .cal-always a:hover b { color: var(--orange-text); }
+.cal-go { display: block; margin-top: 14px; padding: 12px 0; border-radius: 10px; background: var(--ink); color: #fff; text-align: center; font-size: 14px; font-weight: 800; }
+.cal-go span { color: #ffb37a; font-weight: 700; }
+.cal-go:hover { background: var(--orange-text); }
+.cal-go:hover span { color: #fff; }
 .cal-always { margin-top: 18px; }
 .cal-always summary { padding: 12px 16px; border-radius: 10px; background: var(--mist); font-weight: 800; cursor: pointer; }
 .cal-always summary span { color: var(--orange-text); }
