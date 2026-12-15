@@ -1,5 +1,7 @@
 """대학뉴스 자동 등록 도우미 (평일 13시, 예약 작업에서 Claude 가 씀)
 
+  python3 univnews.py holiday            # 오늘이 공휴일·주말이면 1 로 끝남 (그날은 안 올림)
+  python3 univnews.py collect --board hospital --days 1   # 병원뉴스 후보 (기본은 대학뉴스, 7일)
   python3 univnews.py collect            # 지난 7일 구글 뉴스에서 간호학과 뉴스 모아 $WORK/univ_cands.json (원문·사진 포함)
   python3 univnews.py rate 새글.txt 원문.txt   # 카피율(인용문 문단 빼고) 계산
   python3 univnews.py post 기사들.json    # 리라이팅한 기사들을 대학뉴스에 올리고 posted.json 에 원문 주소 기록
@@ -9,9 +11,11 @@
 - 다른 언론사 기사·보도자료는 그대로 옮기지 않고 리라이팅, 카피율 60% 이하(인용문 문단 제외)
 - 인용문(“…”라며/…고 말했다 같은 따옴표 말)은 고치지 않고 그대로
 - 사진은 기사에 나온 대학(기관) 홈페이지에서 찾은 것만, 캡션 '출처=○○대학교'. 언론사 사진은 출처를 달아도 금지. 못 찾으면 그 대학(기관) 정식 홈페이지 로고를 받아 씀(로고는 출처 표기 없음)
+- 병원뉴스: 대학뉴스가 아닌, 간호사·간호인이 관심 가질 정책·의료·학술·병원 보도자료를 전부. 평일 10시·15시. 규칙은 대학뉴스와 같음
+- 공휴일에는 대학뉴스·병원뉴스 모두 안 올림
 - 기자명 '간호사타임즈', 평일 월~금 13시 등록, 등록 뒤 채팅에 원문 링크 보고
 """
-import datetime, email.utils, html, json, os, re, subprocess, sys, tempfile, urllib.parse, urllib.request
+import datetime, time, email.utils, html, json, os, re, subprocess, sys, tempfile, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,7 +23,9 @@ ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 WORK = os.environ.get("WORK", tempfile.gettempdir())
 KST = datetime.timezone(datetime.timedelta(hours=9))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"}
-QUERIES = ["간호학과", "간호대학", "간호대 학생", "간호학부"]
+QUERIES = {"university": ["간호학과", "간호대학", "간호대 학생", "간호학부"],
+           "hospital": ["간호사 OR 간호협회 OR 간호법 OR 간호인력 OR 간호계",
+                        "간호부 OR 간호정책 OR 간호연구 OR 환자안전 OR 의료기관인증 OR 보건의료정책"]}
 POSTED = os.path.join(HERE, "posted.json")
 QUOTE = re.compile(r'[“"].{4,}?[”"]\s*(라며|며|라고|고|이라고|라는|라 ?말|라고 ?밝|라고 ?전|고 ?말|고 ?밝|고 ?전|고 ?강조|고 ?덧붙)')
 
@@ -38,11 +44,18 @@ def univ_of(t):
     return m.group(1).replace("대학교", "대").replace("대학", "대") if m else ""
 
 
-def gnews():
+def gnews(board="university", days=7):
     items = []
-    for q in QUERIES:
-        u = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": f"{q} when:7d", "hl": "ko", "gl": "KR", "ceid": "KR:ko"})
-        r = ET.fromstring(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read())
+    for q in QUERIES[board]:
+        u = "https://news.google.com/rss/search?" + urllib.parse.urlencode({"q": f"{q} when:{days}d", "hl": "ko", "gl": "KR", "ceid": "KR:ko"})
+        for k in range(4):
+            try:
+                r = ET.fromstring(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read()); break
+            except Exception as e:
+                print("구글 뉴스 다시 시도:", e); time.sleep(30 * (k + 1))
+        else:
+            continue
+        time.sleep(3)
         for it in r.findall(".//item"):
             t = re.sub(r"\s+-\s+[^-]+$", "", it.findtext("title") or "").strip()
             d = email.utils.parsedate_to_datetime(it.findtext("pubDate")).astimezone(KST)
@@ -50,13 +63,18 @@ def gnews():
     return items
 
 
-def nursing(t):
-    return re.search(r"간호", t) and not re.search(r"간호조무|간호사 ?채용|모집 공고|입시|수시|정시|경쟁률", t)
+def nursing(t, board="university"):
+    if re.search(r"간호조무|간호사 ?채용|모집 공고|입시|수시|정시|경쟁률", t): return False
+    if board == "university": return bool(re.search(r"간호", t))
+    return not re.search(r"간호학과|간호대학|간호학부|간호대 ", t)     # 대학 간호학과 소식은 대학뉴스 몫
 
 
 def posted_titles():
-    s = open(os.path.join(ROOT, "university.html"), encoding="utf-8").read()
-    return [html.unescape(t) for t in re.findall(r"<h2>(.*?)</h2>", s)[:200]]
+    out = []
+    for b in ("university", "hospital"):
+        s = open(os.path.join(ROOT, f"{b}.html"), encoding="utf-8").read()
+        out += [html.unescape(t) for t in re.findall(r"<h2>(.*?)</h2>", s)[:300]]
+    return out
 
 
 def resolve(urls):
@@ -79,13 +97,13 @@ console.log(JSON.stringify(out));await b.close()})();"""
     return json.loads(r.stdout or "{}")
 
 
-def collect():
+def collect(board="university", days=7):
     done = json.load(open(POSTED, encoding="utf-8")) if os.path.exists(POSTED) else []
     done_urls = {u for d in done for u in d.get("sources", [])}
     old = posted_titles() + [d["title"] for d in done]
     seen, groups = set(), []
-    for it in sorted(gnews(), key=lambda x: x["date"], reverse=True):
-        if it["gurl"] in seen or not nursing(it["title"]): continue
+    for it in sorted(gnews(board, days), key=lambda x: x["date"], reverse=True):
+        if it["gurl"] in seen or not nursing(it["title"], board): continue
         seen.add(it["gurl"])
         if any(jacc(it["title"], t) > 0.45 for t in old): continue          # 이미 올린 소식
         u = univ_of(it["title"])
@@ -100,10 +118,11 @@ def collect():
         for i in g["items"]:
             i.update(R.get(i["gurl"], {}))
         g["items"] = [i for i in g["items"] if i.get("url", "").startswith("http") and i["url"] not in done_urls] or g["items"]
-    json.dump(groups, open(os.path.join(WORK, "univ_cands.json"), "w"), ensure_ascii=False, indent=1)
+    out = os.path.join(WORK, f"{board}_cands.json")
+    json.dump(groups, open(out, "w"), ensure_ascii=False, indent=1)
     for n, g in enumerate(groups):
         print(f"{n:2d} [{g['univ'] or '?'}] {g['items'][0]['title']}  ({len(g['items'])}곳, {g['items'][0]['date']})")
-    print(f"\n묶음 {len(groups)}개 → {os.path.join(WORK, 'univ_cands.json')}")
+    print(f"\n묶음 {len(groups)}개 → {out}")
 
 
 def rate(new, src):
@@ -122,7 +141,7 @@ def post(path):
     for a in arts:
         r = rate("\n".join(a["body"]), a["source_text"])
         if r > 60: sys.exit(f"카피율 {r}% — 60% 넘음, 다시 고쳐 쓸 것: {a['title']}")
-        spec = {"board": "university", "sub": "", "reporter": "간호사타임즈", "title": a["title"],
+        spec = {"board": a.get("board", "university"), "sub": "", "reporter": "간호사타임즈", "title": a["title"],
                 "subs": a.get("subs", []), "body": a["body"], "time": a.get("time")}
         if a.get("photo"):
             # 사진은 대학(또는 해당 기관) 홈페이지 것만. 언론사 사진은 출처를 달아도 안 됨
@@ -147,14 +166,26 @@ def post(path):
         f = os.path.join(WORK, "univ_spec.json"); json.dump(spec, open(f, "w"), ensure_ascii=False)
         out = subprocess.run([sys.executable, ".github/scripts/new_article.py", f], check=True, capture_output=True, text=True).stdout
         aid = json.loads(out.strip().splitlines()[0])["id"]
-        done.append(dict(id=aid, title=a["title"], sources=a["sources"], rate=r, date=datetime.datetime.now(KST).strftime("%Y-%m-%d")))
+        done.append(dict(id=aid, board=spec["board"], title=a["title"], sources=a["sources"], rate=r, date=datetime.datetime.now(KST).strftime("%Y-%m-%d")))
         json.dump(done, open(POSTED, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"{aid} 카피율 {r}% {a['title']}  ← {' , '.join(a['sources'])}")
 
 
+def holiday():
+    """오늘(한국)이 주말·공휴일이면 이름을 찍고 1, 아니면 0 으로 끝남"""
+    try: import holidays
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "holidays"], check=True); import holidays
+    d = datetime.datetime.now(KST).date()
+    name = holidays.KR(years=d.year).get(d) or ("주말" if d.weekday() >= 5 else "")
+    print(f"{d} {name or '평일'}"); sys.exit(1 if name else 0)
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    if cmd == "collect": collect()
+    opt = lambda k, d: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
+    if cmd == "collect": collect(opt("--board", "university"), int(opt("--days", 7)))
+    elif cmd == "holiday": holiday()
     elif cmd == "rate": print(rate(open(sys.argv[2]).read(), open(sys.argv[3]).read()), "%")
     elif cmd == "post": post(sys.argv[2])
     else: print(__doc__)
