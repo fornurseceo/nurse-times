@@ -8,7 +8,7 @@
 - 지난 일주일 안에 공개된 대학 간호학과 뉴스, 있는 만큼 모두
 - 다른 언론사 기사·보도자료는 그대로 옮기지 않고 리라이팅, 카피율 60% 이하(인용문 문단 제외)
 - 인용문(“…”라며/…고 말했다 같은 따옴표 말)은 고치지 않고 그대로
-- 사진은 기사에 나온 대학(기관) 홈페이지에서 찾은 것만, 캡션 '출처=○○대학교'. 언론사 사진은 출처를 달아도 금지. 못 찾으면 사진 없이
+- 사진은 기사에 나온 대학(기관) 홈페이지에서 찾은 것만, 캡션 '출처=○○대학교'. 언론사 사진은 출처를 달아도 금지. 못 찾으면 그 대학(기관) 정식 홈페이지 로고를 받아 씀(로고는 출처 표기 없음)
 - 기자명 '간호사타임즈', 평일 월~금 13시 등록, 등록 뒤 채팅에 원문 링크 보고
 """
 import datetime, email.utils, html, json, os, re, subprocess, sys, tempfile, urllib.parse, urllib.request
@@ -129,11 +129,20 @@ def post(path):
             host = lambda u: urllib.parse.urlparse(u).netloc.lower().removeprefix("www.")
             if host(a["photo"]) in {host(u) for u in a["sources"]}:
                 sys.exit(f"언론사 사진은 못 씀: {a['photo']}")
-            if not re.fullmatch(r"출처=\S.*", a.get("caption", "")):
+            if a.get("logo"):
+                a["caption"] = ""          # 로고는 출처 없이
+            elif not re.fullmatch(r"출처=\S.*", a.get("caption", "")):
                 sys.exit(f"사진 캡션은 '출처=○○대학교' 꼴이어야 함: {a['title']}")
             p = os.path.join(WORK, f"univ_{len(done)}.jpg")
             req = urllib.request.Request(a["photo"], headers={**UA, "Referer": a["sources"][0]})
             open(p, "wb").write(urllib.request.urlopen(req, timeout=30).read())
+            if a.get("logo"):              # 로고: 흰 바탕 가운데에 놓아 600x400 (목록 사진에서 잘리지 않게)
+                from PIL import Image
+                im = Image.open(p).convert("RGBA")
+                im.thumbnail((440, 220), Image.LANCZOS)
+                bg = Image.new("RGB", (600, 400), "white")
+                bg.paste(im, ((600 - im.width) // 2, (400 - im.height) // 2), im)
+                p = p[:-4] + "_logo.jpg"; bg.save(p, quality=92)
             spec.update(photo=p, caption=a.get("caption", ""))
         f = os.path.join(WORK, "univ_spec.json"); json.dump(spec, open(f, "w"), ensure_ascii=False)
         out = subprocess.run([sys.executable, ".github/scripts/new_article.py", f], check=True, capture_output=True, text=True).stdout
