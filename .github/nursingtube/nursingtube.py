@@ -162,7 +162,7 @@ def main():
             f'<p{C}>하단 문구를 클릭하시면</p>\n<p{C}>해당 채널로 이동합니다♥</p>\n'
             f'<p{C}><a href="{attr(ch["url"])}" target="_blank" rel="noopener">[{esc(ch["label"])}]</a></p>\n'
             f'<figure><img loading="lazy" alt="간호사타임즈" height="150" src="/assets/img/nursingtube-logo.png" width="420" />\n<figcaption></figcaption>\n</figure>')
-    spec = {"board": "tube", "sub": "", "reporter": "이도해 기자", "id": aid,
+    spec = {"board": "tube", "sub": "", "reporter": "간호사타임즈", "id": aid,
             "title": f"[{ch['label']}] {title}", "label": ch["label"], "list_title": title,
             "body_html": body}
     if cover: spec["cover_photo"] = cover

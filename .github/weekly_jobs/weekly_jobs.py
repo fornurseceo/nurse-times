@@ -297,7 +297,7 @@ def main():
     body = (fig(aid, 1, ym, h[0], alt=f"{a.label} 신규간호사 채용공고") + fig(aid, 2, ym, h[1], BOOK.format(books[0]["product_no"]), books[0]["title"]) + table(new)
             + fig(aid, 3, ym, h[2], alt=f"{a.label} 경력간호사 채용공고") + fig(aid, 4, ym, h[3], BOOK.format(books[1]["product_no"]), books[1]["title"]) + table(car)
             + fig(aid, 5, ym, h[4], BOOK.format(books[2]["product_no"]), books[2]["title"]))
-    spec = {"board": "jobs", "sub": "채용공고", "reporter": "이도해 기자", "id": aid,
+    spec = {"board": "jobs", "sub": "채용공고", "reporter": "간호사타임즈", "id": aid,
             "title": f"[채용공고] {a.label} 신규, 경력간호사 채용", "subs": [], "body_html": body}
     sp = os.path.join(WORK, "spec.json"); json.dump(spec, open(sp, "w"), ensure_ascii=False)
     subprocess.run([sys.executable, ".github/scripts/new_article.py", sp], check=True)
