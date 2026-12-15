@@ -1,1 +1,107 @@
-[]
+[
+ {
+  "id": 21725,
+  "board": "hospital",
+  "title": "세종충남대병원 간호부 ‘간호사 한마음회’, 장애인 쉼터·상담소에 성금 200만 원",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48690",
+   "http://www.newsband.kr/news/articleView.html?idxno=581775"
+  ],
+  "rate": 2.5,
+  "date": "2026-12-15"
+ },
+ {
+  "id": 21726,
+  "board": "hospital",
+  "title": "한강성심병원 이미화 간호부장, ‘KJ국제 자랑스러운 전문병원인상’ 간호부문 수상",
+  "sources": [
+   "https://www.sciencemd.com/ko-kr/articles/141859",
+   "http://www.woman-story.co.kr/news/articleView.html?idxno=14419"
+  ],
+  "rate": 4.2,
+  "date": "2026-12-15"
+ },
+ {
+  "id": 21727,
+  "board": "hospital",
+  "title": "대한재택간호협회, ‘한일 통합돌봄과 방문간호의 미래’ 국제세미나 개최",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48777"
+  ],
+  "rate": 13.5,
+  "date": "2026-12-15"
+ },
+ {
+  "id": 21728,
+  "board": "hospital",
+  "title": "동남권원자력의학원, 간호·간병통합서비스 성과평가 전국 5위… 2년 연속 S등급",
+  "sources": [
+   "https://m.knnews.co.kr/mView.php?idxno=1557560",
+   "https://www.medworld.co.kr/news/articleView.html?idxno=267501"
+  ],
+  "rate": 18.1,
+  "date": "2026-12-15"
+ },
+ {
+  "id": 21729,
+  "board": "hospital",
+  "title": "제6회 마리안느·마가렛 봉사대상, 간호 부문 한형숙 간호사 수상",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48797"
+  ],
+  "rate": 34.7,
+  "date": "2026-12-15"
+ },
+ {
+  "id": 21730,
+  "board": "hospital",
+  "title": "대한전담간호사회, 30일 첫 학술대회… 전담간호사 교육·보상체계 방향 논의",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48773"
+  ],
+  "rate": 26.5,
+  "date": "2026-12-15"
+ },
+ {
+  "id": 21731,
+  "board": "hospital",
+  "title": "제20회 응급의료 전진대회… 응급실 간호사·보건교사·간호직 공무원 장관 표창",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48752"
+  ],
+  "rate": 23.9,
+  "date": "2026-12-15"
+ },
+ {
+  "id": 21732,
+  "board": "hospital",
+  "title": "간협·간호교육평가원, 16일 국회서 ‘간호 실습교육 강화 국제 심포지엄’",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48725",
+   "https://www.2news.co.kr/news/articleView.html?idxno=35655"
+  ],
+  "rate": 28.1,
+  "date": "2026-12-15"
+ },
+ {
+  "id": 21733,
+  "board": "hospital",
+  "title": "간협 임상실습 교육 국제 워크숍… “대학·병원이 예비 간호사 양성 함께 책임져야”",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48781",
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48795"
+  ],
+  "rate": 18.6,
+  "date": "2026-12-15"
+ },
+ {
+  "id": 21734,
+  "board": "hospital",
+  "title": "공공병원 간호사가 매긴 ‘인사 공정성’ 58.9점… 의사보다 22.4점 낮아",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48780"
+  ],
+  "rate": 29.8,
+  "date": "2026-12-15"
+ }
+]
