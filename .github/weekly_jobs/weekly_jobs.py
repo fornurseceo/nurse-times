@@ -2,7 +2,8 @@
 
 사용:
   python3 .github/weekly_jobs/weekly_jobs.py --label "2026년 12월 4주" \
-      --new-banner 신규배너.jpg --career-banner 경력배너.jpg [--dry]
+      [--new-banner 신규배너.jpg --career-banner 경력배너.jpg] [--dry]
+      (배너를 안 주면 banners/{주차}-신규.jpg 를 쓰고, 그것도 없으면 지난주 배너로 임시 배너를 만듦)
 
 하는 일 (대표가 2026-12-15 정한 기준)
 1. 널스링크 채용달력(api.nurse-link.co.kr) 에서 지금 접수 중인 공고를 모두 읽음
@@ -245,12 +246,32 @@ def pick_books():
     return (fresh + [b for b in B if b not in fresh])[:3]
 
 
+def banner(path, label, kind):
+    """배너가 있으면 그대로, 없으면 banners/ 에서 찾고, 그래도 없으면 지난주 배너로 임시 배너를 만든다."""
+    if path and os.path.exists(path): return path
+    bdir = os.path.join(HERE, "banners")
+    mine = os.path.join(bdir, f"{label}-{kind}.jpg")
+    if os.path.exists(mine): return mine
+    olds = sorted((f for f in os.listdir(bdir) if f.endswith(f"-{kind}.jpg") and "임시" not in f),
+                  key=lambda f: os.path.getmtime(os.path.join(bdir, f)))
+    if not olds: sys.exit(f"{kind} 배너가 하나도 없음")
+    try: import cv2  # noqa
+    except ImportError: subprocess.run([sys.executable, "-m", "pip", "install", "-q", "opencv-python-headless"], check=True)
+    sys.path.insert(0, HERE); import make_banner
+    out = os.path.join(bdir, f"{label}-{kind}-임시.jpg")
+    make_banner.make(os.path.join(bdir, olds[-1]), label, f"{kind}간호사 채용공고", out)
+    print(f"※ {kind} 배너가 없어 임시 배너를 만들었음: {out}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", required=True, help='예: "2026년 12월 4주"')
-    ap.add_argument("--new-banner", required=True); ap.add_argument("--career-banner", required=True)
+    ap.add_argument("--new-banner"); ap.add_argument("--career-banner")
     ap.add_argument("--dry", action="store_true", help="기사는 만들지 않고 표만 확인")
     a = ap.parse_args()
+    a.new_banner = banner(a.new_banner, a.label, "신규")
+    a.career_banner = banner(a.career_banner, a.label, "경력")
     today = datetime.datetime.now(KST).date()
     print("널스링크 공고 읽는 중…")
     C = candidates(fetch_open(), today)
