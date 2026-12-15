@@ -340,3 +340,21 @@ window.ntSwipe = swipe;
     });
   }).catch(function () {});
 })();
+
+/* 기사 본문을 복사하면 붙여넣을 때 출처 문구가 같이 들어가게 */
+(function () {
+  var SRC = '출처 : 간호사타임즈(https://www.fornurse.co.kr/)';
+  document.addEventListener('copy', function (e) {
+    var sel = window.getSelection && window.getSelection();
+    if (!sel || sel.isCollapsed || !e.clipboardData) return;
+    var node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentNode);
+    if (!node || !node.closest || !node.closest('article') || node.closest('input, textarea, .cmt')) return;
+    var text = sel.toString();
+    if (!text.trim()) return;
+    var box = document.createElement('div');
+    box.appendChild(sel.getRangeAt(0).cloneContents());
+    e.clipboardData.setData('text/plain', text + '\n\n' + SRC);
+    e.clipboardData.setData('text/html', box.innerHTML + '<p><br></p><p>출처 : 간호사타임즈(<a href="https://www.fornurse.co.kr/">https://www.fornurse.co.kr/</a>)</p>');
+    e.preventDefault();
+  });
+})();
