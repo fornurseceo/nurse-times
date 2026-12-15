@@ -126,7 +126,7 @@ img_li = f'\n            <img src="{thumb}" alt="" width="300" height="200">' if
 li = (f'\n          <li data-sub="{attr(sub)}"{"" if thumb else " class=\"no-thumb\""}><a href="news/{aid}.html">{img_li}'
       f'\n            <div><h2>{esc(spec["title"])}</h2>'
       f'\n            <p>{esc(summary)}</p>'
-      f'\n            <p class="byline">{esc(spec["reporter"])}<span>{when[5:]}</span></p></div></a></li>')
+      f'\n            <p class="byline">{esc(spec["reporter"])}<span>{when}</span></p></div></a></li>')
 lst = re.sub(r'(<ul class="article-list[^"]*" id="boardList">)', lambda m: m.group(1) + li, lst, count=1)
 n = len(re.findall(r'<li data-sub=', lst))
 lst = re.sub(r'(<p class="page-count">총 <b>)[0-9,]+', lambda m: m.group(1) + f"{n:,}", lst)
