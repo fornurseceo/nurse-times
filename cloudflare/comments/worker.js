@@ -11,6 +11,9 @@
 //   POST /api/comments                            { article, parent, name, password, body, token }
 //   POST /api/comments/{id}/delete               { password }
 //   POST /api/comments/{id}/vote                 { kind: "up" | "down" }
+//   POST /api/hit                                 { a: "기사번호" 또는 "" }  방문·조회 1건 세기 (사이트 모든 쪽에서 자동)
+//   GET  /api/stats?day=YYYY-MM-DD               그날 방문자 수·쪽 조회 수·기사 조회수 상위 20 (한국 날짜, 개인정보 없음)
+//        표(hits, visitors)는 처음 부를 때 저절로 만들어짐. 방문자는 IP를 날마다 바뀌는 암호값으로만 세고 40일 뒤 지움
 //
 // 관리자 화면(/admin/)용 — 관리자 비밀번호(ADMIN_PASSWORD)로 로그인한 뒤에만
 //   POST /api/admin/login                         { password } → 12시간짜리 출입증(token)
@@ -35,6 +38,8 @@ export default {
         if (!cors["Access-Control-Allow-Origin"]) return json({ error: "허용되지 않은 사이트입니다." }, 403, cors);
         return await admin(req, env, url, ip, cors);
       }
+      if (url.pathname === "/api/hit" && req.method === "POST") return await hit(req, env, ip, cors);
+      if (url.pathname === "/api/stats" && req.method === "GET") return json(await stats(env, url.searchParams.get("day")), 200, cors);
       const m = url.pathname.match(/^\/api\/comments(?:\/(\d+)\/(delete|vote))?\/?$/);
       if (!m) return json({ error: "없는 주소입니다." }, 404, cors);
       if (!cors["Access-Control-Allow-Origin"] && req.headers.get("Origin")) return json({ error: "허용되지 않은 사이트입니다." }, 403, cors);
@@ -51,6 +56,44 @@ export default {
     }
   },
 };
+
+// ---------- 방문·조회수 ----------
+let statsReady = false;
+async function statsTables(env) {
+  if (statsReady) return;
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS hits (day TEXT NOT NULL, article TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, article))"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS visitors (day TEXT NOT NULL, h TEXT NOT NULL, PRIMARY KEY (day, h))"),
+  ]);
+  statsReady = true;
+}
+function kstDay(d) { return new Date((d || Date.now()) + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+
+async function hit(req, env, ip, cors) {
+  const ua = req.headers.get("User-Agent") || "";
+  if (!cors["Access-Control-Allow-Origin"] || /bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(ua)) return new Response(null, { status: 204, headers: cors });
+  const d = await req.json().catch(() => ({}));
+  const a = /^\d{1,7}$/.test(String(d.a || "")) ? String(d.a) : "";
+  const day = kstDay();
+  await statsTables(env);
+  const h = (await sha256(day + "|" + ip + "|" + ua + "|" + (env.VOTE_SALT || "nurse-times"))).slice(0, 24);
+  const q = [
+    env.DB.prepare("INSERT INTO hits (day, article, n) VALUES (?, ?, 1) ON CONFLICT(day, article) DO UPDATE SET n = n + 1").bind(day, a),
+    env.DB.prepare("INSERT OR IGNORE INTO visitors (day, h) VALUES (?, ?)").bind(day, h),
+  ];
+  if (Math.random() < 0.01) q.push(env.DB.prepare("DELETE FROM visitors WHERE day < ?").bind(kstDay(Date.now() - 40 * 86400 * 1000)));
+  await env.DB.batch(q);
+  return new Response(null, { status: 204, headers: cors });
+}
+
+async function stats(env, day) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day || "")) day = kstDay();
+  await statsTables(env);
+  const v = await env.DB.prepare("SELECT COUNT(*) AS n FROM visitors WHERE day = ?").bind(day).first();
+  const t = await env.DB.prepare("SELECT COALESCE(SUM(n), 0) AS pv, COALESCE(SUM(CASE WHEN article <> '' THEN n END), 0) AS av FROM hits WHERE day = ?").bind(day).first();
+  const { results } = await env.DB.prepare("SELECT article, n FROM hits WHERE day = ? AND article <> '' ORDER BY n DESC, article DESC LIMIT 20").bind(day).all();
+  return { day, visitors: v.n, pageviews: t.pv, articleViews: t.av, top: results };
+}
 
 // ---------- 목록 ----------
 async function list(env, article) {

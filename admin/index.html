@@ -30,6 +30,7 @@
         <button data-tab="list" class="on">기사 목록</button>
         <button data-tab="write">기사 쓰기</button>
         <button data-tab="comments">댓글 관리</button>
+        <button data-tab="stats">조회수</button>
         <button data-tab="status">처리 상황 <b id="queueBadge" hidden></b></button>
       </nav>
       <button class="btn btn-line btn-sm" id="logout">로그아웃</button>
@@ -111,6 +112,20 @@
         <div class="more"><button class="btn btn-line" id="cmtMore" hidden>더 보기</button></div>
       </section>
 
+      <!-- 조회수 -->
+      <section data-panel="stats" hidden>
+        <div class="bar">
+          <input type="date" id="stDay">
+          <button class="btn btn-line" id="stReload">불러오기</button>
+          <span class="bar-note">한국 시간 기준 하루치입니다. 같은 사람이 같은 창에서 다시 연 것은 한 번만 셉니다. 검색로봇은 빼고 셉니다.</span>
+        </div>
+        <div id="stSum" class="status"></div>
+        <table class="tbl">
+          <thead><tr><th class="c-no">순위</th><th class="c-no">번호</th><th>제목</th><th class="c-board">게시판</th><th class="c-state">조회수</th></tr></thead>
+          <tbody id="stBody"></tbody>
+        </table>
+      </section>
+
       <!-- 처리 상황 -->
       <section data-panel="status" hidden>
         <h2 class="panel-title">처리 상황</h2>
@@ -124,6 +139,6 @@
 
   <script src="/js/config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js" defer></script>
-  <script src="admin.js?v=202612102300"></script>
+  <script src="admin.js?v=202612161430"></script>
 </body>
 </html>

@@ -70,6 +70,7 @@
     $$('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== name; });
     if (name === 'comments' && !cmt.loaded) loadComments(true);
     if (name === 'status') loadStatus();
+    if (name === 'stats') loadStats();
     if (name === 'write' && !write.id && !write.dirty) resetWrite();
     window.scrollTo(0, 0);
   }
@@ -83,6 +84,30 @@
     loadStatus(true);
     setInterval(function () { if (!$('[data-panel="status"]').hidden) loadStatus(); else loadStatus(true); }, 20000);
   }
+
+  /* ---------- 조회수 ---------- */
+  function kstToday() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+  function loadStats() {
+    var dayIn = $('#stDay');
+    if (!dayIn.value) dayIn.value = kstToday();
+    $('#stSum').textContent = '불러오는 중…';
+    $('#stBody').innerHTML = '';
+    fetch(API + '/api/stats?day=' + dayIn.value, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+      .then(function (d) {
+        var names = {}; BOARDS.forEach(function (b) { names[b[0]] = b[1]; });
+        $('#stSum').innerHTML = '<p><b>' + d.day + '</b> · 방문자 <b>' + d.visitors.toLocaleString() + '</b>명 · 전체 쪽 조회 <b>' +
+          d.pageviews.toLocaleString() + '</b>회 · 기사 조회 <b>' + d.articleViews.toLocaleString() + '</b>회</p>';
+        $('#stBody').innerHTML = d.top.length ? d.top.map(function (x, i) {
+          var it = (list.map || {})[x.article] || {};
+          return '<tr><td class="c-no">' + (i + 1) + '</td><td class="c-no">' + x.article + '</td><td><a href="/news/' + x.article + '.html" target="_blank" rel="noopener">' +
+            esc(it.title || '(제목 불러오는 중이거나 삭제된 기사)') + '</a></td><td class="c-board">' + (names[it.board] || '') + '</td><td class="c-state">' + x.n.toLocaleString() + '</td></tr>';
+        }).join('') : '<tr><td colspan="5">이 날은 아직 기록이 없습니다.</td></tr>';
+      })
+      .catch(function () { $('#stSum').textContent = '불러오지 못했습니다. 댓글 서버에 새 코드가 올라갔는지 확인해 주세요.'; });
+  }
+  $('#stReload').addEventListener('click', loadStats);
+  $('#stDay').addEventListener('change', loadStats);
 
   /* ---------- 접수해 둔 일 (반영될 때까지 표시) ---------- */
   function pending() {

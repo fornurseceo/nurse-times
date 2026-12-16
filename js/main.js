@@ -358,3 +358,21 @@ window.ntSwipe = swipe;
     e.preventDefault();
   });
 })();
+
+// 방문·조회수 세기 (댓글 서버 /api/hit). 같은 창에서 같은 쪽을 다시 열면 한 번만 셈. 관리자 화면·미공개 기사는 안 셈
+(function () {
+  if (navigator.webdriver || /\/admin\//.test(location.pathname)) return;
+  if (document.querySelector('[data-hidden]')) return;
+  var m = location.pathname.match(/\/news\/(\d+)\.html$/);
+  var a = m ? m[1] : '';
+  var key = 'nt-hit:' + location.pathname;
+  try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+  setTimeout(function () {
+    var api = ((window.NT_CONFIG || {}).commentsApi || 'https://nursetimes-comments.fornurse2008.workers.dev').replace(/\/+$/, '');
+    var body = JSON.stringify({ a: a });
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(api + '/api/hit', new Blob([body], { type: 'text/plain' }))) return;
+    } catch (e) {}
+    fetch(api + '/api/hit', { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }).catch(function () {});
+  }, 800);
+})();
