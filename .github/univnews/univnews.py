@@ -116,7 +116,11 @@ def collect(board="university", days=7):
     R = resolve(urls)
     for g in groups:
         for i in g["items"]:
-            i.update(R.get(i["gurl"], {}))
+            res = R.get(i["gurl"], {})
+            if "news.google.com" in res.get("url", "") or res.get("title", "").startswith("Sorry"):
+                res = {}                                   # 구글이 막아 못 연 것: RSS 제목은 그대로 둠
+            res.pop("title", None)
+            i.update(res)
         g["items"] = [i for i in g["items"] if i.get("url", "").startswith("http") and i["url"] not in done_urls] or g["items"]
     out = os.path.join(WORK, f"{board}_cands.json")
     json.dump(groups, open(out, "w"), ensure_ascii=False, indent=1)
