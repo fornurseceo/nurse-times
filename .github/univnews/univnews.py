@@ -138,10 +138,42 @@ def rate(new, src):
     return round(100 * sum(1 for x in g if x in sg) / max(1, len(g)), 1)
 
 
+BOOKS = os.path.join(ROOT, ".github", "weekly_jobs", "books")
+BOOK_URL = "https://fornursebook.com/product/detail.html?product_no={}&amp;cate_no=123&amp;display_group=1"
+
+
+def add_book(aid, product_no):
+    """기사 본문 맨 아래에 포널스 도서 배너(공식몰 상품 링크)를 붙임. 이미 붙어 있으면 바꿈"""
+    from PIL import Image
+    B = {str(b["product_no"]): b for b in json.load(open(os.path.join(BOOKS, "books.json"), encoding="utf-8"))}
+    b = B[str(product_no)]
+    page = os.path.join(ROOT, "news", f"{aid}.html"); s = open(page, encoding="utf-8").read()
+    ym = re.search(r"/news/photo/(\d{6})/", s); ym = ym.group(1) if ym else datetime.datetime.now(KST).strftime("%Y%m")
+    os.makedirs(os.path.join(ROOT, "news", "photo", ym), exist_ok=True)
+    im = Image.open(os.path.join(BOOKS, b["file"])).convert("RGB")
+    out = f"news/photo/{ym}/{aid}_book.jpg"; im.save(os.path.join(ROOT, out), quality=88, optimize=True, progressive=True)
+    h = round(im.height * 600 / im.width)
+    fig = (f'<figure class="book-banner"><a href="{BOOK_URL.format(b["product_no"])}" target="_blank" rel="noopener">'
+           f'<img loading="lazy" alt="{html.escape(b["title"])}" height="{h}" src="/{out}" width="600" /></a>\n<figcaption></figcaption>\n</figure>\n')
+    s = re.sub(r'<figure class="book-banner">.*?</figure>\n', "", s, flags=re.S)
+    i = s.index('<div class="art-body art-body--cms" id="artBody">'); j = s.index("        </div>", i)
+    s = s[:j] + fig + s[j:]
+    open(page, "w", encoding="utf-8").write(s)
+    return b["title"]
+
+
+def hide(ids):
+    """병원·대학뉴스는 미공개로 올리고 담당자가 확인 후 관리자 화면에서 공개 (대표 지시 2026-12-16)"""
+    q = os.path.join(ROOT, "admin-queue"); os.makedirs(q, exist_ok=True)
+    for i in ids: json.dump({"action": "hide", "id": str(i)}, open(os.path.join(q, f"hide{i}.json"), "w"))
+    subprocess.run([sys.executable, ".github/scripts/admin_jobs.py"], check=True, cwd=ROOT, capture_output=True)
+
+
 def post(path):
     arts = json.load(open(path, encoding="utf-8"))
     done = json.load(open(POSTED, encoding="utf-8")) if os.path.exists(POSTED) else []
     os.chdir(ROOT)
+    new_ids = []
     for a in arts:
         r = rate("\n".join(a["body"]), a["source_text"])
         if r > 60: sys.exit(f"카피율 {r}% — 60% 넘음, 다시 고쳐 쓸 것: {a['title']}")
@@ -172,7 +204,10 @@ def post(path):
         aid = json.loads(out.strip().splitlines()[0])["id"]
         done.append(dict(id=aid, board=spec["board"], title=a["title"], sources=a["sources"], rate=r, date=datetime.datetime.now(KST).strftime("%Y-%m-%d")))
         json.dump(done, open(POSTED, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print(f"{aid} 카피율 {r}% {a['title']}  ← {' , '.join(a['sources'])}")
+        bk = add_book(aid, a["book"]) if a.get("book") else "없음"
+        new_ids.append(aid)
+        print(f"{aid} 카피율 {r}% {a['title']}  ← {' , '.join(a['sources'])}  [도서: {bk}]")
+    if new_ids and "--public" not in sys.argv: hide(new_ids); print("모두 미공개로 올림:", new_ids)
 
 
 def holiday():
@@ -192,4 +227,5 @@ if __name__ == "__main__":
     elif cmd == "holiday": holiday()
     elif cmd == "rate": print(rate(open(sys.argv[2]).read(), open(sys.argv[3]).read()), "%")
     elif cmd == "post": post(sys.argv[2])
+    elif cmd == "book": print(add_book(sys.argv[2], sys.argv[3]))      # book 기사번호 상품번호
     else: print(__doc__)
