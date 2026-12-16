@@ -179,7 +179,7 @@ def add_book(aid, product_no):
 
 
 def hide(ids):
-    """병원·대학뉴스는 미공개로 올리고 담당자가 확인 후 관리자 화면에서 공개 (대표 지시 2026-12-16)"""
+    """병원·대학뉴스: 사진(또는 로고)까지 들어간 기사는 바로 공개, 사진을 못 넣은 기사만 미공개 → 담당자가 사진 넣고 공개 (대표 지시 2026-12-16)"""
     q = os.path.join(ROOT, "admin-queue"); os.makedirs(q, exist_ok=True)
     for i in ids: json.dump({"action": "hide", "id": str(i)}, open(os.path.join(q, f"hide{i}.json"), "w"))
     subprocess.run([sys.executable, ".github/scripts/admin_jobs.py"], check=True, cwd=ROOT, capture_output=True)
@@ -220,9 +220,9 @@ def post(path):
         done.append(dict(id=aid, board=spec["board"], title=a["title"], sources=a["sources"], rate=r, date=datetime.datetime.now(KST).strftime("%Y-%m-%d")))
         json.dump(done, open(POSTED, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         bk = add_book(aid, a["book"]) if a.get("book") else "없음"
-        new_ids.append(aid)
+        if not a.get("photo"): new_ids.append(aid)       # 사진(또는 로고)을 못 넣은 기사만 미공개
         print(f"{aid} 카피율 {r}% {a['title']}  ← {' , '.join(a['sources'])}  [도서: {bk}]")
-    if new_ids and "--public" not in sys.argv: hide(new_ids); print("모두 미공개로 올림:", new_ids)
+    if new_ids and "--public" not in sys.argv: hide(new_ids); print("사진이 없어 미공개로 올림:", new_ids)
 
 
 def holiday():
