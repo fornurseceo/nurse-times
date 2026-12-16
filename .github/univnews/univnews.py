@@ -142,6 +142,22 @@ BOOKS = os.path.join(ROOT, ".github", "weekly_jobs", "books")
 BOOK_URL = "https://fornursebook.com/product/detail.html?product_no={}&amp;cate_no=123&amp;display_group=1"
 
 
+def download(url, tries=3):
+    """기관 사진·로고 받기. 보안 인증서가 만료된 기관(예: 간호협회)은 http 로 다시, 잠깐 끊기면 다시 시도"""
+    urls = [url] + ([("http://" + url[8:])] if url.startswith("https://") else [])
+    last = None
+    for u in urls:
+        for k in range(tries):
+            try:
+                req = urllib.request.Request(u, headers={**UA, "Accept": "image/avif,image/webp,image/*,*/*;q=0.8",
+                                                         "Accept-Language": "ko-KR,ko;q=0.9",
+                                                         "Referer": urllib.parse.urlsplit(u)._replace(path="/", query="").geturl()})
+                return urllib.request.urlopen(req, timeout=30).read()
+            except Exception as e:
+                last = e; time.sleep(3 * (k + 1))
+    raise RuntimeError(f"사진을 못 받음(해외 접속 차단일 수 있음): {url} — {last}")
+
+
 def add_book(aid, product_no):
     """기사 본문 맨 아래에 포널스 도서 배너(공식몰 상품 링크)를 붙임. 이미 붙어 있으면 바꿈"""
     from PIL import Image
@@ -189,8 +205,7 @@ def post(path):
             elif not re.fullmatch(r"출처=\S.*", a.get("caption", "")):
                 sys.exit(f"사진 캡션은 '출처=○○대학교' 꼴이어야 함: {a['title']}")
             p = os.path.join(WORK, f"univ_{len(done)}.jpg")
-            req = urllib.request.Request(a["photo"], headers={**UA, "Referer": a["sources"][0]})
-            open(p, "wb").write(urllib.request.urlopen(req, timeout=30).read())
+            open(p, "wb").write(download(a["photo"]))
             if a.get("logo"):              # 로고: 흰 바탕 가운데에 놓아 600x400 (목록 사진에서 잘리지 않게)
                 from PIL import Image
                 im = Image.open(p).convert("RGBA")
