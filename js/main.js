@@ -411,6 +411,7 @@ window.ntSwipe = swipe;
       var dw = nw * s, dh = nh * s;
       // 얼굴이 가운데 칸 안에 있는 한도에서, 흰 여백이 덜 생기는 쪽으로 옮김
       function place(c, fw, d, b) {
+        if (d < b) return (b - d) / 2; // 사진이 칸보다 좁으면 가운데에 두고 양쪽 여백을 똑같이
         var o = b / 2 - c * d, slack = fw * d > b * cell ? b * cell / 2 : (b * cell - fw * d) / 2;
         var lo = d >= b ? b - d : 0, hi = d >= b ? 0 : b - d;
         var want = Math.min(hi, Math.max(lo, o));
