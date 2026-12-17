@@ -401,6 +401,8 @@ window.ntSwipe = swipe;
     function fit(im) {
       var f = im._face, nw = im.naturalWidth, nh = im.naturalHeight, bw = im.clientWidth, bh = im.clientHeight;
       if (!nw || !nh || !bw || !bh) return;
+      // faces.json 에 "whole" 로 적힌 사진: 사진 전체를 보이고 남는 곳은 흰 여백
+      if (f[0] === 'whole') { reset(im); im.style.objectFit = 'contain'; im.style.objectPosition = '50% 50%'; im.style.backgroundColor = '#fff'; return; }
       if (f.length < 4) { reset(im); im.style.objectPosition = '50% 10%'; return; }
       var br = getComputedStyle(im).borderTopLeftRadius, round = /%$/.test(br) ? parseFloat(br) >= 45 : parseFloat(br) >= Math.min(bw, bh) * 0.45;
       // 칸을 가로3×세로3 으로 나눴을 때 가운데 한 칸에 얼굴이 꽉 차게 (동그란 작은 칸은 가운데 절반)
