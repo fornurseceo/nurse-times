@@ -379,8 +379,8 @@ window.ntSwipe = swipe;
 
 /* 널스탐방 사진: 사람 얼굴이 잘리지 않고 칸 가운데 오도록 사진 위치·크기 맞추기 (첫 화면·널스탐방 목록)
    얼굴 위치는 data/faces.json (.github/scripts/faces.py 가 만듦: [가로, 세로, 너비, 높이, 파일크기] 비율).
-   - 보통: 칸을 사진으로 꽉 채우고 얼굴이 가운데 오도록 옮김
-   - 칸을 꽉 채우면 머리가 잘리는 사진(세로로 긴 사진 등): 머리가 다 들어갈 만큼만 사진을 줄이고, 남는 곳만 흰 여백
+   - 칸을 가로3×세로3 으로 나눈 가운데 한 칸에 얼굴이 꽉 차도록 사진을 키우거나 줄이고 옮김 → 모든 사진의 얼굴 크기·위치가 같아짐
+   - 그렇게 했을 때 사진이 모자라는 곳만 흰 여백
    - 얼굴을 못 찾은 사진(그림 등): 칸을 꽉 채우고 위쪽(머리 쪽)을 보이게 */
 (function () {
   var p = location.pathname.replace(/\/+$/, '/');
@@ -402,21 +402,22 @@ window.ntSwipe = swipe;
       var f = im._face, nw = im.naturalWidth, nh = im.naturalHeight, bw = im.clientWidth, bh = im.clientHeight;
       if (!nw || !nh || !bw || !bh) return;
       if (f.length < 4) { reset(im); im.style.objectPosition = '50% 10%'; return; }
-      var cover = Math.max(bw / nw, bh / nh), whole = Math.min(bw / nw, bh / nh);
       var br = getComputedStyle(im).borderTopLeftRadius, round = /%$/.test(br) ? parseFloat(br) >= 45 : parseFloat(br) >= Math.min(bw, bh) * 0.45;
-      var k = round ? 0.75 : 1;
-      // 머리 전체(머리카락·턱 포함)는 얼굴 상자보다 크게 잡음
-      var hx = f[0], hy = f[1] - f[3] * 0.17, hw = f[2] * 1.4 * nw, hh = f[3] * 1.7 * nh;
-      var s = Math.max(whole, Math.min(cover, bw * k / hw, bh * k / hh));
+      // 칸을 가로3×세로3 으로 나눴을 때 가운데 한 칸에 얼굴이 꽉 차게 (동그란 작은 칸은 가운데 절반)
+      var cell = round ? 1 / 2 : 1 / 3;
+      var s = Math.min(bw * cell / (f[2] * nw), bh * cell / (f[3] * nh));
+      // 얼굴이 사진 대부분인 사진은 사진 전체가 칸에 딱 맞는 크기보다 더 작게는 줄이지 않음 (사방 여백 방지)
+      s = Math.max(s, Math.min(bw / nw, bh / nh));
       var dw = nw * s, dh = nh * s;
-      function off(c, d, b) { var o = b / 2 - c * d; return d >= b ? Math.min(0, Math.max(b - d, o)) : Math.max(0, Math.min(b - d, o)); }
-      var x = off(hx, dw, bw), y = off(hy, dh, bh);
-      if (s >= cover - 1e-6) {
-        reset(im);
-        im.style.objectPosition = (dw - bw < 1 ? 50 : -x / (dw - bw) * 100).toFixed(1) + '% ' + (dh - bh < 1 ? 50 : -y / (dh - bh) * 100).toFixed(1) + '%';
-        return;
+      // 얼굴이 가운데 칸 안에 있는 한도에서, 흰 여백이 덜 생기는 쪽으로 옮김
+      function place(c, fw, d, b) {
+        var o = b / 2 - c * d, slack = fw * d > b * cell ? b * cell / 2 : (b * cell - fw * d) / 2;
+        var lo = d >= b ? b - d : 0, hi = d >= b ? 0 : b - d;
+        var want = Math.min(hi, Math.max(lo, o));
+        return Math.min(o + slack, Math.max(o - slack, want));
       }
-      // 줄여서 넣기: 사진은 배경으로 그리고, 원래 사진은 칸 밖으로 치움
+      var x = place(f[0], f[2], dw, bw), y = place(f[1], f[3], dh, bh);
+      // 사진은 배경으로 크기·위치를 정해 그리고, 원래 사진은 칸 밖으로 치움 (사진이 모자라는 곳은 흰 여백)
       im.style.backgroundImage = 'url("' + im.currentSrc.replace(/"/g, '\\"') + '")';
       im.style.backgroundRepeat = 'no-repeat';
       im.style.backgroundSize = dw.toFixed(1) + 'px ' + dh.toFixed(1) + 'px';
