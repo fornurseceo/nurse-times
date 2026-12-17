@@ -882,3 +882,6 @@ main[data-hidden] .art-title::after { content: "비공개 처리된 기사입니
   main.home .lib-box { padding: 32px 0 36px; }
   main.home .best-box { padding: 40px 0 8px; }
 }
+
+/* 첫 화면: 널스채용 달력과 병원뉴스·많이 본 기사 사이 얇은 회색 선 (PC·태블릿) */
+main.home > .jobcal + .two-col { border-top: 1px solid var(--line); }
