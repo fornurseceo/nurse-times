@@ -377,10 +377,11 @@ window.ntSwipe = swipe;
   }, 800);
 })();
 
-/* 널스탐방 사진: 사람 얼굴이 잘리지 않게 사진 위치 맞추기 (첫 화면·널스탐방 목록)
+/* 널스탐방 사진: 사람 얼굴이 잘리지 않고 칸 가운데 오도록 사진 위치·크기 맞추기 (첫 화면·널스탐방 목록)
    얼굴 위치는 data/faces.json (.github/scripts/faces.py 가 만듦: [가로, 세로, 너비, 높이, 파일크기] 비율).
-   - 얼굴이 칸 안에 다 들어가면: 얼굴이 칸 가운데 오도록 사진을 옮김
-   - 얼굴(머리)이 잘릴 만큼 칸이 좁거나, 얼굴을 못 찾은 사진(그림 등): 사진 전체를 보이고 남는 곳은 흰 여백 */
+   - 보통: 칸을 사진으로 꽉 채우고 얼굴이 가운데 오도록 옮김
+   - 칸을 꽉 채우면 머리가 잘리는 사진(세로로 긴 사진 등): 머리가 다 들어갈 만큼만 사진을 줄이고, 남는 곳만 흰 여백
+   - 얼굴을 못 찾은 사진(그림 등): 칸을 꽉 채우고 위쪽(머리 쪽)을 보이게 */
 (function () {
   var p = location.pathname.replace(/\/+$/, '/');
   if (!/(^\/$|\/index\.html$|\/visit\.html$)/.test(p)) return;
@@ -392,25 +393,37 @@ window.ntSwipe = swipe;
       if (f && f.length) { im._face = f; return true; }
     });
     if (!on.length) return;
-    function whole(im) {
-      im.style.objectFit = 'contain';
-      im.style.objectPosition = '50% 50%';
-      im.style.backgroundColor = '#fff';
+    function reset(im) {
+      im.style.objectFit = '';
+      im.style.backgroundImage = '';
+      im.style.backgroundColor = '';
     }
     function fit(im) {
       var f = im._face, nw = im.naturalWidth, nh = im.naturalHeight, bw = im.clientWidth, bh = im.clientHeight;
       if (!nw || !nh || !bw || !bh) return;
-      if (f.length < 4) return whole(im);
-      var s = Math.max(bw / nw, bh / nh), dw = nw * s, dh = nh * s;
-      // 머리 전체(머리카락·턱 포함)는 얼굴 상자보다 크게 잡음
-      var hw = f[2] * 1.6 * dw, hh = f[3] * 1.9 * dh, hy = f[1] - f[3] * 0.15;
+      if (f.length < 4) { reset(im); im.style.objectPosition = '50% 10%'; return; }
+      var cover = Math.max(bw / nw, bh / nh), whole = Math.min(bw / nw, bh / nh);
       var br = getComputedStyle(im).borderTopLeftRadius, round = /%$/.test(br) ? parseFloat(br) >= 45 : parseFloat(br) >= Math.min(bw, bh) * 0.45;
       var k = round ? 0.75 : 1;
-      if (hw > bw * k || hh > bh * k) return whole(im);
-      im.style.objectFit = '';
-      im.style.backgroundColor = '';
-      function pos(c, d, b) { if (d - b < 1) return 50; return Math.max(0, Math.min(100, (c * d - b / 2) / (d - b) * 100)); }
-      im.style.objectPosition = pos(f[0], dw, bw).toFixed(1) + '% ' + pos(hy, dh, bh).toFixed(1) + '%';
+      // 머리 전체(머리카락·턱 포함)는 얼굴 상자보다 크게 잡음
+      var hx = f[0], hy = f[1] - f[3] * 0.17, hw = f[2] * 1.4 * nw, hh = f[3] * 1.7 * nh;
+      var s = Math.max(whole, Math.min(cover, bw * k / hw, bh * k / hh));
+      var dw = nw * s, dh = nh * s;
+      function off(c, d, b) { var o = b / 2 - c * d; return d >= b ? Math.min(0, Math.max(b - d, o)) : Math.max(0, Math.min(b - d, o)); }
+      var x = off(hx, dw, bw), y = off(hy, dh, bh);
+      if (s >= cover - 1e-6) {
+        reset(im);
+        im.style.objectPosition = (dw - bw < 1 ? 50 : -x / (dw - bw) * 100).toFixed(1) + '% ' + (dh - bh < 1 ? 50 : -y / (dh - bh) * 100).toFixed(1) + '%';
+        return;
+      }
+      // 줄여서 넣기: 사진은 배경으로 그리고, 원래 사진은 칸 밖으로 치움
+      im.style.backgroundImage = 'url("' + im.currentSrc.replace(/"/g, '\\"') + '")';
+      im.style.backgroundRepeat = 'no-repeat';
+      im.style.backgroundSize = dw.toFixed(1) + 'px ' + dh.toFixed(1) + 'px';
+      im.style.backgroundPosition = x.toFixed(1) + 'px ' + y.toFixed(1) + 'px';
+      im.style.backgroundColor = '#fff';
+      im.style.objectFit = 'none';
+      im.style.objectPosition = '-99999px -99999px';
     }
     on.forEach(function (im) { if (im.complete) fit(im); else im.addEventListener('load', function () { fit(im); }); });
     if (window.ResizeObserver) {
