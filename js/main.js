@@ -376,3 +376,48 @@ window.ntSwipe = swipe;
     fetch(api + '/api/hit', { method: 'POST', body: body, keepalive: true, mode: 'no-cors' }).catch(function () {});
   }, 800);
 })();
+
+/* 널스탐방 사진: 사람 얼굴이 잘리지 않게 사진 위치 맞추기 (첫 화면·널스탐방 목록)
+   얼굴 위치는 data/faces.json (.github/scripts/faces.py 가 만듦: [가로, 세로, 너비, 높이, 파일크기] 비율).
+   - 얼굴이 칸 안에 다 들어가면: 얼굴이 칸 가운데 오도록 사진을 옮김
+   - 얼굴(머리)이 잘릴 만큼 칸이 좁거나, 얼굴을 못 찾은 사진(그림 등): 사진 전체를 보이고 남는 곳은 흰 여백 */
+(function () {
+  var p = location.pathname.replace(/\/+$/, '/');
+  if (!/(^\/$|\/index\.html$|\/visit\.html$)/.test(p)) return;
+  var imgs = [].slice.call(document.querySelectorAll('img[src*="/news/"]'));
+  if (!imgs.length || !window.fetch) return;
+  fetch('data/faces.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (F) {
+    var on = imgs.filter(function (im) {
+      var f = F[new URL(im.getAttribute('src'), location.href).pathname];
+      if (f && f.length) { im._face = f; return true; }
+    });
+    if (!on.length) return;
+    function whole(im) {
+      im.style.objectFit = 'contain';
+      im.style.objectPosition = '50% 50%';
+      im.style.backgroundColor = '#fff';
+    }
+    function fit(im) {
+      var f = im._face, nw = im.naturalWidth, nh = im.naturalHeight, bw = im.clientWidth, bh = im.clientHeight;
+      if (!nw || !nh || !bw || !bh) return;
+      if (f.length < 4) return whole(im);
+      var s = Math.max(bw / nw, bh / nh), dw = nw * s, dh = nh * s;
+      // 머리 전체(머리카락·턱 포함)는 얼굴 상자보다 크게 잡음
+      var hw = f[2] * 1.6 * dw, hh = f[3] * 1.9 * dh, hy = f[1] - f[3] * 0.15;
+      var br = getComputedStyle(im).borderTopLeftRadius, round = /%$/.test(br) ? parseFloat(br) >= 45 : parseFloat(br) >= Math.min(bw, bh) * 0.45;
+      var k = round ? 0.75 : 1;
+      if (hw > bw * k || hh > bh * k) return whole(im);
+      im.style.objectFit = '';
+      im.style.backgroundColor = '';
+      function pos(c, d, b) { if (d - b < 1) return 50; return Math.max(0, Math.min(100, (c * d - b / 2) / (d - b) * 100)); }
+      im.style.objectPosition = pos(f[0], dw, bw).toFixed(1) + '% ' + pos(hy, dh, bh).toFixed(1) + '%';
+    }
+    on.forEach(function (im) { if (im.complete) fit(im); else im.addEventListener('load', function () { fit(im); }); });
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function (es) { es.forEach(function (e) { fit(e.target); }); });
+      on.forEach(function (im) { ro.observe(im); });
+    } else {
+      var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { on.forEach(fit); }, 150); });
+    }
+  }).catch(function () {});
+})();

@@ -1,0 +1,40 @@
+# 널스탐방 사진의 얼굴 위치를 찾아 data/faces.json 에 적기
+#  visit.html·index.html 이 바뀌면(새 널스탐방 기사 등) 새 사진만 검사해서 저장
+#  (관리자 화면으로 올린 기사는 admin-jobs.yml 안에서 같이 처리)
+name: 널스탐방 얼굴 위치
+
+on:
+  push:
+    branches: [main]
+    paths: ["visit.html", "index.html", ".github/scripts/faces.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: faces
+  cancel-in-progress: false
+
+jobs:
+  faces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 준비
+        run: pip install --quiet opencv-python-headless
+      - name: 얼굴 찾기
+        run: python3 .github/scripts/faces.py
+      - name: 바뀌었으면 저장
+        run: |
+          git add data/faces.json
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "널스탐방 사진 얼굴 위치 갱신"
+          for i in 1 2 3 4 5; do
+            git pull --quiet --rebase origin main && git push --quiet && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
