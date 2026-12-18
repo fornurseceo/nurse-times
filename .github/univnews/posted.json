@@ -813,5 +813,79 @@
   ],
   "rate": 24.4,
   "date": "2026-12-17"
+ },
+ {
+  "id": 21804,
+  "board": "hospital",
+  "title": "부산희망등대종합지원센터, 거리노숙인 현장 보호에 간호사·응급구조사 투입",
+  "sources": [
+   "https://www.thepowernews.co.kr/view.php?ud=20261217161326407561d72a7352_7"
+  ],
+  "rate": 4.5,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21805,
+  "board": "hospital",
+  "title": "SRC재활·요양병원 합동 QI 경진대회… 낙상·흡인·투약 안전 개선 사례 공유",
+  "sources": [
+   "https://www.bokuennews.com/news/article.html?no=288869"
+  ],
+  "rate": 24.0,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21806,
+  "board": "hospital",
+  "title": "CM병원, 5주기 의료기관 인증 획득… 2030년 11월까지 4년간 유효",
+  "sources": [
+   "https://www.bosa.co.kr/news/articleView.html?idxno=3019193"
+  ],
+  "rate": 24.1,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21807,
+  "board": "hospital",
+  "title": "좋은강안병원, 생성형 AI로 만든 환자안전 감시체계로 미래의료 혁신대상 최우수상",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48978",
+   "https://www.asiae.co.kr/article/2026121720001409158"
+  ],
+  "rate": 29.7,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21808,
+  "board": "hospital",
+  "title": "美 응급실 간호사 88% “한 달 새 폭력 겪었다”… 초과근무 땐 위험 3.21배",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48940"
+  ],
+  "rate": 13.6,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21809,
+  "board": "hospital",
+  "title": "“숙련 간호사 떠나는 신경계 중환자실”… 학회서 간호 수가·경력개발체계 촉구",
+  "sources": [
+   "https://www.medicalworldnews.co.kr/news/view.php?idx=1510978922"
+  ],
+  "rate": 19.8,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21810,
+  "board": "hospital",
+  "title": "간호사 국시 ‘총점 60%·과목 40%’ 합격기준 없앤다… 2029년 CBT 전환 대비",
+  "sources": [
+   "https://www.yna.co.kr/view/AKR20261217177900530",
+   "https://www.news1.kr/bio/welfare-medical/6391032",
+   "https://www.medipana.com/news/articleView.html?idxno=424492",
+   "https://www.newsthevoice.com/news/articleView.html?idxno=48483"
+  ],
+  "rate": 17.0,
+  "date": "2026-12-18"
  }
 ]
