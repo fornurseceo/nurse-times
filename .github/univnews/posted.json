@@ -887,5 +887,79 @@
   ],
   "rate": 17.0,
   "date": "2026-12-18"
+ },
+ {
+  "id": 21811,
+  "board": "university",
+  "title": "충청대학교 간호학과, 지역 대학 교수 대상 시뮬레이션 교육 워크숍",
+  "sources": [
+   "https://www.nbnnews.co.kr/news/articleView.html?idxno=1077808",
+   "http://www.coreanews.kr/news/articleView.html?idxno=125964"
+  ],
+  "rate": 8.7,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21812,
+  "board": "university",
+  "title": "경동대학교 간호학과 학생팀, ‘의료폐기물 분리배출’ 연구로 환경학술포럼 장려상",
+  "sources": [
+   "https://news.unn.net/news/articleView.html?idxno=602418"
+  ],
+  "rate": 22.8,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21813,
+  "board": "university",
+  "title": "경상국립대학교 간호대학, 어르신·간호대생 함께 배우는 세대통합 돌봄교육 ‘BRIDGE’",
+  "sources": [
+   "https://www.veritas-a.com/news/articleView.html?idxno=643285"
+  ],
+  "rate": 34.2,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21814,
+  "board": "university",
+  "title": "건양대학교 간호대학 노기옥 교수, 학술대회 3곳서 잇따라 우수논문상",
+  "sources": [
+   "https://www.beyondpost.co.kr/view.php?ud=20261217110500875892e75d13a3_30",
+   "http://www.cctimes.kr/news/articleView.html?idxno=942978",
+   "https://www.veritas-a.com/news/articleView.html?idxno=643733"
+  ],
+  "rate": 38.4,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21815,
+  "board": "university",
+  "title": "차의과학대학교 간호대학, 첫 입학 28년 만에 간호과학연구소 문 열어",
+  "sources": [
+   "https://www.newsis.com/view/NISX20261217_0003913123"
+  ],
+  "rate": 23.1,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21816,
+  "board": "university",
+  "title": "전북과학대학교 간호학과 학생 3명, ‘JBSC 혁신 성장 어워즈’ 디지털 배지 받아",
+  "sources": [
+   "https://news.unn.net/news/articleView.html?idxno=602802"
+  ],
+  "rate": 26.6,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21817,
+  "board": "university",
+  "title": "충북대학교 간호대학, ‘AI 시대 간호연구’ 동계학술대회… 3학년 8개 팀 연구 발표",
+  "sources": [
+   "https://www.veritas-a.com/news/articleView.html?idxno=643843",
+   "https://www.nbnnews.co.kr/news/articleView.html?idxno=1078784"
+  ],
+  "rate": 37.3,
+  "date": "2026-12-18"
  }
 ]

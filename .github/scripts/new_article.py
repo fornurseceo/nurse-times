@@ -100,8 +100,14 @@ main = re.sub(r'(<h2 class="sec-title" id="relTitle">).*?</h2>\s*<ul class="head
               rf'\1{bname} 다른 기사</h2>\n          <ul class="headlines">{rel}\n          </ul>', main, count=1, flags=re.S)
 nav = (f'\n          <a href="../news/{prev[0]}.html"><small>이전 기사</small>{prev[1]}</a>' if prev else "")
 main = re.sub(r'(<nav class="art-nav"[^>]*>).*?(\n\s*<a href="\.\./[a-z]+\.html" class="art-nav-list">)[^<]*</a>',
-              rf'\1{nav}\2{bname} 목록</a>', main, count=1, flags=re.S)
+              lambda m: m.group(1) + nav + re.sub(r'href="[^"]*"', f'href="../{board}.html"', m.group(2)) + f'{bname} 목록</a>', main, count=1, flags=re.S)
 doc = tpl[:a] + main + tpl[b:]
+# 상단 메뉴: 이 기사 게시판에 불 켜기 (템플릿은 병원뉴스에 켜져 있음)
+_g0 = doc.find('<ul class="gnb-list"'); _g1 = doc.find('</ul>\n', doc.find('널싱튜브</a>', _g0)) if _g0 >= 0 else -1
+if _g0 >= 0 and _g1 >= 0:
+    _g = re.sub(r'(<a href="\.\./[a-z]+\.html") aria-current="page">', r'\1>', doc[_g0:_g1])
+    _g = _g.replace(f'<a href="../{board}.html">', f'<a href="../{board}.html" aria-current="page">', 1)
+    doc = doc[:_g0] + _g + doc[_g1:]
 doc = re.sub(r"<title>.*?</title>", f"<title>{esc(spec['title'])} | 간호사타임즈</title>", doc, count=1, flags=re.S)
 for k in ("og:title", "twitter:title"):
     doc = re.sub(rf'(<meta (?:property|name)="{k}" content=")[^"]*', lambda m: m.group(1) + attr(spec["title"]), doc)
