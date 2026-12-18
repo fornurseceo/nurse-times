@@ -208,11 +208,7 @@ def post(path):
             open(p, "wb").write(download(a["photo"]))
             if a.get("logo"):              # 로고: 흰 바탕 가운데에 놓아 600x400 (목록 사진에서 잘리지 않게)
                 from PIL import Image
-                im = Image.open(p).convert("RGBA")
-                im.thumbnail((440, 220), Image.LANCZOS)
-                bg = Image.new("RGB", (600, 400), "white")
-                bg.paste(im, ((600 - im.width) // 2, (400 - im.height) // 2), im)
-                p = p[:-4] + "_logo.jpg"; bg.save(p, quality=92)
+                p2 = p[:-4] + "_logo.jpg"; logo_canvas(Image.open(p)).save(p2, quality=92); p = p2
             spec.update(photo=p, caption=a.get("caption", ""))
         f = os.path.join(WORK, "univ_spec.json"); json.dump(spec, open(f, "w"), ensure_ascii=False)
         out = subprocess.run([sys.executable, ".github/scripts/new_article.py", f], check=True, capture_output=True, text=True).stdout
@@ -223,6 +219,24 @@ def post(path):
         if not a.get("photo"): new_ids.append(aid)       # 사진(또는 로고)을 못 넣은 기사만 미공개
         print(f"{aid} 카피율 {r}% {a['title']}  ← {' , '.join(a['sources'])}  [도서: {bk}]")
     if new_ids and "--public" not in sys.argv: hide(new_ids); print("사진이 없어 미공개로 올림:", new_ids)
+
+
+def logo_canvas(im):
+    """로고를 600x400 흰 바탕 가운데에. 로고 둘레 빈 여백은 잘라내고, 어느 로고든 보이는 넓이가 비슷하게 맞춤"""
+    from PIL import Image, ImageChops
+    im = im.convert("RGBA")
+    bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
+    flat = Image.alpha_composite(bg, im).convert("RGB")
+    diff = ImageChops.difference(flat, Image.new("RGB", im.size, "white")).convert("L").point(lambda v: 255 if v > 18 else 0)
+    box = diff.getbbox()
+    if box: im = im.crop(box)
+    AREA, MAXW, MAXH = 30000, 400, 190         # 넓이 기준(정사각 로고면 약 173x173)
+    r = (AREA / (im.width * im.height)) ** 0.5
+    r = min(r, MAXW / im.width, MAXH / im.height)
+    im = im.resize((max(1, round(im.width * r)), max(1, round(im.height * r))), Image.LANCZOS)
+    out = Image.new("RGB", (600, 400), "white")
+    out.paste(im, ((600 - im.width) // 2, (400 - im.height) // 2), im)
+    return out
 
 
 def holiday():
