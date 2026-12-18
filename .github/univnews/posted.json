@@ -961,5 +961,110 @@
   ],
   "rate": 37.3,
   "date": "2026-12-18"
+ },
+ {
+  "id": 21818,
+  "board": "hospital",
+  "title": "PMC박병원, 전 직원 참여 QI 포스터 경진대회… 낙상 예방·폐소공포증 환자 관리 사례",
+  "sources": [
+   "https://www.kchannel.kr/news/articleView.html?idxno=214836"
+  ],
+  "rate": 29.2,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21819,
+  "board": "hospital",
+  "title": "대청병원, 환자안전·감염관리 QI 경진대회… 6개 부서 개선 사례 발표",
+  "sources": [
+   "https://www.khanews.com/news/articleView.html?idxno=254404"
+  ],
+  "rate": 34.5,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21820,
+  "board": "hospital",
+  "title": "대동병원 QI 경진대회, 인공신장실 ‘투석 환자 정서 돌봄’ 최우수",
+  "sources": [
+   "https://www.viva100.com/article/20261218500366",
+   "http://www.medworld.co.kr/news/articleView.html?idxno=267651"
+  ],
+  "rate": 25.1,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21821,
+  "board": "hospital",
+  "title": "울산대병원, 직원 아이디어를 특허로… 첫 지식재산 공모전서 6개 팀 출원 지원",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48999"
+  ],
+  "rate": 22.8,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21822,
+  "board": "hospital",
+  "title": "원광대병원 ‘간호사의 날’… 간호사 700명 모여 한 해 성과 나눠",
+  "sources": [
+   "https://www.iksanopennews.com/news/articleView.html?idxno=600178",
+   "http://www.todayan.com/news/articleView.html?idxno=640756",
+   "https://www.medifonews.com/news/article.html?no=220872"
+  ],
+  "rate": 28.8,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21823,
+  "board": "hospital",
+  "title": "병협 합동회의, ‘전담간호사 자격 인정체계’ 간호법 개정안 대응 보고",
+  "sources": [
+   "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045590",
+   "https://www.hin.company/news/articleView.html?idxno=46781"
+  ],
+  "rate": 28.6,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21824,
+  "board": "hospital",
+  "title": "한국기본간호학회 동계학술대회… “AI로 국시 대비 문항 난이도 미리 예측”",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48993"
+  ],
+  "rate": 28.0,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21825,
+  "board": "hospital",
+  "title": "“긍정 간호조직문화, 환자안전 높이고 이직의도 낮춘다”… 국내 논문 25편 분석",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48982"
+  ],
+  "rate": 25.9,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21826,
+  "board": "hospital",
+  "title": "“원격간호도 전문 업무… 상담 시간·공간 보장해야”",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=48988"
+  ],
+  "rate": 12.5,
+  "date": "2026-12-18"
+ },
+ {
+  "id": 21827,
+  "board": "hospital",
+  "title": "인증원, ‘입원 환자 자살사고’ 환자안전 주의경보… “입원 때 평가하고 상태 바뀌면 다시 평가”",
+  "sources": [
+   "http://www.rapportian.com/news/articleView.html?idxno=243843",
+   "https://www.bosa.co.kr/news/articleView.html?idxno=3019304"
+  ],
+  "rate": 25.2,
+  "date": "2026-12-18"
  }
 ]
