@@ -377,22 +377,16 @@ window.ntSwipe = swipe;
   }, 800);
 })();
 
-/* 널스탐방 사진: 사람 얼굴이 잘리지 않고 칸 가운데 오도록 사진 위치·크기 맞추기 (첫 화면·널스탐방 목록)
+/* 널스탐방 사진: 사람 얼굴이 잘리지 않고 칸 가운데 오도록 사진 위치·크기 맞추기 (첫 화면·널스탐방 목록·기사 검색 결과)
    얼굴 위치는 data/faces.json (.github/scripts/faces.py 가 만듦: [가로, 세로, 너비, 높이, 파일크기] 비율).
    - 칸을 가로3×세로3 으로 나눈 가운데 한 칸에 얼굴이 꽉 차도록 사진을 키우거나 줄이고 옮김 → 모든 사진의 얼굴 크기·위치가 같아짐
    - 그렇게 했을 때 사진이 모자라는 곳만 흰 여백
    - 얼굴을 못 찾은 사진(그림 등): 칸을 꽉 채우고 위쪽(머리 쪽)을 보이게 */
 (function () {
   var p = location.pathname.replace(/\/+$/, '/');
-  if (!/(^\/$|\/index\.html$|\/visit\.html$)/.test(p)) return;
-  var imgs = [].slice.call(document.querySelectorAll('img[src*="/news/"]'));
-  if (!imgs.length || !window.fetch) return;
+  if (!/(^\/$|\/index\.html$|\/visit\.html$|\/search\.html$)/.test(p)) return;
+  if (!window.fetch) return;
   fetch('data/faces.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (F) {
-    var on = imgs.filter(function (im) {
-      var f = F[new URL(im.getAttribute('src'), location.href).pathname];
-      if (f && f.length) { im._face = f; return true; }
-    });
-    if (!on.length) return;
     function reset(im) {
       im.style.objectFit = '';
       im.style.backgroundImage = '';
@@ -429,12 +423,20 @@ window.ntSwipe = swipe;
       im.style.objectFit = 'none';
       im.style.objectPosition = '-99999px -99999px';
     }
-    on.forEach(function (im) { if (im.complete) fit(im); else im.addEventListener('load', function () { fit(im); }); });
-    if (window.ResizeObserver) {
-      var ro = new ResizeObserver(function (es) { es.forEach(function (e) { fit(e.target); }); });
-      on.forEach(function (im) { ro.observe(im); });
-    } else {
-      var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { on.forEach(fit); }, 150); });
+    var on = [], ro = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { fit(e.target); }); }) : null;
+    function attach(im) {
+      if (im._face) return;
+      var f = F[new URL(im.getAttribute('src'), location.href).pathname];
+      if (!f || !f.length) return;
+      im._face = f; on.push(im);
+      if (im.complete) fit(im);
+      im.addEventListener('load', function () { fit(im); });
+      if (ro) ro.observe(im);
     }
+    function scan(root) { [].forEach.call(root.querySelectorAll ? root.querySelectorAll('img[src*="/news/"]') : [], attach); if (root.matches && root.matches('img[src*="/news/"]')) attach(root); }
+    scan(document);
+    // 검색 결과처럼 나중에 붙는 목록도 맞춤
+    if (window.MutationObserver) new MutationObserver(function (ms) { ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1) scan(n); }); }); }).observe(document.body, { childList: true, subtree: true });
+    if (!ro) { var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { on.forEach(fit); }, 150); }); }
   }).catch(function () {});
 })();
