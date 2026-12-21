@@ -1066,5 +1066,109 @@
   ],
   "rate": 25.2,
   "date": "2026-12-18"
+ },
+ {
+  "id": 21832,
+  "board": "hospital",
+  "title": "한국잡월드 ‘혈액관리본부’ 체험실 새 단장… 청소년이 혈액원 간호사 업무 미리 해본다",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49019"
+  ],
+  "rate": 28.4,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21833,
+  "board": "hospital",
+  "title": "대구의료원, 공공보건의료 성과보고회서 장관표창·장관상 함께 받아",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49009"
+  ],
+  "rate": 27.0,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21834,
+  "board": "hospital",
+  "title": "간호사 출신 고은별 강원대병원 공공의료협력팀장, 복지부장관 표창",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49015"
+  ],
+  "rate": 33.8,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21835,
+  "board": "hospital",
+  "title": "다제내성결핵 단기요법, 치료 중단율 장기요법의 3분의 1… 성공률은 2.5%p 높아",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49021"
+  ],
+  "rate": 15.9,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21836,
+  "board": "hospital",
+  "title": "“간호사와 영상 상담한 뇌졸중 환자, 응급실 방문 19%… 가정방문군 65%”",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49024"
+  ],
+  "rate": 20.2,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21837,
+  "board": "hospital",
+  "title": "세종충남대병원 61병동, 임종간호 지침·간호사 정서지원으로 의료질향상학회 우수상",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49014",
+   "https://www.ccreview.co.kr/news/articleView.html?idxno=365582",
+   "https://www.gukjenews.com/news/articleView.html?idxno=3787340"
+  ],
+  "rate": 41.6,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21838,
+  "board": "hospital",
+  "title": "칠곡경북대병원, 복지부 응급의료기관 평가 지역응급의료센터 ‘A등급’",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49008",
+   "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4094996"
+  ],
+  "rate": 28.1,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21839,
+  "board": "hospital",
+  "title": "병원 안 스토킹 3년 새 2.2배… “피해 의료진·가해 환자 분리 기준 필요”",
+  "sources": [
+   "https://www.news1.kr/bio/welfare-medical/6392106"
+  ],
+  "rate": 27.4,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21840,
+  "board": "hospital",
+  "title": "비대면진료 24일 본격 시행… 초진 처방 7일 원칙, 예외 30일은 ‘연 1회’",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49025",
+   "https://www.apsk.co.kr/news/articleView.html?idxno=541384"
+  ],
+  "rate": 20.6,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21841,
+  "board": "hospital",
+  "title": "간호·간병통합서비스 이용하면 4인실 한 달 91만원… 사적 간병보다 375만원 덜 내",
+  "sources": [
+   "https://www.newspim.com/news/view/20261219000010"
+  ],
+  "rate": 5.1,
+  "date": "2026-12-21"
  }
 ]
