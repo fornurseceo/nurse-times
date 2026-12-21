@@ -1363,5 +1363,103 @@
   ],
   "rate": 25.4,
   "date": "2026-12-21"
+ },
+ {
+  "id": 21862,
+  "board": "hospital",
+  "title": "약 부작용 피해구제 진료비 상한 3000만→5000만 원… 21일부터 시행",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49088"
+  ],
+  "rate": 11.6,
+  "date": "2026-12-22"
+ },
+ {
+  "id": 21863,
+  "board": "hospital",
+  "title": "분당서울대병원 암정보교육센터, 성과보고회·감사음악회… 전문간호사가 한 해 성과 발표",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49099",
+   "https://www.bosa.co.kr/news/articleView.html?idxno=3019428"
+  ],
+  "rate": 29.5,
+  "date": "2026-12-22"
+ },
+ {
+  "id": 21864,
+  "board": "hospital",
+  "title": "간호과학회·NECA, 내년 2월 ‘체계적 문헌고찰 마스터클래스’ 연다",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49105"
+  ],
+  "rate": 17.1,
+  "date": "2026-12-22"
+ },
+ {
+  "id": 21865,
+  "board": "hospital",
+  "title": "건강간호융합학회 동계학술대회 “AI 시대일수록 공감과 돌봄”… 5주기 간호교육인증평가 대비 전략도",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49082"
+  ],
+  "rate": 35.9,
+  "date": "2026-12-22"
+ },
+ {
+  "id": 21866,
+  "board": "hospital",
+  "title": "계명대 동산병원, 가족친화기업 세 번째 인증… 교대근무 현장서 직장어린이집·복귀 지원",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49103",
+   "https://www.bosa.co.kr/news/articleView.html?idxno=3019419",
+   "https://www.rapportian.com/news/articleView.html?idxno=243923"
+  ],
+  "rate": 28.7,
+  "date": "2026-12-22"
+ },
+ {
+  "id": 21867,
+  "board": "hospital",
+  "title": "아주대병원, 응급의료기관 평가 권역응급의료센터 A등급… 주요 지표 모두 1등급",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49083",
+   "https://www.rapportian.com/news/articleView.html?idxno=243905",
+   "https://www.medipana.com/news/articleView.html?idxno=424685"
+  ],
+  "rate": 39.3,
+  "date": "2026-12-22"
+ },
+ {
+  "id": 21868,
+  "board": "hospital",
+  "title": "병원 안 심정지로 119 이송된 환자, 첫 제세동 87%는 구급대가 했다",
+  "sources": [
+   "https://www.hkn24.com/news/articleView.html?idxno=351985"
+  ],
+  "rate": 27.6,
+  "date": "2026-12-22"
+ },
+ {
+  "id": 21869,
+  "board": "hospital",
+  "title": "중국서 메르스 3명 확진·1명 사망… 질병청 “신장 방문력 있는 발열·호흡기 환자도 메르스 고려”",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49065",
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49116",
+   "https://www.rapportian.com/news/articleView.html?idxno=243926",
+   "https://www.medipana.com/news/articleView.html?idxno=424731"
+  ],
+  "rate": 25.3,
+  "date": "2026-12-22"
+ },
+ {
+  "id": 21870,
+  "board": "hospital",
+  "title": "전담간호사 자격 신설 간호법 개정안, 법사위 통과… 본회의만 남아",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49112"
+  ],
+  "rate": 25.0,
+  "date": "2026-12-22"
  }
 ]
