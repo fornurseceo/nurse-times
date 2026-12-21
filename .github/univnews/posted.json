@@ -1276,5 +1276,92 @@
   ],
   "rate": 34.3,
   "date": "2026-12-21"
+ },
+ {
+  "id": 21854,
+  "board": "hospital",
+  "title": "인천 나은병원, 뇌사 판정부터 장기기증 수술까지 원내에서… 장기조직기증원과 협약",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49043",
+   "https://www.newsis.com/view/NISX20261221_0003917363"
+  ],
+  "rate": 29.3,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21855,
+  "board": "hospital",
+  "title": "“미세먼지 ‘나쁨’ 예보 다음 날, 40세 이상 응급의료 이용 2% 줄어”",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49059"
+  ],
+  "rate": 23.6,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21856,
+  "board": "hospital",
+  "title": "국립중앙의료원, 감염병 대응 ‘표준 강사’ 첫 양성… 권역 감염병전문병원 의료진 12명",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49032"
+  ],
+  "rate": 27.0,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21857,
+  "board": "hospital",
+  "title": "순천향대서울병원, 응급의료기관 평가 종합 A… 전담 간호사 등 14개 지표 만점",
+  "sources": [
+   "https://www.bosa.co.kr/news/articleView.html?idxno=3019345",
+   "https://www.pharmnews.com/news/articleView.html?idxno=309101"
+  ],
+  "rate": 25.4,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21858,
+  "board": "hospital",
+  "title": "부천세종병원, 간호·간병통합서비스 성과평가 낙상·욕창·교육전담간호사 등 만점",
+  "sources": [
+   "https://www.bosa.co.kr/news/articleView.html?idxno=3019361",
+   "https://www.rapportian.com/news/articleView.html?idxno=243878",
+   "https://www.viva100.com/article/20261221500144"
+  ],
+  "rate": 34.9,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21859,
+  "board": "hospital",
+  "title": "강원권 상급종합병원 병상 168개 감축안에… 노조·강원대병원 “지역의료 역행” 반발",
+  "sources": [
+   "https://www.medipana.com/news/articleView.html?idxno=424693",
+   "https://www.medipana.com/news/articleView.html?idxno=424663",
+   "https://www.kado.net/news/articleView.html?idxno=2092755"
+  ],
+  "rate": 19.7,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21860,
+  "board": "hospital",
+  "title": "심평원 심사자료 표준서식 28종→16종… 간호정보조사·응급간호기록 등 통합",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49053",
+   "https://www.medipana.com/news/articleView.html?idxno=424518"
+  ],
+  "rate": 7.6,
+  "date": "2026-12-21"
+ },
+ {
+  "id": 21861,
+  "board": "hospital",
+  "title": "3교대 간호사 63.7%인데 시차출퇴근은 ‘주간 부서만’… “근무표 미리 공개하고 근무조 선택권 줘야”",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49033"
+  ],
+  "rate": 25.4,
+  "date": "2026-12-21"
  }
 ]
