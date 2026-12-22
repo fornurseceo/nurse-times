@@ -1461,5 +1461,82 @@
   ],
   "rate": 25.0,
   "date": "2026-12-22"
+ },
+ {
+  "id": 21871,
+  "board": "university",
+  "title": "경인여자대학교 간호학과 학생, ‘선배 실습복 물려입기’ 제안으로 학생참여예산제 대상",
+  "sources": [
+   "https://www.ngonews.kr/news/articleView.html?idxno=246663",
+   "https://news.unn.net/news/articleView.html?idxno=602929"
+  ],
+  "rate": 28.4,
+  "date": "2026-12-22"
+ },
+ {
+  "id": 21872,
+  "board": "university",
+  "title": "안산대학교 간호학과 2학년 4명, 지역 만성질환·암 예방 활동으로 안산시장 표창",
+  "sources": [
+   "https://news.unn.net/news/articleView.html?idxno=602970",
+   "https://www.veritas-a.com/news/articleView.html?idxno=644229",
+   "https://www.shinailbo.co.kr/news/articleView.html?idxno=5097596"
+  ],
+  "rate": 37.3,
+  "date": "2026-12-22"
+ },
+ {
+  "id": 21873,
+  "board": "university",
+  "title": "호남대학교 간호학부, 플리마켓 수익금 100만 원·헌혈증 90장 조선대병원에 기부",
+  "sources": [
+   "https://news.ikbc.co.kr/article/view/kbc202612210052",
+   "https://www.newsis.com/view/NISX20261221_0003917845"
+  ],
+  "rate": 26.6,
+  "date": "2026-12-22"
+ },
+ {
+  "id": 21874,
+  "board": "university",
+  "title": "안산대학교 간호학과, 학생 6개 팀 ‘간호 캡스톤 프로젝트’ 성과공유회… 스마트 안전 폴대·CRRT 필터 개선",
+  "sources": [
+   "https://news.unn.net/news/articleView.html?idxno=602971"
+  ],
+  "rate": 26.2,
+  "date": "2026-12-22"
+ },
+ {
+  "id": 21875,
+  "board": "university",
+  "title": "부산보건대학교 간호학과 학생회, 플리마켓 수익금 200만 원 사하구에 이웃돕기 기탁",
+  "sources": [
+   "https://www.busan.com/view/newsunicollvill/view.php?code=2026122116210508492",
+   "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261221.99099006908"
+  ],
+  "rate": 23.8,
+  "date": "2026-12-22"
+ },
+ {
+  "id": 21876,
+  "board": "university",
+  "title": "동양대학교 간호대학, 국가시험 앞둔 4학년 격려행사… 실전 모의고사·유의사항 안내",
+  "sources": [
+   "https://www.kyeonggi.com/article/20261221580568",
+   "https://www.eroun.net/news/articleView.html?idxno=99835",
+   "https://news.unn.net/news/articleView.html?idxno=602997"
+  ],
+  "rate": 32.3,
+  "date": "2026-12-22"
+ },
+ {
+  "id": 21877,
+  "board": "university",
+  "title": "안산대학교 간호학과, 부천성모병원 견학… 응급실·수술실 둘러보고 채혈·EMR 체험",
+  "sources": [
+   "https://news.unn.net/news/articleView.html?idxno=603038"
+  ],
+  "rate": 16.9,
+  "date": "2026-12-22"
  }
 ]
