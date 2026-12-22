@@ -885,3 +885,7 @@ main[data-hidden] .art-title::after { content: "비공개 처리된 기사입니
 
 /* 첫 화면: 널스채용 달력과 병원뉴스·많이 본 기사 사이 얇은 회색 선 (PC·태블릿) */
 main.home > .jobcal + .two-col { border-top: 1px solid var(--line); }
+
+/* 널싱서재·널싱튜브 기사 본문은 가운데 맞춤 (대표 지시 2026-12-22) */
+main:has(.crumbs > li:nth-child(2) > a[href$="library.html"]) .art-body,
+main:has(.crumbs > li:nth-child(2) > a[href$="tube.html"]) .art-body { text-align: center; margin-inline: auto; }
