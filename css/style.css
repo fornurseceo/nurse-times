@@ -284,7 +284,6 @@ a h3 { transition: color .2s; }
 .article-list h2 { font-size: 20px; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; transition: color .2s; }
 .article-list a:hover h2 { color: var(--orange-text); }
 .article-list p { margin-top: 8px; font-size: 15px; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.article-list li:first-child h2 { font-size: 24px; }
 .byline { font-size: 13px; color: var(--ink-soft); }
 .byline span::before { content: ""; display: inline-block; width: 1px; height: 10px; margin: 0 10px; background: var(--line); }
 .article-list .byline { margin-top: 10px; display: block; -webkit-line-clamp: unset; }
@@ -351,7 +350,7 @@ a h3 { transition: color .2s; }
   .article-list a { grid-template-columns: 1fr 110px; gap: 14px; padding: 16px 0; }
   .article-list img { width: 110px; grid-column: 2; grid-row: 1; }
   .article-list a > div { grid-column: 1; grid-row: 1; }
-  .article-list h2, .article-list li:first-child h2 { font-size: 16px; }
+  .article-list h2 { font-size: 16px; }
   .article-list p:not(.byline) { display: none; }
   .art-sub { font-size: 15px; }
   .art-body { --fs: 17px; }
