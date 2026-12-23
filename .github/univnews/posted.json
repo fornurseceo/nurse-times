@@ -1635,5 +1635,100 @@
   ],
   "rate": 2.2,
   "date": "2026-12-22"
+ },
+ {
+  "id": 21889,
+  "board": "hospital",
+  "title": "대전성모병원 간호부, ‘사랑의 저금통’ 모금액 이주민 지원단체에 전달",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49227",
+   "https://www.bosa.co.kr/news/articleView.html?idxno=3019535"
+  ],
+  "rate": 41.6,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21890,
+  "board": "hospital",
+  "title": "정민희 전북대병원 간호부장, 후배 간호사 교육·연구 위해 1000만 원 기탁",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49213"
+  ],
+  "rate": 31.2,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21891,
+  "board": "hospital",
+  "title": "내년 장기요양보험료율 0.9994%로 인상… 세대당 월평균 1100원 늘어",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49175",
+   "https://www.rapportian.com/news/articleView.html?idxno=243988"
+  ],
+  "rate": 26.9,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21892,
+  "board": "hospital",
+  "title": "전남대병원 광주·전남권역심뇌혈관질환센터, 권역·지역센터와 이송·전원 협력 협약",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49215",
+   "https://www.newsworker.co.kr/news/articleView.html?idxno=521234"
+  ],
+  "rate": 25.3,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21893,
+  "board": "hospital",
+  "title": "의료취약지 매년 점검·우선 지원 의무화… 공공보건의료법 개정안 발의",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49200"
+  ],
+  "rate": 15.3,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21894,
+  "board": "hospital",
+  "title": "CRE 감염 3년째 증가… 질병청, 감소전략사업 내년 6개 시도로 확대",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49172",
+   "https://www.doctorsnews.co.kr/news/articleView.html?idxno=200706"
+  ],
+  "rate": 14.6,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21895,
+  "board": "hospital",
+  "title": "중국 신장 메르스 사망자 발생… 23일부터 방문 입국자 증상 없어도 건강상태 신고",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49177",
+   "https://www.gukjenews.com/news/articleView.html?idxno=3790393"
+  ],
+  "rate": 18.3,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21896,
+  "board": "hospital",
+  "title": "간병인력 교육·근무 이력 국가가 통합 관리… ‘간병인력정보시스템’ 의료법 개정안 발의",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49206"
+  ],
+  "rate": 14.3,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21897,
+  "board": "hospital",
+  "title": "간호사·전문간호사 시험서 AI 부정행위 땐 10년간 응시 제한… 간호법 개정안 발의",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49192"
+  ],
+  "rate": 17.1,
+  "date": "2026-12-23"
  }
 ]
