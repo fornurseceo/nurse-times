@@ -1784,5 +1784,110 @@
   ],
   "rate": 20.7,
   "date": "2026-12-23"
+ },
+ {
+  "id": 21904,
+  "board": "hospital",
+  "title": "김제시 보건간호사회, 지역 학생 위해 장학금 200만 원 기탁",
+  "sources": [
+   "https://www.jbjnews.com/news/articleView.html?idxno=335148"
+  ],
+  "rate": 14.9,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21905,
+  "board": "hospital",
+  "title": "포항시간호사회, 어려운 이웃 위해 성금 200만 원 기탁",
+  "sources": [
+   "https://www.gukjenews.com/news/articleView.html?idxno=3790888"
+  ],
+  "rate": 6.7,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21906,
+  "board": "hospital",
+  "title": "해운대백병원 최지연 간호사, 도로서 CPR로 살린 운전자와 한 달 만에 재회",
+  "sources": [
+   "https://www.munhwa.com/article/11640682",
+   "https://news.jkn.co.kr/post/1188995"
+  ],
+  "rate": 15.1,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21907,
+  "board": "hospital",
+  "title": "서울시 서남병원 간호부 총회… 간호사들이 현장 ‘꿀팁’ 나눠",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49244"
+  ],
+  "rate": 35.8,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21908,
+  "board": "hospital",
+  "title": "동국대학교일산한방병원, 4주기 한방병원 의료기관 인증 획득",
+  "sources": [
+   "https://www.viva100.com/article/20261223500450"
+  ],
+  "rate": 23.6,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21909,
+  "board": "hospital",
+  "title": "울산대병원, 12개 병동에 전자동 약품 불출 시스템 도입… 처방에서 투약까지 시간 줄인다",
+  "sources": [
+   "http://www.medworld.co.kr/news/articleView.html?idxno=267815"
+  ],
+  "rate": 7.7,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21910,
+  "board": "hospital",
+  "title": "충주의료원, 제24회 의료 질 향상 경진대회… 수술실 대상",
+  "sources": [
+   "https://m.joongdo.co.kr/view.php?key=20261222010007875"
+  ],
+  "rate": 20.3,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21911,
+  "board": "hospital",
+  "title": "중앙대광명병원 중환자실, 간호사 주도 섬망 관리로 한국의료질향상학회 대상",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49230",
+   "https://www.bosa.co.kr/news/articleView.html?idxno=3019598"
+  ],
+  "rate": 13.4,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21912,
+  "board": "hospital",
+  "title": "美 카이저 간호사 2만5000명 48시간 파업… “안전하지 않은 AI 막을 장치 마련하라”",
+  "sources": [
+   "https://knewsla.com/sf-california/20261222105/",
+   "https://www.news1.kr/world/usa-canada/6396333"
+  ],
+  "rate": 5.5,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21913,
+  "board": "hospital",
+  "title": "24일부터 의료용 마약류 처방·직접조제 전 DUR 확인 의무화… 위반 땐 최대 100만 원 과태료",
+  "sources": [
+   "https://www.hitnews.co.kr/news/articleView.html?idxno=81973",
+   "https://www.bosa.co.kr/news/articleView.html?idxno=3019608",
+   "https://www.kpanews.co.kr/news/articleView.html?idxno=551956"
+  ],
+  "rate": 17.1,
+  "date": "2026-12-23"
  }
 ]
