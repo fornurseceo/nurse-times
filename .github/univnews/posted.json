@@ -1730,5 +1730,59 @@
   ],
   "rate": 17.1,
   "date": "2026-12-23"
+ },
+ {
+  "id": 21899,
+  "board": "university",
+  "title": "경남대학교 간호학과, 3학년 98명 한국전문소생술(KALS) 교육… 시뮬레이션으로 응급 대응 훈련",
+  "sources": [
+   "https://inews.kyungnam.ac.kr/news/articleView.html?idxno=16966"
+  ],
+  "rate": 5.2,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21900,
+  "board": "university",
+  "title": "선린대학교 간호학과 김연옥 교수, 장애인 나눔 공연서 춤으로 재능기부",
+  "sources": [
+   "https://m.joongdo.co.kr/view.php?key=20261222010007926",
+   "https://www.gukjenews.com/news/articleView.html?idxno=3789749",
+   "https://www.mt.co.kr/policy/2026/12/22/2026122214050395469",
+   "https://breaknews.com/1262802"
+  ],
+  "rate": 22.0,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21901,
+  "board": "university",
+  "title": "서울여자간호대학교, ‘지역사회 연계 열린캠퍼스’ 마무리… 주민·교직원 210명 참여",
+  "sources": [
+   "https://www.kmib.co.kr/article/20261222501178"
+  ],
+  "rate": 15.6,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21902,
+  "board": "university",
+  "title": "초당대학교 간호학과, 하당노인복지관서 어르신 맞춤형 건강관리 프로그램 운영",
+  "sources": [
+   "https://www.veritas-a.com/news/articleView.html?idxno=644531",
+   "https://www.unimatea.co.kr/news/articleView.html?idxno=18061"
+  ],
+  "rate": 15.0,
+  "date": "2026-12-23"
+ },
+ {
+  "id": 21903,
+  "board": "university",
+  "title": "계명대학교 간호대학 김상희 교수 “AI 가상환자와 대화한 간호대생, 공감·소통 자신감 더 높아”",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49253"
+  ],
+  "rate": 20.7,
+  "date": "2026-12-23"
  }
 ]
