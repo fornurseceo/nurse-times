@@ -1889,5 +1889,67 @@
   ],
   "rate": 17.1,
   "date": "2026-12-23"
+ },
+ {
+  "id": 21916,
+  "board": "hospital",
+  "title": "부천세종병원 외래간호부, 위기청소년 위해 생리대 182팩 후원",
+  "sources": [
+   "https://www.newsyonhap.com/news/151471"
+  ],
+  "rate": 8.5,
+  "date": "2026-12-24"
+ },
+ {
+  "id": 21917,
+  "board": "hospital",
+  "title": "거제 맑은샘병원 QI 경진대회… 수술 전 금식 안내 표준화한 수술실 대상",
+  "sources": [
+   "https://www.geojetimes.co.kr/news/articleView.html?idxno=206713"
+  ],
+  "rate": 13.0,
+  "date": "2026-12-24"
+ },
+ {
+  "id": 21918,
+  "board": "hospital",
+  "title": "고려대 안산병원 이경미 외래간호팀장, 응급의료 유공 경기도지사 표창",
+  "sources": [
+   "https://www.inews24.com/view/9991379"
+  ],
+  "rate": 27.6,
+  "date": "2026-12-24"
+ },
+ {
+  "id": 21919,
+  "board": "hospital",
+  "title": "보건의료노조 “의료 AI 도입, 노사 공동 원칙과 사회적 대화로 풀자”",
+  "sources": [
+   "https://www.medifonews.com/news/article.html?no=221169"
+  ],
+  "rate": 24.4,
+  "date": "2026-12-24"
+ },
+ {
+  "id": 21920,
+  "board": "hospital",
+  "title": "국시원·의료기관평가인증원 대구로… 보건의료·식의약 기관 18곳 지방 이전",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49310",
+   "https://www.bosa.co.kr/news/articleView.html?idxno=3019625"
+  ],
+  "rate": 20.9,
+  "date": "2026-12-24"
+ },
+ {
+  "id": 21921,
+  "board": "hospital",
+  "title": "복지부, 2027년 필수의료 교육전담간호사 인건비 지원… 1인당 월 320만 원",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49302",
+   "https://www.newsthevoice.com/news/articleView.html?idxno=48519"
+  ],
+  "rate": 24.2,
+  "date": "2026-12-24"
  }
 ]
