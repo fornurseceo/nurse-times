@@ -275,6 +275,20 @@ a h3 { transition: color .2s; }
 .page-count b { color: var(--ink); font-weight: 800; }
 .page-desc { margin-top: 6px; color: var(--ink-soft); }
 
+/* 카테고리 머리 오른쪽 이널싱 배너 (PC) · 휴대폰은 회색 띠 아래 */
+.page-head-grid { display: grid; grid-template-columns: 1fr 340px; gap: 48px; align-items: center; }
+.page-head-main { min-width: 0; }
+.cat-banner { display: block; border-radius: 10px; overflow: hidden; }
+.cat-banner img { display: block; width: 100%; height: auto; }
+.cat-banner-mo-wrap { display: none; }
+@media (max-width: 1080px) { .page-head-grid { grid-template-columns: 1fr 300px; gap: 32px; } }
+@media (max-width: 900px) {
+  .page-head-grid { grid-template-columns: 1fr; }
+  .cat-banner--pc { display: none; }
+  .cat-banner-mo-wrap { display: block; margin-top: 16px; }
+  .cat-banner-mo-wrap + .two-col--list { padding-top: 20px; }
+}
+
 /* 기사 목록 */
 .two-col--list, .two-col--article { padding-top: 40px; }
 .article-list { border-top: 2px solid var(--ink); }
