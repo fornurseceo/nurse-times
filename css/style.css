@@ -889,3 +889,6 @@ main.home > .jobcal + .two-col { border-top: 1px solid var(--line); }
 /* 널싱서재·널싱튜브 기사 본문은 가운데 맞춤 (대표 지시 2026-12-22) */
 main:has(.crumbs > li:nth-child(2) > a[href$="library.html"]) .art-body,
 main:has(.crumbs > li:nth-child(2) > a[href$="tube.html"]) .art-body { text-align: center; margin-inline: auto; }
+/* 이널싱 기사 본문(글·사진) 가운데 맞춤 (대표 지시 2026-12-23) */
+main:has(.crumbs > li:nth-child(2) > a[href$="enursing.html"]) .art-body { text-align: center; margin-inline: auto; }
+main:has(.crumbs > li:nth-child(2) > a[href$="enursing.html"]) .art-body :is(figure, img, table) { margin-inline: auto; }
