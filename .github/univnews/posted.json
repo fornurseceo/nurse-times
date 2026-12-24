@@ -2023,5 +2023,86 @@
   ],
   "rate": 22.1,
   "date": "2026-12-24"
+ },
+ {
+  "id": 21930,
+  "board": "hospital",
+  "title": "대구가톨릭대병원 수술실 간호사 ‘초록봉사회’, 성탄 앞두고 취약계층 의료비 후원",
+  "sources": [
+   "https://www.medifonews.com/news/article.html?no=221266"
+  ],
+  "rate": 26.4,
+  "date": "2026-12-24"
+ },
+ {
+  "id": 21931,
+  "board": "hospital",
+  "title": "남원의료원 간호부, 재택진료·혈액투석 환자 집 찾아 연말 위로",
+  "sources": [
+   "http://www.jeollailbo.com/news/articleView.html?idxno=820812"
+  ],
+  "rate": 11.8,
+  "date": "2026-12-24"
+ },
+ {
+  "id": 21932,
+  "board": "hospital",
+  "title": "부산 온병원, 수간호사가 퇴원 환자에 매주 전화… ‘힐링콜’ 13년째",
+  "sources": [
+   "https://www.viva100.com/article/20261223500726"
+  ],
+  "rate": 35.7,
+  "date": "2026-12-24"
+ },
+ {
+  "id": 21933,
+  "board": "hospital",
+  "title": "봉생기념병원 제24회 QI 경진대회… 수술재료 전산 관리한 수술실 최우수상",
+  "sources": [
+   "http://www.medworld.co.kr/news/articleView.html?idxno=267895"
+  ],
+  "rate": 13.6,
+  "date": "2026-12-24"
+ },
+ {
+  "id": 21934,
+  "board": "hospital",
+  "title": "부산성모병원, 중환자실 집단감염 가정한 유행성 감염병 모의훈련",
+  "sources": [
+   "http://www.medworld.co.kr/news/articleView.html?idxno=267887"
+  ],
+  "rate": 20.1,
+  "date": "2026-12-24"
+ },
+ {
+  "id": 21935,
+  "board": "hospital",
+  "title": "천안충무병원, 5주기 의료기관 인증 획득… 인증필수항목 12개 모두 충족",
+  "sources": [
+   "https://www.localtoday.co.kr/news/articleView.html?idxno=419236"
+  ],
+  "rate": 25.4,
+  "date": "2026-12-24"
+ },
+ {
+  "id": 21936,
+  "board": "hospital",
+  "title": "서울시 서남병원, 응급의료기관 평가 3회 연속 A등급… 응급실 전담간호사 배치 최고 등급",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49371"
+  ],
+  "rate": 36.4,
+  "date": "2026-12-24"
+ },
+ {
+  "id": 21937,
+  "board": "hospital",
+  "title": "제6기 상급종합병원 47곳 지정… 교육전담간호사 배치 처음 평가 점수에 반영",
+  "sources": [
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49343",
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49331"
+  ],
+  "rate": 21.8,
+  "date": "2026-12-24"
  }
 ]
