@@ -128,6 +128,9 @@ a h3 { transition: color .2s; }
 .best-list a::before { content: counter(best); font-size: 20px; font-weight: 900; line-height: 1.15; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .best-list li:nth-child(-n+3) a::before { color: var(--orange); }
 .best-list a:hover { color: var(--orange-text); }
+.best-list.is-folded li:nth-child(n+6) { display: none; }
+.best-more { display: block; width: 100%; margin-top: 10px; padding: 9px 0; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink-soft); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.best-more:hover { color: var(--orange-text); border-color: var(--orange); }
 .job-banner { display: flex; flex-direction: column; gap: 6px; margin-top: 24px; padding: 22px 24px; border-radius: 12px; background: var(--ink); color: #fff; }
 .job-label { font-size: 13px; font-weight: 800; color: var(--orange); }
 .job-banner strong { font-size: 20px; line-height: 1.35; font-weight: 900; }

@@ -1,6 +1,22 @@
 // 오른쪽 사이드 '많이 본 기사'와 '널스채용' 사이 이널싱 강의 롤링배너 — 여기 한 곳만 고치면 모든 카테고리·기사 페이지가 함께 바뀝니다.
 // 이미지는 3:2 비율(1000×667 권장), assets/img/lecture/ 폴더에 넣으세요. 이미지를 바꾸면 V 숫자도 바꿔 주세요.
 (function () {
+  // 많이 본 기사: 5위까지만 보이고 [더보기]를 누르면 10위까지 펼침
+  var best = document.querySelector('aside.side .best-list');
+  if (best && best.children.length > 5) {
+    best.classList.add('is-folded');
+    var more = document.createElement('button');
+    more.type = 'button'; more.className = 'best-more'; more.setAttribute('aria-expanded', 'false');
+    more.textContent = '더보기 +';
+    more.addEventListener('click', function () {
+      var open = best.classList.toggle('is-folded') === false;
+      more.setAttribute('aria-expanded', open ? 'true' : 'false');
+      more.textContent = open ? '접기 −' : '더보기 +';
+    });
+    best.parentNode.insertBefore(more, best.nextSibling);
+  }
+})();
+(function () {
   var V = '202612231745';
   var LECTURES = [
     { img: 'surgical-emr.webp', title: '환자 파악의 사고 흐름 : EMR로 배우는 외과 수술환자의 모든 것',
