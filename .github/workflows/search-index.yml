@@ -1,0 +1,32 @@
+# 기사가 새로 올라오거나 고쳐지면 검색용 본문 색인(data/search)을 다시 만듦
+name: 검색 색인 갱신
+
+on:
+  push:
+    branches: [main]
+    paths: ["news/*.html", "data/hidden.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: search-index
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 색인 만들기
+        run: python3 .github/scripts/build_search.py
+      - name: 바뀌었으면 저장
+        run: |
+          git add -A data/search
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "검색 색인 자동 갱신"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 10; done

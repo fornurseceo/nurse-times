@@ -153,7 +153,7 @@
 
   <a class="to-top" href="#top" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></a>
   <script>
-  /* 기사 검색: 게시판 목록 페이지들을 읽어 제목·요약에서 찾음 (새 기사도 바로 검색됨) */
+  /* 기사 검색: 게시판 목록(제목·요약·기자명)에서 먼저 찾고, 본문 색인(data/search)을 받아 본문까지 찾음 */
   (function () {
     var BOARDS = [['hospital','병원뉴스'],['university','대학뉴스'],['visit','널스탐방'],['jobs','널스채용'],
                   ['library','널싱서재'],['enursing','이널싱'],['paper','간호논문'],['tube','널싱튜브']];
@@ -167,33 +167,51 @@
     desc.textContent = '‘' + q + '’ 기사를 찾는 중입니다…';
     var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
     var norm = function (t) { return (t || '').toLowerCase().replace(/\s+/g, ' '); };
+    var shown = 0, STEP = 20, hits = [];
+    function show() {
+      hits.slice(shown, shown + STEP).forEach(function (h) { list.appendChild(document.importNode(h.li, true)); });
+      shown += STEP; more.hidden = shown >= hits.length;
+    }
+    more.querySelector('a').addEventListener('click', function (e) { e.preventDefault(); show(); });
+    function render(items, body, done) {
+      hits = [];
+      items.forEach(function (it) {
+        var text = it.text + (body && body[it.id] ? ' ' + norm(body[it.id]) : ''), score = 0;
+        for (var i = 0; i < terms.length; i++) { if (text.indexOf(terms[i]) < 0) return; if (it.title.indexOf(terms[i]) >= 0) score++; }
+        hits.push({ li: it.li, id: it.id, score: score });
+      });
+      hits.sort(function (x, y) { return (y.score > 0) - (x.score > 0) || y.id - x.id; });
+      list.innerHTML = ''; shown = 0; empty.hidden = true; more.hidden = true;
+      cnt.innerHTML = '총 <b>' + hits.length.toLocaleString() + '</b>건';
+      desc.textContent = done ? '‘' + q + '’ 검색 결과입니다. (제목·기자명·본문)' : '‘' + q + '’ 검색 결과입니다. 본문까지 찾는 중…';
+      if (!hits.length) { if (done) { empty.hidden = false; empty.textContent = '‘' + q + '’(이)가 들어간 기사가 없습니다. 다른 낱말로 찾아보세요.'; } return; }
+      show();
+    }
+    var bodyP = fetch('/data/search/index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (ix) {
+      return Promise.all((ix.files || []).map(function (f) {
+        return fetch('/data/search/' + f).then(function (r) { return r.json(); }).catch(function () { return {}; });
+      }));
+    }).then(function (parts) { var all = {}; parts.forEach(function (o) { for (var k in o) all[k] = o[k]; }); return all; })
+      .catch(function () { return null; });
     Promise.all(BOARDS.map(function (b) {
       return fetch(b[0] + '.html', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (h) {
         var d = new DOMParser().parseFromString(h, 'text/html'), out = [];
         d.querySelectorAll('#boardList > li:not([data-off])').forEach(function (li) {
           var a = li.querySelector('a'), h2 = li.querySelector('h2');
           if (!a || !h2) return;
-          var text = norm(h2.textContent + ' ' + [].map.call(li.querySelectorAll('p:not(.byline), .item-label'), function (x) { return x.textContent; }).join(' '));
-          var title = norm(h2.textContent), score = 0;
-          for (var i = 0; i < terms.length; i++) { if (text.indexOf(terms[i]) < 0) return; if (title.indexOf(terms[i]) >= 0) score++; }
+          var text = norm(h2.textContent + ' ' + [].map.call(li.querySelectorAll('p, .item-label'), function (x) { return x.textContent; }).join(' '));
           var by = li.querySelector('.byline span');
           if (by) by.textContent = b[1] + ' · ' + by.textContent;
-          out.push({ li: li, id: +((a.getAttribute('href').match(/(\d+)\.html/) || [0, 0])[1]), score: score });
+          out.push({ li: li, id: +((a.getAttribute('href').match(/(\d+)\.html/) || [0, 0])[1]), text: text, title: norm(h2.textContent) });
         });
         return out;
       }).catch(function () { return []; });
     })).then(function (all) {
-      var hits = [].concat.apply([], all).sort(function (x, y) { return (y.score > 0) - (x.score > 0) || y.id - x.id; });
-      cnt.innerHTML = '총 <b>' + hits.length.toLocaleString() + '</b>건';
-      desc.textContent = '‘' + q + '’ 검색 결과입니다.';
-      if (!hits.length) { empty.hidden = false; empty.textContent = '‘' + q + '’(이)가 들어간 기사가 없습니다. 다른 낱말로 찾아보세요.'; return; }
-      var shown = 0, STEP = 20;
-      function show() {
-        hits.slice(shown, shown + STEP).forEach(function (h) { list.appendChild(document.importNode(h.li, true)); });
-        shown += STEP; more.hidden = shown >= hits.length;
-      }
-      more.querySelector('a').addEventListener('click', function (e) { e.preventDefault(); show(); });
-      show();
+      var items = [].concat.apply([], all), seen = {};
+      items = items.filter(function (it) { if (!it.id) return true; if (seen[it.id]) return false; seen[it.id] = 1; return true; });
+      var fin = false;
+      bodyP.then(function (body) { fin = true; render(items, body, true); });
+      setTimeout(function () { if (!fin) render(items, null, false); }, 0);
     });
   })();
   </script>
