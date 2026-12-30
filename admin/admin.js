@@ -265,6 +265,7 @@
     });
   }
   // 사진·영상을 누르면 자리(왼쪽·가운데·오른쪽), 크기, 링크, 빼기 단추가 나옴
+  var lastFig = null;                               // 마지막으로 넣거나 고른 사진
   function unselect(except) {
     $$('figure.sel', ed).forEach(function (f) {
       if (f === except) return;
@@ -279,7 +280,7 @@
     var link = fig.querySelector('a[href]');
     var btn = function (k, v, label, on) { return '<button type="button" data-' + k + '="' + v + '"' + (on ? ' class="on"' : '') + '>' + label + '</button>'; };
     var h = '<div class="fig-row">' + btn('pos', 'left', '◧ 왼쪽(글자 옆)', pos === 'left') + btn('pos', 'center', '가운데', pos === 'center') + btn('pos', 'right', '오른쪽(글자 옆) ◨', pos === 'right') + '</div>';
-    if (pos === 'center') h += '<div class="fig-row"><span>크기</span>' + btn('size', 's', '작게', size === 's') + btn('size', 'm', '보통', size === 'm') + btn('size', 'l', '크게', size === 'l') + '</div>';
+    h += '<div class="fig-row"><span>크기</span>' + btn('size', 's', '작게', size === 's') + btn('size', 'm', '보통', size === 'm') + btn('size', 'l', '크게', size === 'l') + '</div>';
     h += '<div class="fig-row">' + (isImg ? btn('act', 'link', link ? '링크 바꾸기' : '🔗 링크 넣기') + (link ? btn('act', 'unlink', '링크 빼기') : '') : '') +
       '<button type="button" data-act="del" class="del">' + (isImg ? '사진 빼기' : '영상 빼기') + '</button></div>';
     if (link) h += '<div class="fig-row fig-url">' + esc(link.getAttribute('href')) + '</div>';
@@ -315,7 +316,7 @@
       figTools(fig); write.dirty = true; return;
     }
     if (fig && !e.target.closest('figcaption') && !fig.classList.contains('sel')) {
-      fig.classList.add('sel'); figTools(fig);
+      fig.classList.add('sel'); figTools(fig); lastFig = fig;
     }
   });
 
@@ -375,6 +376,13 @@
     var c = b.dataset.cmd;
     if (c === 'photo') return $('#photoFile').click();
     if (c === 'docx') return $('#docxFile').click();
+    if (c && c.indexOf('al-') === 0) {        // 사진 정렬: 왼쪽(글자 옆)·가운데·오른쪽(글자 옆)
+      var tf = $('figure.sel', ed) || (lastFig && ed.contains(lastFig) ? lastFig : null);
+      if (!tf || !tf.querySelector('img')) { alert('정렬할 사진을 먼저 한 번 눌러 주세요.'); return; }
+      tf.classList.remove('fig-left', 'fig-right');
+      if (c !== 'al-center') tf.classList.add(c === 'al-left' ? 'fig-left' : 'fig-right');
+      unselect(tf); tf.classList.add('sel'); figTools(tf); lastFig = tf; write.dirty = true; return;
+    }
     restore();
     if (c === 'h3' || c === 'p') document.execCommand('formatBlock', false, '<' + c + '>');
     else if (c === 'bold' || c === 'undo' || c === 'redo' || c === 'unlink') document.execCommand(c);
@@ -394,8 +402,10 @@
   $('#photoFile').addEventListener('change', function () {
     var files = Array.prototype.slice.call(this.files); this.value = '';
     files.reduce(function (p, f) {
-      return p.then(function () { return readFile(f).then(shrink).then(function (d) { insertBlock(figure(d, '')); }); });
-    }, Promise.resolve()).catch(function (err) { alert(err.message); });
+      return p.then(function () { return readFile(f).then(shrink).then(function (d) { var nf = figure(d, ''); insertBlock(nf); lastFig = nf; }); });
+    }, Promise.resolve()).then(function () {      // 방금 넣은 사진을 골라 둠 → 바로 정렬 단추를 쓸 수 있음
+      if (lastFig && ed.contains(lastFig)) { unselect(lastFig); lastFig.classList.add('sel'); figTools(lastFig); }
+    }).catch(function (err) { alert(err.message); });
   });
   $('#docxFile').addEventListener('change', function () {
     var f = this.files[0]; this.value = '';

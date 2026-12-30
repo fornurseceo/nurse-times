@@ -7,7 +7,7 @@
   <title>간호사타임즈 관리자</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
-  <link rel="stylesheet" href="admin.css?v=202612102300">
+  <link rel="stylesheet" href="admin.css?v=202612301400">
 </head>
 <body>
 
@@ -78,6 +78,7 @@
             <button type="button" data-cmd="unlink" title="링크 빼기">링크 빼기</button>
             <span class="sep"></span>
             <button type="button" data-cmd="photo">사진 넣기</button>
+            <span class="tb-group" title="사진을 누른 뒤 정렬을 고르세요"><span class="tb-label">사진 정렬</span><button type="button" data-cmd="al-left" title="사진 왼쪽, 글은 오른쪽에 나란히">◧ 왼쪽</button><button type="button" data-cmd="al-center" title="사진 가운데 (글은 위아래)">가운데</button><button type="button" data-cmd="al-right" title="사진 오른쪽, 글은 왼쪽에 나란히">오른쪽 ◨</button></span>
             <button type="button" data-cmd="video">유튜브 넣기</button>
             <button type="button" data-cmd="docx">워드 파일 불러오기</button>
             <span class="sep"></span>
@@ -87,7 +88,7 @@
           <div class="editor art" id="editor" contenteditable="true" spellcheck="false"></div>
           <input type="file" id="photoFile" accept="image/*" multiple hidden>
           <input type="file" id="docxFile" accept=".docx" hidden>
-          <p class="hint">· 사진을 넣은 뒤 사진 아래 회색 글자(사진 설명)를 눌러 고치면 됩니다. 사진을 누르면 나오는 단추로 <b>왼쪽·오른쪽(글자와 나란히)</b> / 가운데, <b>크기(작게·보통·크게)</b>, <b>링크 넣기</b>, 사진 빼기를 할 수 있습니다. 나란히 놓을 사진은 그 옆에 올 문단 바로 앞에 두세요.<br>
+          <p class="hint">· 사진을 넣은 뒤 사진 아래 회색 글자(사진 설명)를 눌러 고치면 됩니다. 사진을 누른 뒤 위쪽 <b>[사진 정렬] 왼쪽·가운데·오른쪽</b> 단추(또는 사진 위에 나오는 단추)로 자리를 고릅니다. 왼쪽·오른쪽을 고르면 글이 사진 옆에 나란히 흐릅니다(휴대폰에서도). 사진 위 단추로 <b>크기(작게·보통·크게)</b>, <b>링크 넣기</b>, 사진 빼기를 할 수 있습니다. 나란히 놓을 사진은 그 옆에 올 문단 바로 앞에 두세요.<br>
             · 다른 곳에서 글을 복사해 붙이면 글자만 들어갑니다(줄마다 문단).</p>
 
           <div class="form-foot">
@@ -139,6 +140,6 @@
 
   <script src="/js/config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js" defer></script>
-  <script src="admin.js?v=202612161430"></script>
+  <script src="admin.js?v=202612301400"></script>
 </body>
 </html>

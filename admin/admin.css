@@ -93,6 +93,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .art{display:flow-root}
 .art figure.fig-left{float:left;width:45%;margin:4px 22px 10px 0}
 .art figure.fig-right{float:right;width:45%;margin:4px 0 10px 22px}
+.art figure.fig-left.fig-m,.art figure.fig-right.fig-m{width:35%}
+.art figure.fig-left.fig-s,.art figure.fig-right.fig-s{width:25%}
+.art figure.fig-left img,.art figure.fig-right img{width:100%}
+.tb-group{display:inline-flex;align-items:center;gap:2px}
+.tb-label{font-size:12px;color:#666;margin:0 4px 0 2px}
 .art figure.fig-left .fig-tools,.art figure.fig-right .fig-tools{left:8px;transform:none}
 .art h2,.art h3,.art h4{clear:both}
 .art iframe{max-width:100%}
