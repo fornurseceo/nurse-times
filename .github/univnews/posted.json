@@ -2709,5 +2709,81 @@
   ],
   "rate": 32.5,
   "date": "2026-12-30"
+ },
+ {
+  "id": 22003,
+  "board": "university",
+  "title": "조선간호대학교 박명희 총장, 조선대 간호대학에 발전기금 1천만 원",
+  "sources": [
+   "https://www.thekorea.kr/news/581088"
+  ],
+  "rate": 27.5,
+  "date": "2026-12-30"
+ },
+ {
+  "id": 22004,
+  "board": "university",
+  "title": "계명문화대학교 간호학과, 보건의료 7개 학과·병원 전문가 30명과 ‘전문직 간 교육’ 워크숍",
+  "sources": [
+   "https://www.iij.co.kr/news/articleView.html?idxno=400290",
+   "https://www.gukjenews.com/news/articleView.html?idxno=3794661",
+   "http://www.hansbiz.co.kr/news/articleView.html?idxno=898978"
+  ],
+  "rate": 23.2,
+  "date": "2026-12-30"
+ },
+ {
+  "id": 22005,
+  "board": "university",
+  "title": "전북과학대학교 간호학과 학생 5명, ‘X+AI 디지털헬스케어 런케이션’ 전원 수상",
+  "sources": [
+   "https://news.unn.net/news/articleView.html?idxno=603393"
+  ],
+  "rate": 27.9,
+  "date": "2026-12-30"
+ },
+ {
+  "id": 22006,
+  "board": "university",
+  "title": "조선대학교, 조선간호대와 통합한 ‘웰에이징 보건의료 인재양성’ 모델로 글로컬대학 경진대회 최우수상",
+  "sources": [
+   "https://www.veritas-a.com/news/articleView.html?idxno=645359"
+  ],
+  "rate": 43.3,
+  "date": "2026-12-30"
+ },
+ {
+  "id": 22007,
+  "board": "university",
+  "title": "동양대학교 간호대학, 의성군보건소와 8주간 농촌 방문건강관리 실습 ‘가가호호 동행 프로젝트’ 마무리",
+  "sources": [
+   "https://www.dailydgnews.com/news/article.html?no=274061",
+   "https://www.veritas-a.com/news/articleView.html?idxno=645397",
+   "https://www.gukjenews.com/news/articleView.html?idxno=3796010"
+  ],
+  "rate": 42.0,
+  "date": "2026-12-30"
+ },
+ {
+  "id": 22008,
+  "board": "university",
+  "title": "재능대학교 간호학과 김유진 학생, 지하철서 병원 이탈 환자 알아보고 신고해 경찰 표창",
+  "sources": [
+   "https://www.incheonilbo.com/news/articleView.html?idxno=1340379"
+  ],
+  "rate": 39.0,
+  "date": "2026-12-30"
+ },
+ {
+  "id": 22009,
+  "board": "university",
+  "title": "거제대학교 간호학과, 옥포종합사회복지관 재직자 24명에 찾아가는 응급처치 실습교육",
+  "sources": [
+   "https://www.gjmaeil.com/news/articleView.html?idxno=31338",
+   "https://www.geojenews.co.kr/news/articleView.html?idxno=98624",
+   "https://www.saegeoje.com/news/articleView.html?idxno=312464"
+  ],
+  "rate": 27.6,
+  "date": "2026-12-30"
  }
 ]
