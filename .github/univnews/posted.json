@@ -2928,5 +2928,66 @@
   ],
   "rate": 35.1,
   "date": "2026-12-31"
+ },
+ {
+  "id": 22024,
+  "board": "university",
+  "title": "대동대학교 간호학부, 3학년 대상 동남권원자력의학원 탐방",
+  "sources": [
+   "https://mobile.busan.com/view/busan/view.php?code=2026122415134889322"
+  ],
+  "rate": 21.1,
+  "date": "2026-12-31"
+ },
+ {
+  "id": 22025,
+  "board": "university",
+  "title": "수원대학교 간호학과, 화성 ‘건강을 배우는 사업’ 성과대회서 시장상·의장상",
+  "sources": [
+   "https://www.veritas-a.com/news/articleView.html?idxno=645596"
+  ],
+  "rate": 17.4,
+  "date": "2026-12-31"
+ },
+ {
+  "id": 22026,
+  "board": "university",
+  "title": "광주대학교 간호학과, 싱가포르서 초고령사회 노인돌봄 현장 살펴",
+  "sources": [
+   "https://ihopenews.com/news/articleView.html?idxno=256597"
+  ],
+  "rate": 23.4,
+  "date": "2026-12-31"
+ },
+ {
+  "id": 22027,
+  "board": "university",
+  "title": "충북보건과학대학교 간호대학, 제15회 나이팅게일 선서식… 2학년 139명 다짐",
+  "sources": [
+   "https://www.ggilbo.com/news/articleView.html?idxno=1191282"
+  ],
+  "rate": 35.1,
+  "date": "2026-12-31"
+ },
+ {
+  "id": 22028,
+  "board": "university",
+  "title": "우송정보대학 간호학과, 신찬희 학생 미국 피츠버그 병원서 임상실습",
+  "sources": [
+   "http://www.newsband.kr/news/articleView.html?idxno=583573",
+   "https://daily.hankooki.com/news/articleView.html?idxno=1440334"
+  ],
+  "rate": 34.3,
+  "date": "2026-12-31"
+ },
+ {
+  "id": 22029,
+  "board": "university",
+  "title": "대전과학기술대학교 간호학과, 고교생 대상 ‘NURSE READY’ 진로 체험 운영",
+  "sources": [
+   "https://www.newsfun.kr/news/articleView.html?idxno=227657"
+  ],
+  "rate": 31.9,
+  "date": "2026-12-31"
  }
 ]
