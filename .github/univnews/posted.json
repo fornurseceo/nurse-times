@@ -2989,5 +2989,83 @@
   ],
   "rate": 31.9,
   "date": "2026-12-31"
+ },
+ {
+  "id": 22030,
+  "board": "hospital",
+  "title": "원광대학교병원 간호사회, 올해 헌혈증 405장 기증",
+  "sources": [
+   "https://www.medifonews.com/news/article.html?no=221892",
+   "https://www.todayan.com/news/articleView.html?idxno=641870",
+   "https://www.gukjenews.com/news/articleView.html?idxno=3797543"
+  ],
+  "rate": 31.5,
+  "date": "2026-12-31"
+ },
+ {
+  "id": 22031,
+  "board": "hospital",
+  "title": "창원경상국립대·강동경희대병원 마취 평가 ‘100점’… 경북대·칠곡경북대·의정부성모병원도 1등급",
+  "sources": [
+   "https://www.newsis.com/view/NISX20261231_0003931174",
+   "https://www.mt.co.kr/policy/2026/12/31/2026123112413637728",
+   "https://www.pressian.com/pages/articles/2026123108581450146",
+   "https://www.nursenews.co.kr/news/articleView.html?idxno=49739"
+  ],
+  "rate": 38.1,
+  "date": "2026-12-31"
+ },
+ {
+  "id": 22032,
+  "board": "hospital",
+  "title": "중앙보훈병원, 14개 병동 스마트병동 가동… 널스콜 알림·생체신호 실시간 모니터링",
+  "sources": [
+   "https://www.hin.company/news/articleView.html?idxno=47096"
+  ],
+  "rate": 37.3,
+  "date": "2026-12-31"
+ },
+ {
+  "id": 22033,
+  "board": "hospital",
+  "title": "제5차 중환자실 적정성평가 1등급 54곳뿐… 순천향대천안·양산부산대·화순전남대 포함",
+  "sources": [
+   "https://www.csnnews.co.kr/news/articleView.html?idxno=35621",
+   "https://www.medworld.co.kr/news/articleView.html?idxno=268088",
+   "https://jnnews.co.kr/m/view.php?idx=437862"
+  ],
+  "rate": 29.8,
+  "date": "2026-12-31"
+ },
+ {
+  "id": 22034,
+  "board": "hospital",
+  "title": "의료질평가 13년 만에 전면 개편… 2028년부터 상급종합·종합병원 분리 평가",
+  "sources": [
+   "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045964",
+   "https://www.rehabnews.net/news/articleView.html?idxno=33009"
+  ],
+  "rate": 33.0,
+  "date": "2026-12-31"
+ },
+ {
+  "id": 22035,
+  "board": "hospital",
+  "title": "직업건강간호협회 이복임 회장 신년사 “보건관리자 법적 지위·권한 강화에 집중”",
+  "sources": [
+   "https://www.beyondpost.co.kr/view.php?ud=202612311328326442be44c0aacd_30"
+  ],
+  "rate": 31.2,
+  "date": "2026-12-31"
+ },
+ {
+  "id": 22036,
+  "board": "hospital",
+  "title": "새해 달라지는 보건의료 정책… 외래 300회 넘으면 본인부담 90%, 5월부터 의료사고 형사특례",
+  "sources": [
+   "https://www.bosa.co.kr/news/articleView.html?idxno=3020158"
+  ],
+  "rate": 11.6,
+  "date": "2026-12-31"
  }
 ]
